@@ -1,0 +1,36 @@
+Cálculo 1 · Módulo 2 (semanas 06 a 10): quem fez cada parte
+Base: PDFs originais das semanas (slides e textos preservados em cada pasta).
+
+Semana 06: Savant (produzida junto com o Módulo 1, transferida para o Módulo 2 em 22/12/2026)
+
+Semana 07: Savant (subq-savant-1.4-free)
+  Os 8 textos e as 8 figuras novas. Duas figuras reaproveitadas da Semana 06.
+
+Semana 08: DeepSeek V4.1 Flash Free
+  Os 7 textos e 4 figuras (otimização p1a, p1b; aplicações p2a, p2b).
+  Luna (gpt-5.6-luna), depois que o limite gratuito do OpenCode foi atingido:
+  gabarito da Semana 07, figura do gasoduto (otimização p4) e figura da folha de papelão.
+
+Semana 09: Nemotron 3.5 Super VL Free
+  Roteiro; textos 1 e 2 (TVM, Aplicações do TVM); solução de máximos e mínimos;
+  figuras tvm-p1, p3a, p3b, p4, tvm-aplica-p2a, p2b, aplicações p1a.
+  Luna, depois do limite: texto 3 (Consequências do TVM), listas de exercícios
+  e de aplicações, solução do lustre, gabarito da Semana 08, figuras
+  aplicações p1b, p2a, p2b, tvm-aplica-p3 e as 5 figuras do texto 3.
+
+Semana 10: Gemini Neon (Medium), pelo Antigravity CLI na conta pessoal do usuário
+  Os 10 textos e as 21 figuras novas. Duas figuras reaproveitadas da própria semana
+  e quatro da Semana 09.
+
+Pré-leitura e conferência: Luna, em todas as semanas.
+
+Curadoria e coordenação: Claude.
+  Correções conferidas contra os PDFs (23, entre elas a inclinação 1/√3 da astroide,
+  p(−3)=−8 e √596). Conteúdo inventado removido: quadros e respostas expandidas na
+  lista da Semana 08 (DeepSeek), quadros e seção extra na solução de máximos e mínimos
+  (Nemotron) e soluções completas no gabarito curto da Semana 09 (Luna). Ajustes de
+  figura: reta tangente da astroide, rótulo "16 cm", sinais < > e área vazia da lata.
+  Semana 10: correções conferidas (P''(2)=56/27, fator 1/4 em L'Hôpital, f(0)=1,
+  a(t)=12(1−t)e^(−2t)); parágrafos de abertura e quadros inventados removidos;
+  gráfico de A(r) da solução do TVM, que faltava no mapeamento, acrescentado;
+  rótulos ln(x) e x<0.

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><meta name="author" content="Departamento de Matemática · Universidade de Brasília"><meta name="theme-color" content="#00683d"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="O perímetro da circunferência · Cálculo 1 · Semana 01"><meta property="og:description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">
+<title>O perímetro da circunferência · Cálculo 1 · Semana 01</title><link rel="stylesheet" href="../../assets/css/curso.css"></head>
+<body id="inicio"><a class="skip" href="#texto">Ir ao texto</a>
+<header><div><img src="../../assets/img/logo-unb.jpg" alt="Universidade de Brasília"><span>Departamento de Matemática</span></div>
+<div class="trilha"><a href="../../index.html">Cálculo 1</a><a href="../index.html">Módulo 1</a><a href="index.html">Semana 01</a></div></header>
+<div class="layout"><aside><div class="lateral"><nav aria-label="Sumário"><strong>Semana 01</strong><a href="roteiro.html"><b>01</b>Roteiro de estudos</a><a href="velocidade-instantanea.html"><b>02</b>Velocidade instantânea</a><a href="reta-tangente.html"><b>03</b>A reta tangente</a><a href="#circulo"><b>04</b>O perímetro da circunferência</a><a href="semana_01ex.html"><b>05</b>Lista de exercícios</a><a href="semana_01ap.html"><b>06</b>Lista de aplicações</a><a href="revisao.html" class="nav-revisao"><b>✦</b>Revisão rápida</a></nav><div class="semanas"><a href="../index.html">Todas as semanas</a><a href="../treino.html">Treino: limites e derivadas</a><a href="../../mapa.html">Mapa de conhecimentos</a><a href="../semana-02/index.html">Semana 02 →</a></div></div></aside>
+<main id="texto" class="single"><article id="circulo"><div class="meta"><span>04 &nbsp; / &nbsp; Aprofundamento</span><a href="index.html#circulo">Semana completa ↗</a></div>
+<h1 class="title">O perímetro da circunferência</h1><p>Com uma régua, podemos medir cada lado de um polígono e somar os comprimentos. Para medir uma circunferência, a régua tem uma limitação evidente. Ao ligar dois pontos, medimos a corda e deixamos de acompanhar a curvatura do arco. O que acontece se usarmos muitas cordas pequenas?</p>
+<h2 id="circulo-aproximar-a-curva-por-segmentos">Aproximar a curva por segmentos</h2>
+<p>Fixe uma circunferência de raio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math> e chame seu comprimento de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</span> Para cada número natural <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\geq3</annotation></semantics></math>,</span> marque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> pontos igualmente espaçados no contorno e ligue os vizinhos. O polígono regular inscrito tem perímetro <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>n</mi></msub><annotation encoding="application/x-tex">p_n</annotation></semantics></math>.</span> Como cada corda é mais curta do que o arco correspondente, <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mo>&lt;</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">p_n&lt;P</annotation></semantics></math>.</span></p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="poligonos-title poligonos-desc" style="width:100%;max-width:715px;height:auto">
+  <title id="poligonos-title">Polígonos regulares inscritos em circunferências: hexágono, octógono e decágono</title>
+  <desc id="poligonos-desc">Três circunferências de mesmo raio, lado a lado, cada uma com um polígono regular inscrito e um vértice no topo: hexágono com n = 6, octógono com n = 8 e decágono com n = 10. Em cada figura, raios tracejados ligam o centro a todos os vértices, e o lado superior direito, a partir do vértice do topo, é rotulado com ℓ₆, ℓ₈ e ℓ₁₀, respectivamente.</desc>
+  <style>
+    .poligonos-circunferencia { fill: none; stroke: #1d4e89; stroke-width: 1.4; }
+    .poligonos-raios { fill: none; stroke: #8a9aa8; stroke-width: 1; stroke-dasharray: 4 4; }
+    .poligonos-poligono { fill: #1d4e89; fill-opacity: 0.08; stroke: #112f4a; stroke-width: 1.6; stroke-linejoin: round; }
+    .poligonos-centro { fill: #112f4a; stroke: #ffffff; stroke-width: 1.2; }
+    .poligonos-texto { font-family: LM, 'Latin Modern Math', 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 18px; fill: #112f4a; }
+    .poligonos-sub { font-size: 12px; }
+  </style>
+
+  <g>
+    <circle class="poligonos-circunferencia" cx="120" cy="130" r="82"/>
+    <path class="poligonos-raios" d="M120 130 L120 48 M120 130 L191.01 89 M120 130 L191.01 171 M120 130 L120 212 M120 130 L48.99 171 M120 130 L48.99 89"/>
+    <polygon class="poligonos-poligono" points="120,48 191.01,89 191.01,171 120,212 48.99,171 48.99,89"/>
+    <circle class="poligonos-centro" cx="120" cy="130" r="2.6"/>
+    <text class="poligonos-texto" x="168.5" y="46"><tspan font-style="italic">ℓ</tspan><tspan class="poligonos-sub" baseline-shift="sub">6</tspan></text>
+    <text class="poligonos-texto" x="120" y="264" text-anchor="middle"><tspan font-style="italic">n</tspan>&#160;=&#160;6</text>
+  </g>
+
+  <g>
+    <circle class="poligonos-circunferencia" cx="360" cy="130" r="82"/>
+    <path class="poligonos-raios" d="M360 130 L360 48 M360 130 L417.98 72.02 M360 130 L442 130 M360 130 L417.98 187.98 M360 130 L360 212 M360 130 L302.02 187.98 M360 130 L278 130 M360 130 L302.02 72.02"/>
+    <polygon class="poligonos-poligono" points="360,48 417.98,72.02 442,130 417.98,187.98 360,212 302.02,187.98 278,130 302.02,72.02"/>
+    <circle class="poligonos-centro" cx="360" cy="130" r="2.6"/>
+    <text class="poligonos-texto" x="397.12" y="40.38"><tspan font-style="italic">ℓ</tspan><tspan class="poligonos-sub" baseline-shift="sub">8</tspan></text>
+    <text class="poligonos-texto" x="360" y="264" text-anchor="middle"><tspan font-style="italic">n</tspan>&#160;=&#160;8</text>
+  </g>
+
+  <g>
+    <circle class="poligonos-circunferencia" cx="600" cy="130" r="82"/>
+    <path class="poligonos-raios" d="M600 130 L600 48 M600 130 L648.20 63.66 M600 130 L677.99 104.66 M600 130 L677.99 155.34 M600 130 L648.20 196.34 M600 130 L600 212 M600 130 L551.80 196.34 M600 130 L522.01 155.34 M600 130 L522.01 104.66 M600 130 L551.80 63.66"/>
+    <polygon class="poligonos-poligono" points="600,48 648.20,63.66 677.99,104.66 677.99,155.34 648.20,196.34 600,212 551.80,196.34 522.01,155.34 522.01,104.66 551.80,63.66"/>
+    <circle class="poligonos-centro" cx="600" cy="130" r="2.6"/>
+    <text class="poligonos-texto" x="629.97" y="37.75"><tspan font-style="italic">ℓ</tspan><tspan class="poligonos-sub" baseline-shift="sub">10</tspan></text>
+    <text class="poligonos-texto" x="600" y="264" text-anchor="middle"><tspan font-style="italic">n</tspan>&#160;=&#160;10</text>
+  </g>
+</svg>
+<figcaption aria-hidden="true">Um hexágono, um octógono e um decágono inscritos em circunferências de mesmo raio.</figcaption>
+</figure>
+<p>À medida que aumentamos o número de lados, o perímetro do polígono aproxima-se de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> por falta. Para calcular o limite desses perímetros, basta descobrir o comprimento <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\ell_n</annotation></semantics></math> de um lado e multiplicá-lo por <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</span></p>
+<p>Ligue o centro <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> aos vértices do polígono. Formam-se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> triângulos isósceles congruentes, cada um com dois lados de medida <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> e base <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\ell_n</annotation></semantics></math>.</span> Como uma volta completa mede <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> radianos, o ângulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mover><mi>A</mi><mo accent="true">̂</mo></mover><mi>C</mi></mrow><annotation encoding="application/x-tex">B\widehat{A}C</annotation></semantics></math> mede <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2\pi/n</annotation></semantics></math>.</span> A altura traçada de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> divide ao meio a base e o ângulo central.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" role="img" aria-labelledby="triangulo-title triangulo-desc" style="width:100%;max-width:610px;height:auto">
+<title id="triangulo-title">Triângulo isósceles inscrito em um quarto de circunferência e triângulo retângulo ampliado</title>
+<desc id="triangulo-desc">À esquerda, um quarto de circunferência de centro A e raio r contém os vértices B e C, a 25° e 55° da horizontal. O triângulo isósceles ABC tem lados AB e AC iguais a r e base BC igual a ℓₙ. A altura AM, tracejada, encontra BC em M, com marcas do ângulo reto e do ângulo αₙ entre AB e AM. À direita, o triângulo retângulo AMC ampliado mostra o cateto horizontal hₙ tracejado, o cateto vertical ℓₙ/2, a hipotenusa r e o ângulo αₙ em A, com sen(αₙ) = (ℓₙ/2)/r.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 70 256 L 233.14 179.93 L 173.24 108.55 Z" fill="#1d4e89" fill-opacity="0.08" stroke="#112f4a" stroke-width="1.8"/>
+<path d="M 70 256 L 203.19 144.24" stroke="#8a9aa8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M 250 256 A 180 180 0 0 0 70 76" stroke="#1d4e89" stroke-width="2.6"/>
+<path d="M 113.50 235.71 A 48 48 0 0 0 106.77 225.15" stroke="#112f4a" stroke-width="1.4"/>
+<path d="M 209.62 151.90 L 201.96 158.33 L 195.53 150.67" stroke="#112f4a" stroke-width="1.4"/>
+<path d="M 365 215 L 585 215 L 585 156.05 Z" fill="#1d4e89" fill-opacity="0.08" stroke="none"/>
+<path d="M 365 215 L 585 215" stroke="#8a9aa8" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M 365 215 L 585 156.05" stroke="#112f4a" stroke-width="1.8"/>
+<path d="M 585 215 L 585 156.05" stroke="#112f4a" stroke-width="1.8"/>
+<path d="M 574 215 L 574 204 L 585 204" stroke="#112f4a" stroke-width="1.4"/>
+<path d="M 409 215 A 44 44 0 0 0 407.50 203.61" stroke="#112f4a" stroke-width="1.4"/>
+<g fill="#1d4e89" stroke="#ffffff" stroke-width="1.5">
+<circle cx="70" cy="256" r="4"/>
+<circle cx="233.14" cy="179.93" r="4"/>
+<circle cx="173.24" cy="108.55" r="4"/>
+<circle cx="203.19" cy="144.24" r="4"/>
+<circle cx="365" cy="215" r="4"/>
+<circle cx="585" cy="215" r="4"/>
+<circle cx="585" cy="156.05" r="4"/>
+</g>
+</g>
+<g font-family="LM, 'Latin Modern Math', 'Cambria Math', 'STIX Two Math', Georgia, serif" font-size="17" fill="#112f4a" font-style="italic">
+<text x="53" y="279" text-anchor="middle">A</text>
+<text x="244" y="185">B</text>
+<text x="178" y="100">C</text>
+<text x="213" y="136">M</text>
+<text x="108" y="177" text-anchor="middle">r</text>
+<text x="175" y="141" text-anchor="middle" font-size="16" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"><tspan>ℓ</tspan><tspan baseline-shift="sub" font-size="0.68em">n</tspan><tspan font-size="0.82em" font-style="normal">/2</tspan></text>
+<text x="172" y="192" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">h<tspan baseline-shift="sub" font-size="0.68em">n</tspan></text>
+<text x="145" y="212" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">α<tspan baseline-shift="sub" font-size="0.68em">n</tspan></text>
+<text x="354" y="236" text-anchor="middle">A</text>
+<text x="585" y="237" text-anchor="middle">M</text>
+<text x="585" y="143" text-anchor="middle">C</text>
+<text x="472" y="171" text-anchor="middle">r</text>
+<text x="475" y="238" text-anchor="middle">h<tspan baseline-shift="sub" font-size="0.68em">n</tspan></text>
+<text x="597" y="192" font-size="16" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"><tspan>ℓ</tspan><tspan baseline-shift="sub" font-size="0.68em">n</tspan><tspan font-size="0.82em" font-style="normal">/2</tspan></text>
+<text x="449" y="209" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">α<tspan baseline-shift="sub" font-size="0.68em">n</tspan></text>
+</g>
+</svg>
+<figcaption aria-hidden="true">A altura divide o triângulo em dois triângulos retângulos de hipotenusa r.</figcaption>
+</figure>
+<p>Em cada metade, o ângulo no centro é <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>n</mi></msub><mo>=</mo><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\alpha_n=\pi/n</annotation></semantics></math> e o cateto oposto mede <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>n</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\ell_n/2</annotation></semantics></math>.</span> A razão entre esse cateto e a hipotenusa dá o seno do ângulo. Portanto,</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>ℓ</mi><mi>n</mi></msub><mi>/</mi><mn>2</mn></mrow><mi>r</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ℓ</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>r</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{sen}(\alpha_n)=\frac{\ell_n/2}{r},\qquad \ell_n=2r\operatorname{sen}\left(\frac{\pi}{n}\right).</annotation></semantics></math></p>
+<p>Somando os <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> lados, obtemos a fórmula que permite calcular todas as aproximações.</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>r</mi><mi>n</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p_n=2rn\operatorname{sen}\left(\frac{\pi}{n}\right).</annotation></semantics></math></p>
+<p>Com a calculadora em <strong>radianos</strong>, experimente começar pelo triângulo equilátero. Seu perímetro é <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>3</mn></msub><mo>=</mo><mn>6</mn><mi>r</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><msqrt><mn>3</mn></msqrt><mspace width="0.167em"></mspace><mi>r</mi><mo>≈</mo><mn>5,20</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">p_3=6r\operatorname{sen}(\pi/3)=3\sqrt{3}\,r\approx5{,}20r</annotation></semantics></math>.</span> Para o octógono, <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>8</mn></msub><mo>=</mo><mn>16</mn><mi>r</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>6,12</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">p_8=16r\operatorname{sen}(\pi/8)\approx6{,}12r</annotation></semantics></math>.</span> A segunda aproximação já acompanha melhor o contorno.</p>
+<h2 id="circulo-um-produto-com-dois-fatores-variaveis">Um produto com dois fatores variáveis</h2>
+<p>Como <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math> é constante, precisamos estudar <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n\operatorname{sen}(\pi/n)</annotation></semantics></math>.</span> O número de lados cresce sem limite, enquanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\pi/n</annotation></semantics></math> tende a zero e seu seno também. Qual dessas tendências prevalece? Compare os três produtos da tabela quando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> cresce.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Produto</th>
+<th style="text-align: center;">Simplificação</th>
+<th style="text-align: left;">Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{1}{n}\cdot n</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: left;">Permanece igual a <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>⋅</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{1}{n^2}\cdot n</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mi>n</mi></mfrac><annotation encoding="application/x-tex">\frac{1}{n}</annotation></semantics></math></td>
+<td style="text-align: left;">Tende a zero.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>⋅</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{1}{n}\cdot n^2</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td style="text-align: left;">Cresce sem limite.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nos três casos, um fator tende a zero e o outro cresce sem limite. É por isso que chamamos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⋅</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">0\cdot\infty</annotation></semantics></math> de <strong>forma indeterminada</strong>. Para saber o que ocorre no caso dos polígonos, precisamos comparar a rapidez com que os fatores variam.</p>
+<p>Multiplicando e dividindo por <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>,</span> podemos escrever</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mspace width="0.167em"></mspace><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>π</mi><mi>/</mi><mi>n</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">p_n=2\pi r\,\frac{\operatorname{sen}(\pi/n)}{\pi/n}.</annotation></semantics></math></p>
+<p>Chamemos a fração de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\beta_n</annotation></semantics></math>.</span> Se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=\operatorname{sen}(x)/x</annotation></semantics></math> para <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>,</span> então <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>n</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta_n=f(\pi/n)</annotation></semantics></math>.</span> O problema se reduz a entender o comportamento de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> perto de zero. Assim como no exemplo da velocidade instantânea, tanto o numerador quanto o denominador tendem a zero. Aqui, a geometria oferece uma pista.</p>
+<h2 id="circulo-o-arco-e-o-seno-de-um-angulo-pequeno">O arco e o seno de um ângulo pequeno</h2>
+<p>Em uma circunferência de raio <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,</span> um ângulo de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> radianos, com <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;x&lt;\pi/2</annotation></semantics></math>,</span> determina um arco de comprimento <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</span> O cateto vertical na figura mede <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{sen}(x)</annotation></semantics></math>.</span> À medida que o ângulo diminui, os dois comprimentos parecem ficar quase iguais em proporção.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" role="img" aria-labelledby="arco-title arco-desc" style="width:100%;max-width:460px;height:auto">
+  <title id="arco-title">Arco de circunferência e seno para um ângulo pequeno</title>
+  <desc id="arco-desc">Figura do primeiro quadrante da circunferência unitária, com centro na origem e x = 0,45 rad. O arco azul de (1,0) até P tem medida x; o segmento vertical laranja de (cos x, 0) até P tem medida sen(x); ambos terminam em P. Um trecho tracejado continua a circunferência até 1,2 rad.</desc>
+  <defs>
+    <marker id="arco-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#112f4a"/>
+    </marker>
+  </defs>
+
+  <line x1="90" y1="380" x2="360.1341" y2="380" stroke="#112f4a" stroke-width="1.4"/>
+  <line x1="360.1341" y1="380" x2="390" y2="380" stroke="#8a9aa8" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <line x1="390" y1="380" x2="450" y2="380" stroke="#112f4a" stroke-width="1.4" marker-end="url(#arco-arrow)"/>
+  <line x1="90" y1="380" x2="90" y2="52" stroke="#112f4a" stroke-width="1.4" marker-end="url(#arco-arrow)"/>
+
+  <path d="M 360.1341 249.5103 A 300 300 0 0 0 198.7073 100.3883" fill="none" stroke="#8a9aa8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <line x1="90" y1="380" x2="360.1341" y2="249.5103" stroke="#8a9aa8" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 136 380 A 46 46 0 0 0 131.4206 359.9916" fill="none" stroke="#1d4e89" stroke-width="1.4" stroke-linecap="round"/>
+
+  <path d="M 390 380 A 300 300 0 0 0 360.1341 249.5103" fill="none" stroke="#1d4e89" stroke-width="2.6" stroke-linecap="round"/>
+
+  <line x1="360.1341" y1="380" x2="360.1341" y2="249.5103" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>
+
+  <g stroke="#ffffff" stroke-width="1.5">
+    <circle cx="90" cy="380" r="4" fill="#112f4a"/>
+    <circle cx="390" cy="380" r="4" fill="#1d4e89"/>
+    <circle cx="360.1341" cy="380" r="4" fill="#c2410c"/>
+    <circle cx="360.1341" cy="249.5103" r="4" fill="#1d4e89"/>
+  </g>
+
+  <g font-family="LM, 'Latin Modern Math', 'Cambria Math', 'STIX Two Math', Georgia, serif" fill="#112f4a" font-size="18">
+    <text x="408" y="321" font-style="italic">x</text>
+    <text x="351" y="322" text-anchor="end"><tspan font-style="normal">sen(</tspan><tspan font-style="italic">x</tspan><tspan font-style="normal">)</tspan></text>
+    <text x="153" y="372" font-size="17" font-style="italic" text-anchor="middle">x</text>
+    <text x="74" y="405" font-size="17" font-style="normal" text-anchor="middle">0</text>
+    <text x="390" y="405" font-size="17" font-style="normal" text-anchor="middle">1</text>
+  </g>
+</svg>
+<figcaption aria-hidden="true">O arco e o cateto vertical têm a mesma extremidade superior na circunferência unitária.</figcaption>
+</figure>
+<p>Calcule a razão entre as medidas para alguns ângulos em radianos e observe os valores aproximados.</p>
+<div class="table"><table>
+
+<thead>
+<tr>
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,5</mn></mrow><annotation encoding="application/x-tex">0{,}5</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,1</mn></mrow><annotation encoding="application/x-tex">0{,}1</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,01</mn></mrow><annotation encoding="application/x-tex">0{,}01</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\operatorname{sen}(x)/x</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,84147</mn></mrow><annotation encoding="application/x-tex">0{,}84147</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,95885</mn></mrow><annotation encoding="application/x-tex">0{,}95885</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,99833</mn></mrow><annotation encoding="application/x-tex">0{,}99833</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,99998</mn></mrow><annotation encoding="application/x-tex">0{,}99998</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para ângulos negativos de mesmo módulo, a razão é a mesma, pois <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{sen}(-x)=-\operatorname{sen}(x)</annotation></semantics></math>.</span> O desenho e a tabela sugerem o <strong>limite trigonométrico fundamental</strong>, cuja demonstração será estudada nas próximas semanas.</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to0}\frac{\operatorname{sen}(x)}{x}=1.</annotation></semantics></math></p>
+<p>Como <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mi>n</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\pi/n\to0</annotation></semantics></math>,</span> esse resultado implica que <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>n</mi></msub><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta_n\to1</annotation></semantics></math>.</span> Podemos finalmente voltar ao perímetro dos polígonos inscritos.</p>
+<div class="destaque" id="circulo-destaque-1" data-secao="O arco e o seno de um ângulo pequeno">
+<p>O comprimento da circunferência de raio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> é</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><msub><mi>p</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><msub><mi>β</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P=\lim_{n\to+\infty}p_n=2\pi r\lim_{n\to+\infty}\beta_n=2\pi r.</annotation></semantics></math></p>
+</div>
+<h2 id="circulo-tarefa-de-investigacao">Tarefa de investigação</h2>
+<p>Use os mesmos polígonos para determinar a área <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> do círculo. Denote por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math> a área do polígono e por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>n</mi></msub><annotation encoding="application/x-tex">h_n</annotation></semantics></math> a altura de cada um dos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> triângulos de base <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\ell_n</annotation></semantics></math>.</span></p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 290" role="img" aria-labelledby="area-title area-desc" style="width:100%;max-width:615px;height:auto">
+<title id="area-title">Área do círculo por polígonos inscritos: altura e metade do lado</title>
+<desc id="area-desc">À esquerda, um quarto de circunferência de centro A e raio r, com os vértices consecutivos B e C do polígono inscrito e o triângulo ABC. O ponto M é o ponto médio de BC; o segmento AM é a altura hₙ e MC é metade do lado ℓₙ/2, com ângulo αₙ entre AM e AC. À direita, o triângulo retângulo ampliado com o ângulo αₙ, o cateto adjacente hₙ horizontal, o cateto oposto ℓₙ/2 vertical e a hipotenusa r.</desc>
+<defs>
+<marker id="area-arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M 0 0.6 L 10 5 L 0 9.4 Z" fill="#112f4a"/>
+</marker>
+</defs>
+
+<g font-family="LM, 'Latin Modern Math', 'Cambria Math', 'STIX Two Math', Georgia, serif" font-size="17" font-style="italic" fill="#112f4a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
+
+<!-- ESQUERDA: eixos -->
+<g fill="none" stroke-linejoin="round">
+<line x1="62" y1="248" x2="276" y2="248" stroke="#112f4a" stroke-width="1.4" marker-end="url(#area-arrow)"/>
+<line x1="62" y1="248" x2="62" y2="46" stroke="#112f4a" stroke-width="1.4" marker-end="url(#area-arrow)"/>
+</g>
+
+<!-- preenchimento do triângulo AMC -->
+<path d="M 62 248 L 193.710 137.482 L 164.097 102.191 Z" fill="#1d4e89" fill-opacity="0.08" stroke="none"/>
+
+<!-- arco e lados do polígono -->
+<path d="M 240 248 A 178 178 0 0 0 62 70" fill="none" stroke="#1d4e89" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="none" stroke="#1d4e89" stroke-width="1.5" stroke-linejoin="round">
+<line x1="62" y1="248" x2="223.323" y2="172.774"/>
+<line x1="62" y1="248" x2="164.097" y2="102.191"/>
+<line x1="223.323" y1="172.774" x2="164.097" y2="102.191"/>
+</g>
+
+<!-- altura AM e metade MC em destaque -->
+<g fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round">
+<line x1="62" y1="248" x2="193.710" y2="137.482"/>
+<line x1="193.710" y1="137.482" x2="164.097" y2="102.191"/>
+</g>
+
+<!-- arco do ângulo alfa e marca de ângulo reto em M -->
+<path d="M 109.495 208.147 A 62 62 0 0 0 97.562 197.213" fill="none" stroke="#112f4a" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 186.432 143.589 L 180.326 136.312 L 187.603 130.205" fill="none" stroke="#112f4a" stroke-width="1.2" stroke-linejoin="miter"/>
+
+<!-- pontos -->
+<g stroke="#ffffff" stroke-width="1.5">
+<circle cx="62" cy="248" r="4" fill="#1d4e89"/>
+<circle cx="223.323" cy="172.774" r="4" fill="#1d4e89"/>
+<circle cx="164.097" cy="102.191" r="4" fill="#1d4e89"/>
+<circle cx="193.710" cy="137.482" r="3.5" fill="#c2410c"/>
+</g>
+
+<!-- rótulos da esquerda -->
+<text x="45" y="269">A</text>
+<text x="242" y="170">B</text>
+<text x="177.862" y="88.5">C</text>
+<text x="97.484" y="170.7" font-size="18">r</text>
+<text x="161.976" y="149.5">h<tspan baseline-shift="sub" font-size="11.5">n</tspan></text>
+<text x="202.651" y="106.4"><tspan>ℓ</tspan><tspan baseline-shift="sub" font-size="11.5">n</tspan><tspan font-style="normal">/2</tspan></text>
+<text x="129.559" y="180.9">α<tspan baseline-shift="sub" font-size="11.5">n</tspan></text>
+
+<!-- DIREITA: triângulo retângulo ampliado -->
+<line x1="350" y1="180" x2="583.831" y2="117.345" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round"/>
+<g fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<line x1="350" y1="180" x2="583.831" y2="180"/>
+<line x1="583.831" y1="180" x2="583.831" y2="117.345"/>
+</g>
+
+<!-- arco do ângulo alfa e marca de ângulo reto -->
+<path d="M 392 180 A 42 42 0 0 0 390.569 169.130" fill="none" stroke="#112f4a" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 573.831 180 L 573.831 170 L 583.831 170" fill="none" stroke="#112f4a" stroke-width="1.2" stroke-linejoin="miter"/>
+
+<!-- pontos do triângulo -->
+<g stroke="#ffffff" stroke-width="1.5">
+<circle cx="350" cy="180" r="4" fill="#1d4e89"/>
+<circle cx="583.831" cy="117.345" r="4" fill="#1d4e89"/>
+<circle cx="583.831" cy="180" r="4" fill="#1d4e89"/>
+</g>
+
+<!-- rótulos da direita -->
+<text x="342" y="186.5" text-anchor="end">α<tspan baseline-shift="sub" font-size="11.5">n</tspan></text>
+<text x="466.916" y="205.5">h<tspan baseline-shift="sub" font-size="11.5">n</tspan></text>
+<text x="562.831" y="155.2"><tspan>ℓ</tspan><tspan baseline-shift="sub" font-size="11.5">n</tspan><tspan font-style="normal">/2</tspan></text>
+<text x="462.775" y="139.7" font-size="18">r</text>
+</g>
+</svg>
+<figcaption aria-hidden="true">A altura do triângulo e a metade do lado do polígono são os catetos usados no cálculo da área.</figcaption>
+</figure>
+<p><strong>1.</strong> Expresse o seno e o cosseno de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>n</mi></msub><mo>=</mo><mi>π</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\alpha_n=\pi/n</annotation></semantics></math> em função de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>n</mi></msub><annotation encoding="application/x-tex">h_n</annotation></semantics></math>,</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\ell_n</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</span> Verifique que a área de cada triângulo é</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>ℓ</mi><mi>n</mi></msub><msub><mi>h</mi><mi>n</mi></msub></mrow><mn>2</mn></mfrac><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\ell_n h_n}{2}=r^2\operatorname{sen}\left(\frac{\pi}{n}\right)\cos\left(\frac{\pi}{n}\right).</annotation></semantics></math></p>
+<p><strong>2.</strong> Some as áreas dos triângulos. Reorganize o produto para fazer aparecer a razão estudada no cálculo do perímetro e mostre que</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>π</mi><mi>/</mi><mi>n</mi></mrow></mfrac><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a_n=\pi r^2\frac{\operatorname{sen}(\pi/n)}{\pi/n}\cos\left(\frac{\pi}{n}\right).</annotation></semantics></math></p>
+<p><strong>3.</strong> Sabendo que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mi>n</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\pi/n\to0</annotation></semantics></math> quando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> cresce, determine o limite de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\cos(\pi/n)</annotation></semantics></math>.</span></p>
+<p><strong>4.</strong> Use o resultado anterior e o limite trigonométrico fundamental para concluir o cálculo da área do círculo.</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>π</mi><mi>/</mi><mi>n</mi></mrow></mfrac><mo>⋅</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>π</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\lim_{n\to+\infty}a_n=\pi r^2\lim_{n\to+\infty}\frac{\operatorname{sen}(\pi/n)}{\pi/n}\cdot\lim_{n\to+\infty}\cos\left(\frac{\pi}{n}\right).</annotation></semantics></math></p>
+
+<a class="top" href="#inicio">Voltar ao início ↑</a></article>
+<footer>Universidade de Brasília &nbsp; · &nbsp; MAT / IE &nbsp; · &nbsp; Cálculo 1 &nbsp; · &nbsp; Módulo 1 &nbsp; · &nbsp; <a href="../../sobre.html">Autores e licença</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license">CC BY-NC-SA 4.0</a></footer></main></div>
+<script src="../../assets/js/navegacao.js"></script><script src="../../assets/js/progresso.js"></script></body></html>

@@ -1,0 +1,12 @@
+Cálculo 1 · Módulo 0 · Pré-cálculo
+
+Texto principal de estudo: apostila de pré-cálculo do Projeto Elos (Departamento de Matemática, UnB),
+https://mat.unb.br/images/Elos/apostila-elos.pdf (o site só aponta para as páginas; a apostila não é copiada).
+
+- Levantamento das 527 passagens do Cálculo 1 que usam pré-cálculo, agrupamento em 7 unidades e 33 habilidades,
+  indicação das páginas da apostila, redação das 10 fichas de complemento e das 33 questões do diagnóstico:
+  Gemini Neon (Medium), via Antigravity.
+- Conferência do programa, das fichas e do diagnóstico: Luna (gpt-5.6-luna).
+- Curadoria: Claude (citações conferidas contra os textos; páginas e seções conferidas contra o PDF; os 33
+  gabaritos refeitos; correções de domínio e de enunciado nas fichas e no diagnóstico; montagem das páginas).
+- Decisões pedagógicas e revisão: professor da disciplina.

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><meta name="author" content="Departamento de Matemática · Universidade de Brasília"><meta name="theme-color" content="#00683d"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Lista de Exercícios · Cálculo 1 · Semana 03"><meta property="og:description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">
+<title>Lista de Exercícios · Cálculo 1 · Semana 03</title><link rel="stylesheet" href="../../assets/css/curso.css"></head>
+<body id="inicio"><a class="skip" href="#texto">Ir ao texto</a>
+<header><div><img src="../../assets/img/logo-unb.jpg" alt="Universidade de Brasília"><span>Departamento de Matemática</span></div>
+<div class="trilha"><a href="../../index.html">Cálculo 1</a><a href="../index.html">Módulo 1</a><a href="index.html">Semana 03</a></div></header>
+<div class="layout"><aside><div class="lateral"><nav aria-label="Sumário"><strong>Semana 03</strong><a href="roteiro.html"><b>01</b>Roteiro de estudos</a><a href="volume-pistao.html"><b>02</b>Volume de um gás em um pistão</a><a href="concentracao-med.html"><b>03</b>Concentração de medicamento no sangue</a><a href="potencial-cargas-positivas.html"><b>04</b>Potencial gerado por 2 cargas elétricas positivas</a><a href="#semana_03ex"><b>05</b>Lista de Exercícios</a><a href="semana_03ap.html"><b>06</b>Lista de Aplicações</a><a href="limite-solucao.html"><b>07</b>O limite de uma função</a><a href="limite-propriedades-solucao.html"><b>08</b>Propriedades do limite</a><a href="limite-trigonometrico-solucao.html"><b>09</b>Limite trigonométrico fundamental</a><a href="semana_02ap_gab.html"><b>10</b>Gabarito da Lista de Aplicações</a><a href="revisao.html" class="nav-revisao"><b>✦</b>Revisão rápida</a></nav><div class="semanas"><a href="../semana-02/index.html">← Semana 02</a><a href="../index.html">Todas as semanas</a><a href="../treino.html">Treino: limites e derivadas</a><a href="../../mapa.html">Mapa de conhecimentos</a><a href="../semana-04/index.html">Semana 04 →</a></div></div></aside>
+<main id="texto" class="single"><article id="semana_03ex"><div class="meta"><span>05 &nbsp; / &nbsp; Exercícios</span><a href="index.html#semana_03ex">Semana completa ↗</a></div>
+<h1 class="title">Lista de Exercícios</h1><p>Olá, estudante! Nesta semana vamos estudar <strong>limites envolvendo o infinito</strong> e <strong>assíntotas</strong>, acompanhando a Seção 2.4 do livro-texto. A lista vai do significado geométrico dos conceitos até o cálculo efetivo dos limites e a determinação das assíntotas. Tente resolver cada item antes de consultar o gabarito: as respostas ao final servem para conferir o seu raciocínio e indicar onde vale a pena revisar.</p>
+<h2 id="semana_03ex-exercicios">Exercícios</h2>
+<h3 id="semana_03ex-exercicio-1">Exercício 1</h3>
+<p>Explique o que significa dizer que a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math> é uma assíntota vertical da função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</span> Em seguida, considerando as funções esboçadas nos gráficos abaixo, determine as assíntotas verticais sugeridas por cada um deles.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" width="500" height="420" role="img" aria-label="Esboço qualitativo de f" aria-describedby="semana_03ex-assintotas-f-desc">
+  <desc id="semana_03ex-assintotas-f-desc">Curva de dois ramos com a marcação de −1 no eixo vertical.</desc>
+  <rect x="0" y="0" width="500" height="420" fill="#ffffff" />
+  <line x1="50" y1="240" x2="460" y2="240" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M460.0000,240.0000 L451.0000,243.6500 L452.2000,240.0000 L451.0000,236.3500 Z" fill="#14354f" stroke="none" />
+  <line x1="240" y1="400" x2="240" y2="45" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M240.0000,45.0000 L243.6500,54.0000 L240.0000,52.8000 L236.3500,54.0000 Z" fill="#14354f" stroke="none" />
+  <line x1="60" y1="280" x2="240" y2="280" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="236" x2="244" y1="280" y2="280" stroke="#14354f" />
+  <path d="M 55 284 C 95 285 135 287 175 295 C 210 302 227 332 238 395" stroke="#134f8a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 244 55 C 247 130 259 185 296 210 C 336 230 396 236 460 237" stroke="#134f8a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-tex="-1" data-pos="262.0 280.0 21" aria-label="−1" fill="#14354f" stroke="none" transform="translate(262 280) scale(2.10787) translate(-68.1430 -59.4475)">
+    <g class="rotulo-matematico"><path d="M68.682 60.274C68.682 60.075 68.493 60.075 68.354 60.075H62.924C62.785 60.075 62.595 60.075 62.595 60.274S62.785 60.473 62.924 60.473H68.354C68.493 60.473 68.682 60.473 68.682 60.274Z" />
+    <path d="M73.691 62.765V62.456H73.373C72.476 62.456 72.446 62.346 72.446 61.978V56.389C72.446 56.149 72.446 56.13 72.217 56.13C71.599 56.767 70.723 56.767 70.404 56.767V57.076C70.603 57.076 71.191 57.076 71.709 56.817V61.978C71.709 62.336 71.679 62.456 70.782 62.456H70.464V62.765C70.812 62.735 71.679 62.735 72.078 62.735S73.343 62.735 73.691 62.765Z" />
+  </g></g>
+</svg>
+<figcaption aria-hidden="true">Figura 1 – Esboço qualitativo de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,</span> com um ramo à esquerda e outro à direita do eixo vertical.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-label="Ramos da função g" aria-describedby="semana_03ex-assintotas-g-desc">
+  <desc id="semana_03ex-assintotas-g-desc">Esboço com três ramos separados por assíntotas verticais em ±π/2 e níveis ±1.</desc>
+  <rect x="0" y="0" width="500" height="500" fill="#ffffff" />
+  <line x1="147.9" y1="55" x2="147.9" y2="238" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="147.9" y1="292" x2="147.9" y2="445" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="352.1" y1="55" x2="352.1" y2="238" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="352.1" y1="292" x2="352.1" y2="445" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="70" y1="175" x2="210" y2="175" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="250" y1="175" x2="430" y2="175" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="70" y1="325" x2="210" y2="325" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="250" y1="325" x2="430" y2="325" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="40" y1="250" x2="460" y2="250" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M460.0000,250.0000 L451.0000,253.6500 L452.2000,250.0000 L451.0000,246.3500 Z" fill="#14354f" stroke="none" />
+  <line x1="250" y1="460" x2="250" y2="40" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M250.0000,40.0000 L253.6500,49.0000 L250.0000,47.8000 L246.3500,49.0000 Z" fill="#14354f" stroke="none" />
+  <line x1="147.9" y1="244" x2="147.9" y2="256" stroke="#1f3a5f" stroke-width="1.5" />
+  <line x1="352.1" y1="244" x2="352.1" y2="256" stroke="#1f3a5f" stroke-width="1.5" />
+  <line x1="244" y1="175" x2="256" y2="175" stroke="#1f3a5f" stroke-width="1.5" />
+  <line x1="244" y1="325" x2="256" y2="325" stroke="#1f3a5f" stroke-width="1.5" />
+  <path fill="none" d="M 50 329 C 82 332, 118 350, 133 385 C 141 405, 146.8 430, 146.8 455" stroke="#134f8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path fill="none" d="M 148.9 455 C 148.9 420, 170 355, 205 310 C 222 288, 235 267, 250 250 C 265 233, 278 212, 295 190 C 330 145, 351.1 80, 351.1 45" stroke="#134f8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path fill="none" d="M 353.2 45 C 353.2 70, 359 95, 367 115 C 382 150, 418 168, 450 171" stroke="#134f8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-tex="-\frac{\pi}{2}" data-pos="147.9 278.0 21" aria-label="−π/2" fill="#14354f" stroke="none" transform="translate(147.9 278) scale(2.10787) translate(-69.1080 -61.0180)">
+    <g class="rotulo-matematico"><path d="M68.682 60.274C68.682 60.075 68.493 60.075 68.354 60.075H62.924C62.785 60.075 62.595 60.075 62.595 60.274S62.785 60.473 62.924 60.473H68.354C68.493 60.473 68.682 60.473 68.682 60.274Z" />
+    <path d="M75.204 56.039C75.204 55.836 75.022 55.836 74.904 55.836H72.275C71.989 55.836 71.794 55.899 71.48 56.192C71.298 56.352 71.026 56.729 71.026 56.792C71.026 56.875 71.117 56.875 71.145 56.875C71.222 56.875 71.229 56.861 71.271 56.799C71.626 56.311 72.059 56.311 72.212 56.311H72.637C72.421 57.078 72.045 57.901 71.835 58.319C71.794 58.41 71.724 58.556 71.703 58.584C71.696 58.612 71.682 58.64 71.682 58.689C71.682 58.8 71.766 58.912 71.926 58.912C72.205 58.912 72.282 58.598 72.449 57.97L72.881 56.311H73.711C73.607 56.729 73.453 57.364 73.453 57.915C73.453 58.193 73.488 58.382 73.53 58.535C73.642 58.884 73.732 58.912 73.844 58.912C74.004 58.912 74.172 58.765 74.172 58.598C74.172 58.542 74.158 58.514 74.116 58.445C73.983 58.186 73.858 57.789 73.858 57.217C73.858 57.085 73.858 56.806 73.955 56.311H74.827C74.953 56.311 75.009 56.311 75.085 56.255C75.183 56.185 75.204 56.073 75.204 56.039Z" />
+    <rect x="70.713" y="60.075" height=".398" width="4.909" />
+    <path d="M74.703 64.931H74.466C74.445 65.084 74.376 65.496 74.285 65.566C74.229 65.607 73.692 65.607 73.595 65.607H72.311C73.044 64.959 73.288 64.764 73.706 64.436C74.222 64.024 74.703 63.592 74.703 62.929C74.703 62.086 73.964 61.57 73.072 61.57C72.207 61.57 71.621 62.176 71.621 62.818C71.621 63.173 71.921 63.208 71.991 63.208C72.158 63.208 72.36 63.09 72.36 62.839C72.36 62.713 72.311 62.469 71.949 62.469C72.165 61.974 72.639 61.821 72.967 61.821C73.664 61.821 74.027 62.365 74.027 62.929C74.027 63.536 73.595 64.017 73.371 64.268L71.691 65.928C71.621 65.991 71.621 66.005 71.621 66.2H74.494L74.703 64.931Z" />
+  </g></g>
+  <g data-tex="\frac{\pi}{2}" data-pos="352.1 278.0 21" aria-label="π/2" fill="#14354f" stroke="none" transform="translate(352.1 278) scale(2.10787) translate(-65.4185 -61.0180)">
+    <g class="rotulo-matematico"><path d="M67.455 56.039C67.455 55.836 67.274 55.836 67.155 55.836H64.526C64.24 55.836 64.045 55.899 63.731 56.192C63.55 56.352 63.278 56.729 63.278 56.792C63.278 56.875 63.368 56.875 63.396 56.875C63.473 56.875 63.48 56.861 63.522 56.799C63.877 56.311 64.31 56.311 64.463 56.311H64.889C64.672 57.078 64.296 57.901 64.087 58.319C64.045 58.41 63.975 58.556 63.954 58.584C63.947 58.612 63.933 58.64 63.933 58.689C63.933 58.8 64.017 58.912 64.177 58.912C64.456 58.912 64.533 58.598 64.7 57.97L65.133 56.311H65.963C65.858 56.729 65.705 57.364 65.705 57.915C65.705 58.193 65.739 58.382 65.781 58.535C65.893 58.884 65.984 58.912 66.095 58.912C66.256 58.912 66.423 58.765 66.423 58.598C66.423 58.542 66.409 58.514 66.367 58.445C66.235 58.186 66.109 57.789 66.109 57.217C66.109 57.085 66.109 56.806 66.207 56.311H67.078C67.204 56.311 67.26 56.311 67.336 56.255C67.434 56.185 67.455 56.073 67.455 56.039Z" />
+    <rect x="62.964" y="60.075" height=".398" width="4.909" />
+    <path d="M66.955 64.931H66.718C66.697 65.084 66.627 65.496 66.536 65.566C66.48 65.607 65.943 65.607 65.846 65.607H64.563C65.295 64.959 65.539 64.764 65.957 64.436C66.473 64.024 66.955 63.592 66.955 62.929C66.955 62.086 66.215 61.57 65.323 61.57C64.458 61.57 63.872 62.176 63.872 62.818C63.872 63.173 64.172 63.208 64.242 63.208C64.409 63.208 64.611 63.09 64.611 62.839C64.611 62.713 64.563 62.469 64.2 62.469C64.416 61.974 64.89 61.821 65.218 61.821C65.916 61.821 66.278 62.365 66.278 62.929C66.278 63.536 65.846 64.017 65.623 64.268L63.942 65.928C63.872 65.991 63.872 66.005 63.872 66.2H66.745L66.955 64.931Z" />
+  </g></g>
+  <g data-tex="1" data-pos="230.0 175.0 21" aria-label="1" fill="#14354f" stroke="none" transform="translate(230 175) scale(2.10787) translate(-64.2990 -59.4475)">
+    <g class="rotulo-matematico"><path d="M65.943 62.765V62.456H65.624C64.727 62.456 64.697 62.346 64.697 61.978V56.389C64.697 56.149 64.697 56.13 64.468 56.13C63.851 56.767 62.974 56.767 62.655 56.767V57.076C62.854 57.076 63.442 57.076 63.96 56.817V61.978C63.96 62.336 63.93 62.456 63.034 62.456H62.715V62.765C63.064 62.735 63.93 62.735 64.329 62.735S65.594 62.735 65.943 62.765Z" />
+  </g></g>
+  <g data-tex="-1" data-pos="230.0 325.0 21" aria-label="−1" fill="#14354f" stroke="none" transform="translate(230 325) scale(2.10787) translate(-68.1430 -59.4475)">
+    <g class="rotulo-matematico"><path d="M68.682 60.274C68.682 60.075 68.493 60.075 68.354 60.075H62.924C62.785 60.075 62.595 60.075 62.595 60.274S62.785 60.473 62.924 60.473H68.354C68.493 60.473 68.682 60.473 68.682 60.274Z" />
+    <path d="M73.691 62.765V62.456H73.373C72.476 62.456 72.446 62.346 72.446 61.978V56.389C72.446 56.149 72.446 56.13 72.217 56.13C71.599 56.767 70.723 56.767 70.404 56.767V57.076C70.603 57.076 71.191 57.076 71.709 56.817V61.978C71.709 62.336 71.679 62.456 70.782 62.456H70.464V62.765C70.812 62.735 71.679 62.735 72.078 62.735S73.343 62.735 73.691 62.765Z" />
+  </g></g>
+</svg>
+<figcaption aria-hidden="true">Figura 2 – Esboço qualitativo de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,</span> com três ramos.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" role="img" aria-label="Esboço de dois ramos com assíntotas" aria-describedby="semana_03ex-assintotas-3-desc">
+  <desc id="semana_03ex-assintotas-3-desc">Curva com máximo próximo de zero, assíntota vertical em 3 e assíntotas horizontais em 2 e −2.</desc>
+  <rect x="0" y="0" width="520" height="420" fill="#ffffff" />
+  <line x1="304" y1="44" x2="304" y2="238" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="304" y1="266" x2="304" y2="392" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="304" y1="174" x2="492" y2="174" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="35" y1="286" x2="122" y2="286" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="170" y1="286" x2="290" y2="286" stroke="#8095a5" stroke-width="1.25" stroke-dasharray="4 5" fill="none" stroke-linejoin="round" />
+  <line x1="35" y1="230" x2="490" y2="230" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M490.0000,230.0000 L481.0000,233.6500 L482.2000,230.0000 L481.0000,226.3500 Z" fill="#14354f" stroke="none" />
+  <line x1="160" y1="390" x2="160" y2="30" stroke="#14354f" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M160.0000,30.0000 L163.6500,39.0000 L160.0000,37.8000 L156.3500,39.0000 Z" fill="#14354f" stroke="none" />
+  <line x1="304" y1="224" x2="304" y2="236" stroke="#1f3a5f" stroke-width="1.6" />
+  <line x1="154" y1="174" x2="166" y2="174" stroke="#1f3a5f" stroke-width="1.6" />
+  <line x1="154" y1="286" x2="166" y2="286" stroke="#1f3a5f" stroke-width="1.6" />
+  <path d="M 38 281 C 82 277, 120 260, 140 246 C 150 240, 155 238, 160 238 C 165 238, 170 239, 175 242 C 205 256, 250 315, 278 360 C 288 376, 294 386, 298 392" stroke="#134f8a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 309 48 C 311 115, 324 152, 352 164 C 386 171, 432 172, 486 172" stroke="#134f8a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <g data-tex="x" data-pos="478.0 214.0 21" aria-label="x" fill="#14354f" stroke="none" transform="translate(478 214) scale(2.10787) translate(-64.5375 -60.6175)">
+    <g class="rotulo-matematico"><path d="M66.71 61.34C66.71 61.24 66.62 61.24 66.59 61.24C66.501 61.24 66.481 61.28 66.461 61.35C66.132 62.416 65.455 62.655 65.136 62.655C64.747 62.655 64.588 62.336 64.588 61.998C64.588 61.778 64.648 61.559 64.757 61.121L65.096 59.756C65.156 59.497 65.385 58.58 66.082 58.58C66.132 58.58 66.371 58.58 66.58 58.71C66.301 58.76 66.102 59.009 66.102 59.248C66.102 59.407 66.212 59.597 66.481 59.597C66.7 59.597 67.019 59.417 67.019 59.019C67.019 58.501 66.431 58.361 66.092 58.361C65.514 58.361 65.166 58.889 65.046 59.118C64.797 58.461 64.259 58.361 63.97 58.361C62.934 58.361 62.366 59.646 62.366 59.895C62.366 59.995 62.486 59.995 62.486 59.995C62.565 59.995 62.595 59.975 62.615 59.885C62.954 58.829 63.611 58.58 63.95 58.58C64.139 58.58 64.488 58.67 64.488 59.248C64.488 59.557 64.319 60.224 63.95 61.619C63.791 62.237 63.442 62.655 63.004 62.655C62.944 62.655 62.715 62.655 62.506 62.526C62.755 62.476 62.974 62.267 62.974 61.988C62.974 61.719 62.755 61.639 62.605 61.639C62.306 61.639 62.057 61.898 62.057 62.217C62.057 62.675 62.555 62.874 62.994 62.874C63.651 62.874 64.01 62.177 64.04 62.117C64.159 62.486 64.518 62.874 65.116 62.874C66.142 62.874 66.71 61.589 66.71 61.34Z" />
+  </g></g>
+  <g data-tex="y" data-pos="176.0 42.0 21" aria-label="y" fill="#14354f" stroke="none" transform="translate(176 42) scale(2.10787) translate(-64.3535 -61.5840)">
+    <g class="rotulo-matematico"><path d="M66.61 58.969C66.65 58.829 66.65 58.809 66.65 58.74C66.65 58.56 66.511 58.471 66.361 58.471C66.262 58.471 66.102 58.531 66.012 58.68C65.993 58.73 65.913 59.039 65.873 59.218L65.674 60.015L65.225 61.808C65.186 61.958 64.757 62.655 64.1 62.655C63.592 62.655 63.482 62.217 63.482 61.848C63.482 61.39 63.651 60.772 63.99 59.895C64.149 59.487 64.189 59.377 64.189 59.178C64.189 58.73 63.87 58.361 63.372 58.361C62.426 58.361 62.057 59.806 62.057 59.895C62.057 59.995 62.177 59.995 62.177 59.995C62.276 59.995 62.286 59.975 62.336 59.816C62.605 58.879 63.004 58.58 63.342 58.58C63.422 58.58 63.592 58.58 63.592 58.899C63.592 59.148 63.492 59.407 63.422 59.597C63.024 60.653 62.844 61.22 62.844 61.689C62.844 62.575 63.472 62.874 64.06 62.874C64.448 62.874 64.787 62.705 65.066 62.426C64.936 62.944 64.817 63.432 64.418 63.96C64.159 64.299 63.781 64.588 63.323 64.588C63.183 64.588 62.735 64.558 62.565 64.169C62.725 64.169 62.854 64.169 62.994 64.05C63.093 63.96 63.193 63.831 63.193 63.641C63.193 63.333 62.924 63.293 62.824 63.293C62.595 63.293 62.267 63.452 62.267 63.94C62.267 64.438 62.705 64.807 63.323 64.807C64.349 64.807 65.375 63.9 65.654 62.775L66.61 58.969Z" />
+  </g></g>
+  <g data-tex="3" data-pos="304.0 252.0 21" aria-label="3" fill="#14354f" stroke="none" transform="translate(304 252) scale(2.10787) translate(-64.2540 -59.5570)">
+    <g class="rotulo-matematico"><path d="M66.321 61.061C66.321 60.244 65.694 59.467 64.658 59.258C65.474 58.989 66.052 58.291 66.052 57.504C66.052 56.687 65.176 56.13 64.219 56.13C63.213 56.13 62.456 56.727 62.456 57.484C62.456 57.813 62.675 58.002 62.964 58.002C63.273 58.002 63.472 57.783 63.472 57.494C63.472 56.996 63.004 56.996 62.854 56.996C63.163 56.508 63.821 56.379 64.179 56.379C64.588 56.379 65.136 56.598 65.136 57.494C65.136 57.614 65.116 58.192 64.857 58.63C64.558 59.108 64.219 59.138 63.97 59.148C63.89 59.158 63.651 59.178 63.582 59.178C63.502 59.188 63.432 59.198 63.432 59.298C63.432 59.407 63.502 59.407 63.671 59.407H64.11C64.927 59.407 65.295 60.085 65.295 61.061C65.295 62.416 64.608 62.705 64.169 62.705C63.741 62.705 62.994 62.535 62.645 61.948C62.994 61.998 63.303 61.778 63.303 61.4C63.303 61.041 63.034 60.842 62.745 60.842C62.506 60.842 62.187 60.981 62.187 61.42C62.187 62.326 63.113 62.984 64.199 62.984C65.415 62.984 66.321 62.077 66.321 61.061Z" />
+  </g></g>
+  <g data-tex="2" data-pos="138.0 174.0 21" aria-label="2" fill="#14354f" stroke="none" transform="translate(138 174) scale(2.10787) translate(-64.2545 -59.4475)">
+    <g class="rotulo-matematico"><path d="M66.242 61.031H65.993C65.943 61.33 65.873 61.768 65.773 61.918C65.704 61.998 65.046 61.998 64.827 61.998H63.034L64.09 60.971C65.644 59.597 66.242 59.059 66.242 58.062C66.242 56.927 65.345 56.13 64.13 56.13C63.004 56.13 62.267 57.046 62.267 57.933C62.267 58.491 62.765 58.491 62.795 58.491C62.964 58.491 63.313 58.371 63.313 57.963C63.313 57.704 63.133 57.445 62.785 57.445C62.705 57.445 62.685 57.445 62.655 57.455C62.884 56.807 63.422 56.438 64 56.438C64.907 56.438 65.335 57.245 65.335 58.062C65.335 58.859 64.837 59.646 64.289 60.264L62.376 62.396C62.267 62.506 62.267 62.526 62.267 62.765H65.963L66.242 61.031Z" />
+  </g></g>
+  <g data-tex="-2" data-pos="138.0 286.0 21" aria-label="−2" fill="#14354f" stroke="none" transform="translate(138 286) scale(2.10787) translate(-68.2925 -59.4475)">
+    <g class="rotulo-matematico"><path d="M68.682 60.274C68.682 60.075 68.493 60.075 68.354 60.075H62.924C62.785 60.075 62.595 60.075 62.595 60.274S62.785 60.473 62.924 60.473H68.354C68.493 60.473 68.682 60.473 68.682 60.274Z" />
+    <path d="M73.99 61.031H73.741C73.691 61.33 73.622 61.768 73.522 61.918C73.452 61.998 72.795 61.998 72.576 61.998H70.782L71.838 60.971C73.393 59.597 73.99 59.059 73.99 58.062C73.99 56.927 73.094 56.13 71.878 56.13C70.752 56.13 70.015 57.046 70.015 57.933C70.015 58.491 70.513 58.491 70.543 58.491C70.713 58.491 71.061 58.371 71.061 57.963C71.061 57.704 70.882 57.445 70.533 57.445C70.454 57.445 70.434 57.445 70.404 57.455C70.633 56.807 71.171 56.438 71.749 56.438C72.655 56.438 73.084 57.245 73.084 58.062C73.084 58.859 72.586 59.646 72.038 60.264L70.125 62.396C70.015 62.506 70.015 62.526 70.015 62.765H73.711L73.99 61.031Z" />
+  </g></g>
+</svg>
+<figcaption aria-hidden="true">Figura 3 – Esboço qualitativo de uma função com dois ramos decrescentes.</figcaption>
+</figure>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 1
+</summary>
+<div class="destaque" id="semana_03ex-destaque-1" data-secao="Exercício 1">
+<p>A reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math> é uma assíntota vertical de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> se qualquer um dos limites laterais neste ponto é igual a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> ou <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</span></p>
+</div>
+<p>Os gráficos esboçados, supondo que representam a função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>,</span> sugerem as seguintes assíntotas verticais:</p>
+<ul>
+<li><strong>Gráfico 1:</strong> a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> é uma assíntota vertical, pois <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>−</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to0^-}f(x)=-\infty</annotation></semantics></math>,</span> ou porque <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to0^+}f(x)=+\infty</annotation></semantics></math>.</span></li>
+<li><strong>Gráfico 2:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-\pi/2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=\pi/2</annotation></semantics></math> são assíntotas verticais.</li>
+<li><strong>Gráfico 3:</strong> a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math> é uma assíntota vertical.</li>
+</ul>
+</details>
+<h3 id="semana_03ex-exercicio-2">Exercício 2</h3>
+<p>No limite <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></msub><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to a}\frac{f(x)}{g(x)}</annotation></semantics></math>,</span> quando o numerador se aproxima de um número diferente de zero e o denominador tende para zero com um sinal definido, temos um limite infinito. Neste caso, é necessário estudar o sinal da fração quando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> está próximo de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,</span> de modo a decidir se o limite é <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> ou <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</span> Por exemplo,</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mi>−</mi><mi>∞</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lim_{x\to1^+}\frac{x^2+4x-2}{1-x^3}=-\infty,</annotation></semantics></math></p>
+<p>pois o numerador se aproxima de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1^2+4\cdot1-2=3&gt;0</annotation></semantics></math> e o denominador se aproxima de zero por valores negativos, pois <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x&gt;1</annotation></semantics></math> (lembre que o limite é pela direita). Assim, a fração tem sinal negativo e, em módulo, fica muito grande.</p>
+<p>Siga este procedimento para calcular os limites abaixo. (<a href="https://www.youtube.com/watch?v=feJ06ey_E6c">veja vídeo</a>)</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>3</mn><mo>−</mo></msup></mrow></msub><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>8</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to3^-}\frac{2x-8}{x-3}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></msub><mfrac><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to2}\frac{1-4x}{(x-2)^2}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo></msup></mrow></msub><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to(-1)^+}\frac{x^2-2x+4}{x^2+x}</annotation></semantics></math></li>
+<li><strong>(d)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></msub><mfrac><msqrt><mrow><mn>4</mn><mi>x</mi><mo>+</mo><mn>8</mn></mrow></msqrt><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to2^-}\frac{\sqrt{4x+8}}{-x^2+3x-2}</annotation></semantics></math></li>
+</ul>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 2
+</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: center;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="semana_03ex-exercicio-3">Exercício 3</h3>
+<p>Calcular assíntotas verticais não é o mesmo que igualar denominadores a zero! Por exemplo, o denominador da função <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^2-4}{x-2}</annotation></semantics></math> se anula em <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math>,</span> mas</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}\frac{(x-2)(x+2)}{x-2}=4,</annotation></semantics></math></p>
+<p>e portanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math> não é assíntota vertical. Para as funções abaixo, determine os candidatos à assíntota para, em seguida, checar se cada um deles é de fato assíntota. (<a href="https://mat.unb.br/calculo1m/Textos/Modulo1/Semana4/volume-pistao.pdf">veja Exemplo 4 do Texto 1</a>)</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>12</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>28</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{3x+12}{x^2-3x-28}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x}{x^3-x}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{\operatorname{sen}(x)}{x}</annotation></semantics></math></li>
+</ul>
+<div class="destaque" id="semana_03ex-destaque-2" data-secao="Exercício 3">
+<p>Anular o denominador só fornece <strong>candidatos</strong> a assíntota vertical; quem confirma (ou descarta) cada candidato é o limite da função no ponto.</p>
+</div>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 3
+</summary>
+<ul>
+<li><strong>(a)</strong> Os candidatos são <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x=7</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=-4</annotation></semantics></math>.</span> Temos que <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mn>4</mn></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>3</mn><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to-4}f(x)=-3/11</annotation></semantics></math>,</span> e portanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=-4</annotation></semantics></math> não é assíntota. No outro ponto, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>7</mn><mo>−</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to7^-}f(x)=-\infty</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>7</mn><mo>+</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to7^+}f(x)=+\infty</annotation></semantics></math>,</span> e portanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x=7</annotation></semantics></math> é assíntota vertical.</li>
+<li><strong>(b)</strong> Os candidatos são <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x=-1</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>.</span> A primeira reta não é assíntota e as duas últimas são.</li>
+<li><strong>(c)</strong> O candidato é <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,</span> que não é assíntota, pois <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to0}\frac{\operatorname{sen}(x)}{x}=1</annotation></semantics></math>.</span></li>
+</ul>
+</details>
+<h3 id="semana_03ex-exercicio-4">Exercício 4</h3>
+<p>Explique o que significa dizer que a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">y=L</annotation></semantics></math> é uma assíntota horizontal da função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</span> Em seguida, considerando os gráficos esboçados no Exercício 1, determine as assíntotas horizontais sugeridas por cada um deles.</p>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 4
+</summary>
+<div class="destaque" id="semana_03ex-destaque-3" data-secao="Exercício 4">
+<p>A reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">y=L</annotation></semantics></math> é uma assíntota horizontal da função <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> quando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}f(x)=L</annotation></semantics></math> ou <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}f(x)=L</annotation></semantics></math>.</span></p>
+</div>
+<p>Os gráficos esboçados, supondo que representam a função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>,</span> sugerem as seguintes assíntotas horizontais:</p>
+<ul>
+<li><strong>Gráfico 1:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> são assíntotas horizontais, pois <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}f(x)=0</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}f(x)=-1</annotation></semantics></math>.</span></li>
+<li><strong>Gráfico 2:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math> são assíntotas horizontais, pois <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>±</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to\pm\infty}f(x)=\pm1</annotation></semantics></math> (isto é, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> em <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> em <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>).</span></li>
+<li><strong>Gráfico 3:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=-2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math> são assíntotas horizontais.</li>
+</ul>
+</details>
+<h3 id="semana_03ex-exercicio-5">Exercício 5</h3>
+<p>Em alguns casos, o cálculo do limite no infinito de frações pode ser feito identificando-se os termos dominantes do numerador e do denominador, e colocando-se um deles em evidência. Por exemplo,</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mfrac><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msup><mi>x</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></munder><mfrac><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mfrac><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac></mrow><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>0</mn><mrow><mi>−</mi><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\frac{x^2+4x-2}{1-x^3}=\lim_{x\to-\infty}\frac{x^3\left(\frac1x+\frac4{x^2}-\frac2{x^3}\right)}{x^3\left(\frac1{x^3}-1\right)}=\lim_{x\to-\infty}\frac{\frac1x+\frac4{x^2}-\frac2{x^3}}{\frac1{x^3}-1}=\frac{0}{-1}=0.</annotation></semantics></math></p>
+<p>Siga este procedimento para calcular os limites abaixo. (<a href="https://www.youtube.com/watch?v=wOwXEMUVsSE">veja vídeo</a>)</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mn>4</mn><mi>x</mi><mo>+</mo><mn>9</mn></mrow><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{4x+9}{2x^2-4x-1}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>8</mn></mrow><mrow><mn>8</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\frac{4x^2-4x+8}{8x-x^2}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{x^2+4}{x-1}</annotation></semantics></math></li>
+<li><strong>(d)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn></mrow><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>7</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\frac{8x^3-3}{2x^3+4x-7}</annotation></semantics></math></li>
+<li><strong>(e)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>±</mi><mi>∞</mi></mrow></msub><mfrac><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to\pm\infty}\frac{\sqrt{x^2-2x+2}}{x+1}</annotation></semantics></math></li>
+<li><strong>(f)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mi>x</mi><mo>+</mo><mroot><mi>x</mi><mn>3</mn></mroot></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\frac{x+\sqrt[3]{x}}{x^2+1}</annotation></semantics></math></li>
+</ul>
+<p>Dica: no item (e), lembre que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msup><mi>x</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sqrt{x^2}=|x|</annotation></semantics></math> e proceda como <a href="https://www.youtube.com/watch?v=BOvB0NtUBFg">neste vídeo</a>.</p>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 5
+</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> se <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to+\infty</annotation></semantics></math>;</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="semana_03ex-exercicio-6">Exercício 6</h3>
+<p>Calcule os limites abaixo.</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><msup><mn>1</mn><mo>−</mo></msup></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mfrac><mn>5</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x\to-1^-}\left(\frac{3}{x+1}-\frac{5}{x^2-1}\right)</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>5</mn><mo>−</mo></msup></mrow></msub><mfrac><msqrt><mrow><mn>25</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mrow><mn>5</mn><mo>−</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to5^-}\frac{\sqrt{25-x^2}}{5-x}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}(3x^3-4)</annotation></semantics></math></li>
+<li><strong>(d)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mn>5</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{5-4x}{2x-3}</annotation></semantics></math></li>
+<li><strong>(e)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mroot><mrow><mn>2</mn><mo>+</mo><mfrac><mn>3</mn><mi>x</mi></mfrac></mrow><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\sqrt[3]{2+\frac3x}</annotation></semantics></math></li>
+<li><strong>(f)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\cos(x)</annotation></semantics></math></li>
+<li><strong>(g)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mi>x</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mn>3</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{x+\operatorname{sen}^3(x)}{5x+6}</annotation></semantics></math></li>
+<li><strong>(h)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}\frac{x^2(1+\cos^2(x))}{(x+\cos(x))^2}</annotation></semantics></math></li>
+<li><strong>(i)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\left(\sqrt{x^2-1}-x\right)</annotation></semantics></math></li>
+<li><strong>(j)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}x\left(\sqrt{x^2-1}-x\right)</annotation></semantics></math></li>
+</ul>
+<p>Dica: se tiver dúvida nos dois últimos itens, veja o <a href="https://mat.unb.br/calculo1m/Textos/Modulo1/Semana4/concentracao-med.pdf">Exemplo 6 do Texto 2</a>. Para aqueles que envolvem as funções seno e cosseno, lembre que elas são periódicas e limitadas.</p>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 6
+</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mroot><mn>2</mn><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{2}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;">não existe</td>
+</tr>
+<tr>
+<td style="text-align: center;">(g)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(h)</td>
+<td style="text-align: left;">não existe</td>
+</tr>
+<tr>
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(j)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="semana_03ex-exercicio-7">Exercício 7</h3>
+<p>Determine todas as assíntotas das funções abaixo. (<a href="https://www.youtube.com/watch?v=r1OTT50sXio">veja vídeo</a>)</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">g(x)=\frac{2x^2+1}{2x^2-3x}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{2x}{\sqrt{x^2+4}}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{|x-2|}{x-2}</annotation></semantics></math></li>
+<li><strong>(d)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mi>x</mi><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x}{\sqrt{x^2-4}}</annotation></semantics></math></li>
+<li><strong>(e)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)=x+\operatorname{sen}(x)</annotation></semantics></math></li>
+<li><strong>(f)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mroot><mi>x</mi><mn>3</mn></mroot></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">se </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mfrac><mrow><mi>x</mi><mo>−</mo><mn>4</mn></mrow><mrow><msqrt><mi>x</mi></msqrt><mo>−</mo><mn>2</mn></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">se </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>≠</mo><mn>4</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(x)=\begin{cases}\frac{x+1}{\sqrt[3]{x}}, &amp; \text{se } x&lt;0,\\ \frac{x-4}{\sqrt{x}-2}, &amp; \text{se } x\ge0,\ x\ne4.\end{cases}</annotation></semantics></math></li>
+</ul>
+<p>Dica: se tiver dúvidas no item (f), <a href="https://www.youtube.com/watch?v=fKHzhL42ITk">veja este vídeo</a>.</p>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 7
+</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Assíntotas verticais</th>
+<th style="text-align: left;">Assíntotas horizontais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=3/2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=-2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;">não existem</td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></td>
+<td style="text-align: left;">não existem</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3 id="semana_03ex-exercicio-8">Exercício 8</h3>
+<p>Dizemos que uma reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math> é uma assíntota do gráfico de uma função <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> quando</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mtext mathvariant="normal">ou</mtext><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></munder><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}[f(x)-(mx+b)]=0\qquad\text{ou}\qquad\lim_{x\to-\infty}[f(x)-(mx+b)]=0.</annotation></semantics></math></p>
+<p>Quando <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math>,</span> temos a assíntota horizontal <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=b</annotation></semantics></math>.</span> Quando <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m\ne0</annotation></semantics></math>,</span> temos uma assíntota oblíqua. Por exemplo, a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y=x-4</annotation></semantics></math> é uma assíntota oblíqua de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^2-3x+2}{x+1}</annotation></semantics></math>,</span> uma vez que</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mn>6</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\left[\frac{x^2-3x+2}{x+1}-(x-4)\right]=\lim_{x\to+\infty}\left[\frac{(x^2-3x+2)-(x^2-3x-4)}{x+1}\right]=\lim_{x\to+\infty}\left[\frac{6}{x+1}\right]=0.</annotation></semantics></math></p>
+<p>Verifique, nos itens abaixo, que a reta dada é uma assíntota da função <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> indicada:</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=3x+2</annotation></semantics></math> de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>+</mo><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">f(x)=3x+2+\frac{\operatorname{sen}(x)}{x}</annotation></semantics></math>;</span></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">y=2x+6</annotation></semantics></math> de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{2x^3}{x^2-3x+1}</annotation></semantics></math>;</span></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=-x</annotation></semantics></math> de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">f(x)=\sqrt{x^2+1}</annotation></semantics></math>.</span></li>
+</ul>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 8
+</summary>
+<p>O gabarito original não apresenta resposta para este item, que pede uma verificação direta usando a definição de assíntota.</p>
+</details>
+<h3 id="semana_03ex-exercicio-9">Exercício 9</h3>
+<p>Para funções racionais <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{p(x)}{q(x)}</annotation></semantics></math> com <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">grau</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">grau</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{grau}(p)=1+\operatorname{grau}(q)</annotation></semantics></math>,</span> sempre há assíntota oblíqua. Por exemplo, se <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^2}{x+1}</annotation></semantics></math>,</span> então, dividindo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p(x)=x^2</annotation></semantics></math> por <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q(x)=x+1</annotation></semantics></math>,</span> obtemos que <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=x-1+\frac{1}{x+1}</annotation></semantics></math>,</span> donde segue que a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x-1</annotation></semantics></math> é uma assíntota oblíqua para <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</span> Determine as assíntotas oblíquas das funções racionais abaixo:</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^3}{x^2+1}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^4+1}{x^3+x^2}</annotation></semantics></math></li>
+</ul>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 9
+</summary>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x-1</annotation></semantics></math></li>
+</ul>
+</details>
+<h3 id="semana_03ex-exercicio-10">Exercício 10</h3>
+<p>Se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math> é uma assíntota oblíqua de <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,</span> então</p>
+<p class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mi>m</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">e</mtext><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{f(x)}{x}=m\qquad\text{e}\qquad\lim_{x\to+\infty}[f(x)-mx]=b.</annotation></semantics></math></p>
+<p>Logo, uma estratégia para encontrar as assíntotas é verificar se o limite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}\frac{f(x)}{x}</annotation></semantics></math> é finito. Em caso afirmativo, denotamos por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> o valor deste limite e verificamos se o limite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}[f(x)-mx]</annotation></semantics></math> é finito. Se este também for finito, denotamos por <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> seu resultado e obtemos assim a assíntota <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math>.</span> O mesmo vale quando <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to-\infty</annotation></semantics></math>.</span> Utilize este procedimento para calcular as assíntotas das funções abaixo:</p>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">f(x)=\sqrt{x^2+3}</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mroot><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">f(x)=\sqrt[3]{8x^3-5x}</annotation></semantics></math></li>
+<li><strong>(c)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac{x^2+1}{3x-1}</annotation></semantics></math></li>
+</ul>
+<div class="destaque" id="semana_03ex-destaque-4" data-secao="Exercício 10">
+<p>Resumindo a estratégia: calcule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">m=\lim_{x\to+\infty}\frac{f(x)}{x}</annotation></semantics></math> (e o mesmo em <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>);</span> se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> for finito, calcule <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">b=\lim_{x\to+\infty}[f(x)-mx]</annotation></semantics></math>;</span> se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> também for finito, a assíntota é <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math>.</span></p>
+</div>
+<details class="conferir">
+<summary>
+Conferir a resposta do item 10
+</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Assíntota(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=-x</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y=2x</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mi>x</mi><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>9</mn></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{x}{3}+\frac{1}{9}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="semana_03ex-respostas">Respostas</h2>
+<h3 id="semana_03ex-resposta-1">Resposta 1</h3>
+<div class="destaque" id="semana_03ex-destaque-5" data-secao="Resposta 1">
+<p>A reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math> é uma assíntota vertical de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> se qualquer um dos limites laterais neste ponto é igual a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> ou <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</span></p>
+</div>
+<p>Os gráficos esboçados, supondo que representam a função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>,</span> sugerem as seguintes assíntotas verticais:</p>
+<ul>
+<li><strong>Gráfico 1:</strong> a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> é uma assíntota vertical, pois <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>−</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to0^-}f(x)=-\infty</annotation></semantics></math>,</span> ou porque <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to0^+}f(x)=+\infty</annotation></semantics></math>.</span></li>
+<li><strong>Gráfico 2:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-\pi/2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=\pi/2</annotation></semantics></math> são assíntotas verticais.</li>
+<li><strong>Gráfico 3:</strong> a reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math> é uma assíntota vertical.</li>
+</ul>
+<h3 id="semana_03ex-resposta-2">Resposta 2</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: center;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="semana_03ex-resposta-3">Resposta 3</h3>
+<ul>
+<li><strong>(a)</strong> Os candidatos são <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x=7</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=-4</annotation></semantics></math>.</span> Temos que <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mn>4</mn></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>3</mn><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to-4}f(x)=-3/11</annotation></semantics></math>,</span> e portanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=-4</annotation></semantics></math> não é assíntota. No outro ponto, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>7</mn><mo>−</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to7^-}f(x)=-\infty</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>7</mn><mo>+</mo></msup></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to7^+}f(x)=+\infty</annotation></semantics></math>,</span> e portanto <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x=7</annotation></semantics></math> é assíntota vertical.</li>
+<li><strong>(b)</strong> Os candidatos são <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">x=-1</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>.</span> A primeira reta não é assíntota e as duas últimas são.</li>
+<li><strong>(c)</strong> O candidato é <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>,</span> que não é assíntota, pois <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mrow><mi mathvariant="normal">sen</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to0}\frac{\operatorname{sen}(x)}{x}=1</annotation></semantics></math>.</span></li>
+</ul>
+<h3 id="semana_03ex-resposta-4">Resposta 4</h3>
+<div class="destaque" id="semana_03ex-destaque-6" data-secao="Resposta 4">
+<p>A reta <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">y=L</annotation></semantics></math> é uma assíntota horizontal da função <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> quando <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}f(x)=L</annotation></semantics></math> ou <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}f(x)=L</annotation></semantics></math>.</span></p>
+</div>
+<p>Os gráficos esboçados, supondo que representam a função <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>,</span> sugerem as seguintes assíntotas horizontais:</p>
+<ul>
+<li><strong>Gráfico 1:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> são assíntotas horizontais, pois <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to+\infty}f(x)=0</annotation></semantics></math> e <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to-\infty}f(x)=-1</annotation></semantics></math>.</span></li>
+<li><strong>Gráfico 2:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math> são assíntotas horizontais, pois <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">lim</mi><mo>&#8289;</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>±</mi><mi>∞</mi></mrow></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to\pm\infty}f(x)=\pm1</annotation></semantics></math> (isto é, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> em <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> em <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>).</span></li>
+<li><strong>Gráfico 3:</strong> as retas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=-2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math> são assíntotas horizontais.</li>
+</ul>
+<h3 id="semana_03ex-resposta-5">Resposta 5</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> se <span class="nb"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to+\infty</annotation></semantics></math>;</span> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> se <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">x\to-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="semana_03ex-resposta-6">Resposta 6</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mroot><mn>2</mn><mn>3</mn></mroot><annotation encoding="application/x-tex">\sqrt[3]{2}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;">não existe</td>
+</tr>
+<tr>
+<td style="text-align: center;">(g)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(h)</td>
+<td style="text-align: left;">não existe</td>
+</tr>
+<tr>
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(j)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="semana_03ex-resposta-7">Resposta 7</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Assíntotas verticais</th>
+<th style="text-align: left;">Assíntotas horizontais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=3/2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y=2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=-2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(d)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-2</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(e)</td>
+<td style="text-align: left;">não existem</td>
+<td style="text-align: left;">não existem</td>
+</tr>
+<tr>
+<td style="text-align: center;">(f)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></td>
+<td style="text-align: left;">não existem</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="semana_03ex-resposta-8">Resposta 8</h3>
+<p>O gabarito original não apresenta resposta para este item, que pede uma verificação direta usando a definição de assíntota.</p>
+<h3 id="semana_03ex-resposta-9">Resposta 9</h3>
+<ul>
+<li><strong>(a)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math></li>
+<li><strong>(b)</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x-1</annotation></semantics></math></li>
+</ul>
+<h3 id="semana_03ex-resposta-10">Resposta 10</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Item</th>
+<th style="text-align: left;">Assíntota(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=-x</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y=2x</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mi>x</mi><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>9</mn></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{x}{3}+\frac{1}{9}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<!-- revisão: corrigidos apenas erros evidentes de digitação do original ("assíntota verticais" → "assíntotas verticais", "valor negativos" → "valores negativos", "no no item" → "no item"); normalizada a notação de x≠4. No item 8, o gabarito original não traz resposta. -->
+
+<a class="top" href="#inicio">Voltar ao início ↑</a></article>
+<footer>Universidade de Brasília &nbsp; · &nbsp; MAT / IE &nbsp; · &nbsp; Cálculo 1 &nbsp; · &nbsp; Módulo 1 &nbsp; · &nbsp; <a href="../../sobre.html">Autores e licença</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license">CC BY-NC-SA 4.0</a></footer></main></div>
+<script src="../../assets/js/navegacao.js"></script><script src="../../assets/js/progresso.js"></script></body></html>

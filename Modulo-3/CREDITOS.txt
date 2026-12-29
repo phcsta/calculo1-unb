@@ -1,0 +1,30 @@
+Cálculo 1 · Módulo 3 (semanas 11 a 15): quem fez cada parte
+Base: PDFs originais das semanas (slides e textos preservados em cada pasta).
+Semana 15: as Aulas 24 e 25 vêm da apostila do Projeto Elos (apostila-elos.pdf, páginas 1 a 3 e 4 a 8),
+pois a semana não tem textos teóricos próprios.
+
+Semanas 11 a 15: Gemini Neon (Medium), pelo Antigravity CLI na conta pessoal do usuário
+  Os 45 textos e as 70 figuras novas. Treze figuras reaproveitadas de semanas anteriores.
+  As Semanas 11 e 12 estavam previstas para o Savant (subq-savant-1.4-free), que ficou
+  indisponível no OpenCode em 23/12/2026 ("Model unavailable"); por decisão do usuário,
+  passaram ao Gemini. O Savant não produziu nenhuma parte deste módulo.
+
+Luna (gpt-5.6-luna):
+  Inventário das figuras a partir das páginas renderizadas dos PDFs, pré-leitura dos PDFs
+  (erros do original), conferência de todos os textos e conferência visual das figuras
+  (original lado a lado com a figura refeita). Conferência do mapa de conhecimentos.
+
+Mapa de conhecimentos do Módulo 3: rascunho do Gemini, conferência da Luna, curadoria de Claude.
+
+Curadoria e coordenação: Claude.
+  Correções conferidas contra os PDFs antes do envio (entre elas o limite superior 1 no
+  Exemplo 4 do TFC, ∫√(4+x²) na Aula 25, D = 50/11, F(x) = hx²/2 + ω²x⁴/(8g), a recorrência
+  I_n para n ≥ 2 e as respostas 1(a), 5(h) e 5(i) da lista da Semana 14).
+  Apontamentos da pré-leitura rejeitados após conferência: a área 7/3 do exercício 4(c) da
+  Semana 11 está certa; o sistema A = 0, B = 1, A − B = 4 em frações parciais é o sistema
+  impossível que o texto quer mostrar.
+  Três figuras que faltavam no inventário (gráficos de f na solução de concavidade, de P no
+  esboço de gráficos e de A(x) no gabarito da Semana 10, com o máximo corrigido para 32).
+  Extração da apostila corrigida pelas fontes tipográficas (símbolos trocados no PDF).
+  Gerador: a saída do Pandoc passou a ser lida de arquivo; pelo stdout, páginas acima de
+  ~64 KB perdiam trechos (o que corrigiu também três documentos dos Módulos 0 e 2).

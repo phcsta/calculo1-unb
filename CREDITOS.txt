@@ -1,0 +1,9 @@
+Cálculo 1 · página do curso e Mapa de conhecimentos
+
+Mapa de conhecimentos (curso/mapa.json):
+- Rascunho dos conceitos e pré-requisitos: Gemini Neon (Medium), via Antigravity.
+- Conferência dos links: Luna (gpt-5.6-luna).
+- Revisão pedagógica: professor da disciplina (2026-12-22).
+- Curadoria, conferência com os textos e montagem da página: Claude.
+
+Os créditos de cada módulo estão em Modulo-N/CREDITOS.txt, quando houver.

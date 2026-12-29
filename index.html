@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><meta name="author" content="Departamento de Matemática · Universidade de Brasília"><meta name="theme-color" content="#00683d"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Cálculo 1 · Universidade de Brasília"><meta property="og:description" content="Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília: roteiros, textos, listas, treino e mapa de conhecimentos."><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">
+<title>Cálculo 1 · Universidade de Brasília</title><link rel="stylesheet" href="assets/css/curso.css"><style>
+.mapa-caixa{overflow-x:auto;margin:1.2em 0 1.6em;-webkit-overflow-scrolling:touch}
+svg.mapa{display:block;min-width:740px;max-width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.faixa{fill:#f4f8f6;stroke:none}.faixa.m2{fill:#f2f6fa}.faixa.m3{fill:#f6f4fa}
+.faixa-rot{font-size:10.5px;font-weight:700;letter-spacing:.12em;fill:#00683d}.sem-rot{font-size:10.5px;font-weight:600;fill:#7a8b99}.sem-linha{stroke:#dfe7ec;stroke-width:1}
+.aresta{fill:none;stroke:#9fb1bf;stroke-width:1.2;opacity:.55;marker-end:url(#seta);color:#9fb1bf;transition:opacity .15s}
+.no{cursor:pointer;outline:none}.no rect{fill:#fff;stroke:#9fb1bf;stroke-width:1.2;transition:fill .15s,stroke .15s}
+.no text{font-size:11.2px;fill:#112f4a;pointer-events:none}.no .marca{font-size:11px;font-weight:700;fill:#15803d;display:none}
+.no:hover rect,.no:focus-visible rect{stroke:#00683d;stroke-width:2}
+.no.ok rect{fill:#e3f3ea;stroke:#15803d}.no.ok .marca{display:inline}
+.no.pronto rect{stroke:#00683d;stroke-width:2;stroke-dasharray:5 3}
+.sel .no,.sel .aresta{opacity:.22}
+.sel .no.anc,.sel .no.des,.sel .no.atual{opacity:1}
+.sel .aresta.anc{opacity:1;stroke:#1d5fa8;color:#1d5fa8;stroke-width:2}
+.sel .aresta.des{opacity:1;stroke:#c2410c;color:#c2410c;stroke-width:2}
+.no.anc rect{stroke:#1d5fa8;stroke-width:2}.no.des rect{stroke:#c2410c;stroke-width:2}
+.no.atual rect{fill:#112f4a;stroke:#112f4a}.no.atual text{fill:#fff}.no.atual .marca{fill:#9be3b8}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px/1.4 -apple-system,Arial,sans-serif;color:#506578;margin:.4em 0}
+.legenda i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:2px solid}
+.legenda .l-anc{border-color:#1d5fa8}.legenda .l-des{border-color:#c2410c}.legenda .l-ok{border-color:#15803d;background:#e3f3ea}
+.legenda .l-pronto{border-color:#00683d;border-style:dashed}
+.painel{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-top:3px solid var(--green);
+  padding:12px 0 4px;margin-top:22px;color:var(--ink)}
+.painel h2{font:700 19px/1.25 Georgia,serif;margin:.1em 0 .3em}.painel p{margin:.3em 0 .7em}
+.painel .rot{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin:.9em 0 .3em}
+.painel .chips{display:flex;flex-wrap:wrap;gap:5px}.painel .chips button{font:13px -apple-system,Arial,sans-serif;
+  border:1px solid #c9d3dc;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+.painel .chips button.ant{border-color:#1d5fa8;color:#1d5fa8}.painel .chips button.pos{border-color:#c2410c;color:#c2410c}
+.painel ul{padding-left:1.1em;margin:.2em 0}.painel li{margin:.25em 0}.painel li small{color:var(--muted)}
+.painel label{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:.9em;cursor:pointer}
+.painel .vazio{color:var(--muted)}
+.progresso-mapa{font:14px -apple-system,Arial,sans-serif;color:var(--muted)}
+.lista-conceitos h3{font:700 15px -apple-system,Arial,sans-serif;margin:1.2em 0 .3em;color:var(--green)}
+.lista-conceitos li{margin:.3em 0}.lista-conceitos small{color:var(--muted)}
+.curso-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:1.4em 0}
+.curso-cartoes section{border:1px solid var(--line);border-top:3px solid var(--green);border-radius:8px;padding:14px 16px}
+.curso-cartoes section.prep{border-top-color:#b9c7d1;color:var(--muted)}
+.curso-cartoes h2{font:700 21px Georgia,serif;margin:.1em 0 .4em}.curso-cartoes ol{padding-left:1.2em;margin:.3em 0;font-size:15px}
+.curso-cartoes .num{font:700 11px -apple-system,Arial,sans-serif;letter-spacing:.12em;color:var(--green)}
+.curso-cartoes .abrir{font:600 14px -apple-system,Arial,sans-serif}.curso-cartoes section,.curso-cartoes p,.curso-cartoes li{text-align:left;hyphens:manual}.curso-cartoes p{font-size:16px;line-height:1.5}
+.painel .fechar{display:none}
+@media(max-width:930px){.painel.aberto{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:50vh;overflow:auto;background:#fff;margin:0;padding:12px 18px 18px;box-shadow:0 -6px 24px rgba(17,47,74,.18);border-top:3px solid var(--green)}.painel.aberto .fechar{display:block;float:right;font:600 13px -apple-system,Arial,sans-serif;border:1px solid #c9d3dc;background:#fff;border-radius:5px;padding:3px 10px;cursor:pointer}body.com-painel main{padding-bottom:50vh}}
+</style><style>aside nav span.prep{display:block;color:#93a3b0;padding:7px 0 7px 14px;font-size:14px}aside nav span.prep b{margin-right:.6em}</style></head>
+<body id="inicio"><a class="skip" href="#texto">Ir ao texto</a>
+<header><div><img src="assets/img/logo-unb.jpg" alt="Universidade de Brasília"><span>Departamento de Matemática</span></div>
+<div class="trilha"><a href="index.html">Cálculo 1</a></div></header>
+<div class="layout"><aside><div class="lateral"><nav aria-label="Curso"><strong>Cálculo 1</strong><a href="index.html" aria-current="page"><b>⌂</b>Página do curso</a><a href="mapa.html"><b>◈</b>Mapa de conhecimentos</a><a href="Modulo-0/index.html"><b>00</b>Módulo 0: pré-cálculo</a><a href="Modulo-1/index.html"><b>01</b>Módulo 1: semanas 1 a 5</a><a href="Modulo-2/index.html"><b>02</b>Módulo 2: semanas 6 a 10</a><a href="Modulo-3/index.html"><b>03</b>Módulo 3: semanas 11 a 15</a><a href="sobre.html"><b>©</b>Autores e licença</a></nav></div></aside>
+<main id="texto" class="single"><h1 class="cover">Cálculo 1</h1>
+<p>Material de estudo de Cálculo 1 da Universidade de Brasília, organizado em módulos e semanas. Cada semana começa pelo
+<em>Roteiro de estudos</em>, que indica a ordem de vídeos, textos e listas.</p>
+<p class="dica-revisao">Para se orientar no curso todo, use o <a href="mapa.html">Mapa de conhecimentos</a>: ele mostra o que cada
+assunto exige antes, o que ele abre adiante e onde estudar cada conceito. Antes de começar, faça o
+<a href="Modulo-0/diagnostico.html">diagnóstico de pré-cálculo</a> do Módulo 0.</p>
+<div class="curso-cartoes"><section><span class="num">MÓDULO 0 · ANTES DA SEMANA 01</span><h2><a href="Modulo-0/index.html">Pré-cálculo</a></h2><p>Diagnóstico de 33 questões sobre a matemática que o Cálculo 1 usa, com indicação do que estudar na apostila do Projeto Elos e fichas de complemento.</p><p class="abrir"><a href="Modulo-0/diagnostico.html">Fazer o diagnóstico →</a> &nbsp; <a href="Modulo-0/index.html">Visão geral</a></p></section><section><span class="num">MÓDULO 1 · SEMANAS 01 A 05</span><h2><a href="Modulo-1/index.html">Módulo 1</a></h2><ol start="1"><li><a href="Modulo-1/semana-01/index.html">Introdução ao cálculo</a></li><li><a href="Modulo-1/semana-02/index.html">Limite no ponto</a></li><li><a href="Modulo-1/semana-03/index.html">Limites e assíntotas</a></li><li><a href="Modulo-1/semana-04/index.html">Continuidade</a></li><li><a href="Modulo-1/semana-05/index.html">Retas tangentes, derivadas e regras de derivação</a></li></ol><p class="abrir"><a href="Modulo-1/index.html">Abrir o módulo →</a> &nbsp; <a href="Modulo-1/treino.html">Treino</a></p></section><section><span class="num">MÓDULO 2 · SEMANAS 06 A 10</span><h2><a href="Modulo-2/index.html">Módulo 2</a></h2><ol start="6"><li><a href="Modulo-2/semana-06/index.html">Regra da cadeia e derivadas de funções elementares</a></li><li><a href="Modulo-2/semana-07/index.html">Derivação implícita e taxas relacionadas</a></li><li><a href="Modulo-2/semana-08/index.html">Máximos e mínimos em intervalos fechados</a></li><li><a href="Modulo-2/semana-09/index.html">Teorema do Valor Médio e otimização</a></li><li><a href="Modulo-2/semana-10/index.html">Concavidade, esboço de gráficos e Regra de L&#x27;Hôpital</a></li></ol><p class="abrir"><a href="Modulo-2/index.html">Abrir o módulo →</a> &nbsp; <a href="Modulo-2/treino.html">Treino</a></p></section><section><span class="num">MÓDULO 3 · SEMANAS 11 A 15</span><h2><a href="Modulo-3/index.html">Módulo 3</a></h2><ol start="11"><li><a href="Modulo-3/semana-11/index.html">Integral definida, Teorema Fundamental do Cálculo e áreas</a></li><li><a href="Modulo-3/semana-12/index.html">Integrais indefinidas e regra de substituição</a></li><li><a href="Modulo-3/semana-13/index.html">Integração por partes e volumes de sólidos de revolução</a></li><li><a href="Modulo-3/semana-14/index.html">Integração por frações parciais e comprimento de arco</a></li><li><a href="Modulo-3/semana-15/index.html">Funções trigonométricas inversas e substituição trigonométrica</a></li></ol><p class="abrir"><a href="Modulo-3/index.html">Abrir o módulo →</a> &nbsp; <a href="Modulo-3/treino.html">Treino</a></p></section></div>
+<p class="autoria">Material elaborado por professores do Departamento de Matemática da UnB e disponível sob a licença <span class="nb">CC BY-NC-SA 4.0</span>. Veja <a href="sobre.html">autores, licença e como citar</a>.</p>
+<footer>Universidade de Brasília &nbsp; · &nbsp; MAT / IE &nbsp; · &nbsp; Cálculo 1 &nbsp; · &nbsp; Página do curso &nbsp; · &nbsp; <a href="sobre.html">Autores e licença</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license">CC BY-NC-SA 4.0</a></footer></main></div>
+<script src="assets/js/navegacao.js"></script><script src="assets/js/progresso.js"></script></body></html>

@@ -1,0 +1,40 @@
+# Cálculo 1 · Universidade de Brasília
+
+Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília, organizado em módulos e semanas.
+
+- **Módulo 0:** diagnóstico de pré-cálculo (33 questões) e fichas de revisão.
+- **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
+- **Treino:** exercícios sorteados, com correção automática.
+- **Mapa de conhecimentos:** pré-requisitos de cada assunto e onde estudá-lo.
+
+O site é estático: HTML, CSS e JavaScript, com a matemática em MathML, sem dependências nem etapa de compilação. Para usar, abra `index.html` no navegador ou publique a pasta em qualquer servidor de páginas estáticas, como o GitHub Pages.
+
+## Estrutura
+
+```
+index.html            página do curso
+mapa.html             mapa de conhecimentos
+sobre.html            autores, licença e como citar
+Modulo-0/             pré-cálculo
+Modulo-1/ … Modulo-3/ semanas 01 a 15 (cada semana em semana-NN/)
+assets/               fonte, CSS, JavaScript e imagens compartilhados
+ferramentas/          scripts de manutenção (não fazem parte do site)
+```
+
+O progresso do aluno (itens marcados, placar do treino, resultado do diagnóstico) fica salvo só no navegador dele (`localStorage`). Nenhum dado é enviado a servidor.
+
+## Manutenção
+
+Verificar os links externos (YouTube, mat.unb.br):
+
+```
+python3 ferramentas/verificar-links.py
+```
+
+O script não altera o site. Ele gera `relatorio-links.md` e termina com código 1 se houver link quebrado.
+
+## Autores e licença
+
+O material resulta de anos de trabalho de professores do Departamento de Matemática da UnB; a lista completa está em [sobre.html](sobre.html). A versão em páginas foi coordenada e supervisionada pelo professor Paulo Henrique da Costa, com apoio de ferramentas de inteligência artificial (créditos detalhados nos arquivos `CREDITOS.txt`).
+
+Conteúdo sob a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Exceções: a marca e o logotipo da UnB, a fonte Latin Modern Math (GUST Font License) e os conteúdos hospedados em outros sites. Veja [LICENSE.md](LICENSE.md).
