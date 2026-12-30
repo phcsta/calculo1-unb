@@ -365,8 +365,9 @@ function epsilondelta(raiz) {
   botao(lin, 'Procurar um δ', () => { const d = maiorDelta(); if (d) dD.set(Math.floor(d * 0.95 * 1000) / 1000 || 0.005); else { desenhar(); nota.textContent = `Nenhum δ funciona para ε = ${fmt(eps, 3)}: perto de a, f(x) sempre escapa da faixa. Logo o limite não é ${fmt(c.L, 2)}.`; } });
   botao(lin, 'Diminuir ε', () => dE.set(Math.max(0.02, Math.round(eps / 2 * 100) / 100)), 'lab-sec');
   sel.addEventListener('change', () => { c = CASOS[sel.value]; g.set(...c.jan); desenhar(); });
-  // maior desvio |f(x) − L| em 0 < |x − a| < d (por amostragem)
-  const desvio = d => { let m = 0; for (let i = 1; i <= 400; i++) { const t = d * i / 400; for (const x of [c.a - t, c.a + t]) { const y = c.f(x); if (isFinite(y)) m = Math.max(m, Math.abs(y - c.L)); } } return m; };
+  // maior desvio |f(x) − L| em 0 < |x − a| < d (por amostragem). O intervalo é aberto: x = a ± d fica de fora,
+  // então a última amostra fica logo antes da ponta (com δ = 0,2 e ε = 0,84 em x², o δ serve).
+  const desvio = d => { let m = 0; for (let i = 1; i <= 400; i++) { const t = d * (i / 400) * (1 - 1e-9); for (const x of [c.a - t, c.a + t]) { const y = c.f(x); if (isFinite(y)) m = Math.max(m, Math.abs(y - c.L)); } } return m; };
   function maiorDelta() { if (desvio(1e-4) >= eps) return 0; let lo = 1e-4, hi = 1.5; if (desvio(hi) < eps) return hi;
     for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (desvio(m) < eps) lo = m; else hi = m; } return lo; }
   function desenhar() {
@@ -380,7 +381,9 @@ function epsilondelta(raiz) {
     for (const [u, v] of [[a - del, a - del * 1e-3], [a + del * 1e-3, a + del]]) k.appendChild(g.curva(f, u, v, ok ? 'lab-trecho-ok' : 'lab-trecho-falha', 200));
     k.appendChild(g.ponto(a, L, 'lab-aberto', 4.5));
     g.texto(o.x0 + (o.x1 - o.x0) * 0.02, L + eps, 'L + ε', { dy: '-4' }); g.texto(o.x0 + (o.x1 - o.x0) * 0.02, L - eps, 'L − ε', { dy: '13' });
-    ler.innerHTML = `a = ${fmt(a, 2)} · L = ${fmt(L, 2)}<br>maior |f(x) − L| com 0 &lt; |x − a| &lt; δ: <b>${fmt(dev, 4)}</b> ${ok ? '&lt;' : '≥'} ε = ${fmt(eps, 3)}`;
+    const ponta = ok && eps - dev < 1e-6;   // o desvio se aproxima de ε só nas pontas, que não entram
+    ler.innerHTML = `a = ${fmt(a, 2)} · L = ${fmt(L, 2)}<br>maior |f(x) − L| com 0 &lt; |x − a| &lt; δ: <b>${ponta ? 'menor que ' + fmt(eps, 3) : fmt(dev, 4)}</b> ${ponta ? '' : (ok ? '&lt;' : '≥') + ' ε = ' + fmt(eps, 3)}`
+      + (ponta ? `<br><small>|f(x) − L| = ε só em x = a ± δ, que ficam de fora: a desigualdade 0 &lt; |x − a| &lt; δ é estrita.</small>` : '');
     nota.textContent = ok ? `Este δ serve para este ε. Diminua ε e veja se ainda dá para achar δ.` : 'Este δ não serve: algum x perto de a leva f(x) para fora da faixa. Diminua δ.';
   }
   g.set(...c.jan); dD.atual(); dE.atual();
