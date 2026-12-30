@@ -512,11 +512,78 @@ function acumulacao(raiz) {
   montar();
 }
 
+// ------------------------------------------------------------------ prever antes de mexer
+// Cada laboratório começa com uma pergunta: o estudante registra o que espera, testa e só então confere.
+// "ok" é o índice da alternativa correta.
+const PREV = {
+  'aproxime:s02-ex2': { q: 'Em x = 1 a fórmula dá 0/0, então f(1) não existe. O que você espera de f(x) quando x se aproxima de 1?',
+    op: ['f(x) fica perto de um número', 'f(x) cresce sem limite', 'não dá para dizer nada, porque f(1) não existe'], ok: 0,
+    exp: 'O limite olha os valores de f perto de 1, e não em 1. Para x ≠ 1, a fração simplifica para x(x + 2)/(x + 1), que se aproxima de 3/2.' },
+  'aproxime:s03-ex3': { q: 'Perto de x = 1, o numerador de f se aproxima de −1 e o denominador 1 − x se aproxima de 0. O que você espera?',
+    op: ['f(x) → +∞ pelos dois lados', 'f(x) → −∞ pela esquerda e +∞ pela direita', 'f(x) → +∞ pela esquerda e −∞ pela direita', 'f(x) fica perto de um número'], ok: 1,
+    exp: 'Pela esquerda (x < 1), 1 − x é positivo e pequeno: −1 dividido por um positivo pequeno vai a −∞. Pela direita, 1 − x é negativo e o quociente vai a +∞.' },
+  confronto: { q: 'Com r pequeno, como r = 0,3, o gráfico de |x|ʳ·sen(1/x) oscila muito perto de 0. O que acontece com o limite em x = 0?',
+    op: ['é 0', 'não existe, porque sen(1/x) oscila', 'só é 0 quando r ≥ 1'], ok: 0,
+    exp: 'Como |sen(1/x)| ≤ 1, vale −|x|ʳ ≤ f(x) ≤ |x|ʳ, e |x|ʳ → 0 para qualquer r > 0. Pelo Teorema do Confronto, o limite é 0: a oscilação fica espremida.' },
+  imposto: { q: 'Qual dedução c elimina o salto do imposto em r = 10 mil?',
+    op: ['c = 0,5', 'c = 1', 'c = 1,5', 'nenhuma dedução elimina o salto'], ok: 1,
+    exp: 'O limite pela esquerda é 0 e o limite pela direita é 0,1·10 − c = 1 − c. Eles coincidem quando c = 1.' },
+  bisseccao: { q: 'A cada clique em "Dividir ao meio", o que acontece com o erro máximo da aproximação?',
+    op: ['cai pela metade', 'cai para um décimo', 'diminui 1 unidade'], ok: 0,
+    exp: 'O intervalo que contém a raiz fica com a metade do tamanho, e o erro máximo cai junto. São precisos cerca de 3,3 cliques para ganhar uma casa decimal, pois 2³·³ ≈ 10.' },
+  tangente: { q: 'Em f(x) = x², quando a passa de valores negativos para positivos, o que acontece com a inclinação da tangente?',
+    op: ['é sempre positiva', 'passa de negativa para positiva, valendo 0 em a = 0', 'é a mesma para todo a'], ok: 1,
+    exp: 'A inclinação é f′(a) = 2a: negativa para a < 0, nula no vértice e positiva para a > 0.' },
+  aviao: { q: 'Se o ponto de disparo x₀ andar para a direita, onde o tiro atinge o eixo Ox?',
+    op: ['mais longe', 'mais perto', 'no mesmo lugar'], ok: 0,
+    exp: 'A tangente em (x₀, 1 + 1/x₀) atinge o eixo em x = x₀² + 2x₀, que cresce com x₀. O alvo em 8 pede x₀² + 2x₀ = 8, ou seja, x₀ = 2.' },
+  barraca: { q: 'Os lados da frente medem 3 m. Qual altura h dá a barraca de maior volume?',
+    op: ['a maior possível, perto de 3 m', 'uma altura intermediária, perto de 2,1 m', 'uma altura pequena, perto de 1 m'], ok: 1,
+    exp: 'Alta demais, a barraca fica estreita; baixa demais, fica achatada. V′(h) = 0 quando 9 − h² = h², isto é, h = 3/√2 ≈ 2,12 m.' },
+  epsilondelta: { q: 'Você encontrou um δ que funciona para um certo ε. Se diminuir ε, o que acontece com o δ?',
+    op: ['em geral, precisa diminuir também', 'o mesmo δ sempre continua servindo', 'precisa aumentar'], ok: 0,
+    exp: 'Uma faixa mais estreita em torno de L exige x mais perto de a. O δ depende de ε. O limite existe quando, para todo ε > 0, algum δ funciona.' },
+  secante: { q: 'Quando x se aproxima de a, o que acontece com a inclinação (f(x) − f(a))/(x − a) da secante?',
+    op: ['se aproxima de f′(a)', 'vai a infinito, porque x − a → 0', 'vai a 0, porque f(x) − f(a) → 0'], ok: 0,
+    exp: 'Numerador e denominador vão juntos a zero (0/0), e o quociente se aproxima de um número: a inclinação da tangente, f′(a).' },
+  riemann: { q: 'Com f(x) = x² e xₖ* na extremidade esquerda, o que acontece com o erro da soma quando n dobra?',
+    op: ['cai mais ou menos pela metade', 'cai para cerca de um quarto', 'praticamente não muda'], ok: 0,
+    exp: 'Com as extremidades, o erro é proporcional a 1/n: dobrar n corta o erro pela metade. Teste também o ponto médio: lá o erro é proporcional a 1/n² e cai para um quarto.' },
+  acumulacao: { q: 'Com f(t) = cos t, onde g(x) = ∫₀ˣ cos t dt atinge o maior valor em [0, 2π]?',
+    op: ['em x = 0, onde cos t é máximo', 'em x = π/2, onde cos t deixa de ser positivo', 'em x = 2π, no fim do intervalo'], ok: 1,
+    exp: 'Como g′(x) = f(x), g cresce enquanto cos t > 0 (área positiva) e decresce depois de π/2, quando a área passa a ser negativa. O máximo é g(π/2) = 1.' },
+};
+function prever(raiz, chave) {
+  const P = PREV[chave]; if (!P) return;
+  const alvo = [...raiz.children].filter(e => e.matches('.lab-corpo, .lab-ctrl'));
+  const trava = t => { raiz.classList.toggle('prever', t); for (const e of alvo) t ? e.setAttribute('inert', '') : e.removeAttribute('inert'); };
+  const caixa = el('div', { class: 'lab-prever' });
+  (raiz.querySelector(':scope > .lab-instr') || raiz.querySelector(':scope > .lab-cab')).after(caixa);
+  el('p', { class: 'lab-prever-q', text: 'Antes de mexer: ' + P.q }, caixa);
+  const ops = el('div', { class: 'lab-linha', role: 'group', 'aria-label': 'sua previsão' }, caixa);
+  const fim = el('div', { class: 'lab-prever-fim', 'aria-live': 'polite' }, caixa);
+  let escolha = null;
+  const bs = P.op.map((t, i) => botao(ops, t, () => {
+    escolha = i; bs.forEach((b, j) => { b.classList.toggle('escolhida', j === i); b.disabled = true; });
+    trava(false); fim.textContent = ''; pular.remove();
+    el('span', { text: 'Agora teste no laboratório. ' }, fim);
+    botao(fim, 'Conferir a previsão', () => {
+      fim.textContent = '';
+      el('b', { text: escolha === P.ok ? 'Sua previsão estava certa. ' : `Não era bem isso: a resposta é “${P.op[P.ok]}”. ` }, fim);
+      fim.append(P.exp);
+      bs[P.ok].classList.add('certa');
+    }, 'lab-sec');
+  }, 'lab-sec'));
+  const pular = botao(caixa, 'pular a previsão', () => { trava(false); caixa.remove(); }, 'lab-pular');
+  trava(true);
+}
+
 const LABS = { aproxime, confronto, imposto, bisseccao, tangente, aviao, barraca, epsilondelta, secante, riemann, acumulacao };
 for (const raiz of document.querySelectorAll('.lab[data-lab]')) {
   const fn = LABS[raiz.dataset.lab];
   if (!fn) continue;
-  try { fn(raiz, raiz.dataset.params ? JSON.parse(raiz.dataset.params) : {}); raiz.classList.add('pronto'); }
+  try { const P = raiz.dataset.params ? JSON.parse(raiz.dataset.params) : {};
+    fn(raiz, P); raiz.classList.add('pronto'); prever(raiz, PREV[raiz.dataset.lab + ':' + P.f] ? raiz.dataset.lab + ':' + P.f : raiz.dataset.lab); }
   catch (e) { console.error(e); }
 }
 })();
