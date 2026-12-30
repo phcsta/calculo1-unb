@@ -6,17 +6,34 @@ fica dentro de <span class="nb"> (white-space: nowrap). Serve para trechos escri
 ou montados fora do gerador. Idempotente; não mexe em <script>, <style> nem em
 fórmulas já protegidas.
 
+Também junta a vírgula decimal: o pandoc 3 escreve 0{,}5 como <mn>0</mn><mo>,</mo><mn>5</mn>,
+o que aparece como "0, 5"; nas fórmulas com {,} no LaTeX, isso vira <mn>0,5</mn>.
+
 Uso: python3 -I ferramentas/pontuacao-formulas.py [--so-contar]
 """
 import re, glob, os, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORMULA = re.compile(r'(?<!<span class="nb">)(<math(?![^>]*display="block")[^>]*>(?:(?!<math\b).)*?</math>)([.,;:!?)]+)', re.S)
+MATH = re.compile(r'<math\b[^>]*>(?:(?!</math>).)*?<annotation encoding="application/x-tex">((?:(?!</annotation>).)*?)</annotation></semantics></math>', re.S)
+VIRGULA = re.compile(r'<mn>(\d+)</mn><mo>,</mo><mn>(\d+)</mn>')
 PROTEGIDO = re.compile(r'<script\b.*?</script>|<style\b.*?</style>', re.S)
 
 
+def virgula_decimal(s):
+    n = 0
+    def f(m):
+        nonlocal n
+        if '{,}' not in m.group(1):
+            return m.group(0)
+        t, k = VIRGULA.subn(r'<mn>\1,\2</mn>', m.group(0)); n += k
+        return t
+    return MATH.sub(f, s), n
+
+
 def corrige(s):
-    partes, ult, n = [], 0, 0
+    s, nv = virgula_decimal(s)
+    partes, ult, n = [], 0, nv
     for m in PROTEGIDO.finditer(s):
         trecho, k = FORMULA.subn(r'<span class="nb">\1\2</span>', s[ult:m.start()])
         partes += [trecho, m.group(0)]; n += k; ult = m.end()
