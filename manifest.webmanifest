@@ -1,0 +1,16 @@
+{
+  "name": "Cálculo 1 · Universidade de Brasília",
+  "short_name": "Cálculo 1",
+  "description": "Material de estudo de Cálculo 1 do Departamento de Matemática da UnB: roteiros, textos, listas, laboratórios e treino.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00683d",
+  "icons": [
+    { "src": "assets/img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -4,6 +4,7 @@ Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade 
 
 - **Módulo 0:** diagnóstico de pré-cálculo (33 questões) e fichas de revisão.
 - **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
+- **Sem internet:** pode ser instalado na tela inicial (`manifest.webmanifest`); as páginas abertas ficam guardadas e o botão da página inicial salva o curso inteiro (`sw.js`, `assets/js/offline.js`). **Ao criar, remover ou renomear páginas, rode `python3 ferramentas/lista-offline.py`** para atualizar `offline.json`; ao mudar a lista de arquivos básicos em `sw.js`, troque `VERSAO`.
 - **Modo escuro:** segue o sistema, com botão ☾/☀ no cabeçalho (`assets/js/tema.js`); figuras e gráficos ficam sobre fundo claro.
 - **Laboratórios:** 11 manipuláveis, cada um começando com uma previsão ("antes de mexer, o que você espera?") em SVG e JavaScript puro (`assets/js/laboratorios.js`), entre eles ε-δ (semana 02), secante e tangente (05), somas de Riemann e área acumulada (11).
 - **Treino:** limites, derivadas, integrais definidas e primitivas sorteados na hora, com correção automática, revisão mista espaçada (caixas de Leitner, só no navegador) e explicação dos erros mais comuns, como esquecer a derivada de dentro ou o fator 1/k na substituição (`assets/js/treino.js`; testes em `ferramentas/testes/`).
