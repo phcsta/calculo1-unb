@@ -12,6 +12,6 @@ versão revisada de 30/12/2026, fornecida pelo professor da disciplina: Modulo-0
 - Indicação das seções e páginas da apostila revisada (30/12/2026): Claude, conferida contra o sumário e o texto
   do PDF; gerada por ferramentas/apostila-elos.py. Como a apostila revisada cobre todas as habilidades, as fichas
   de complemento foram retiradas a pedido do professor.
-- Segunda etapa do diagnóstico (33 questões paralelas, uma por habilidade, e pergunta de certeza): redação,
-  gabaritos e conferência das contas por Claude (ferramentas/diagnostico-etapa2/), a pedido do professor.
+- Segunda etapa do diagnóstico (35 questões paralelas, uma por habilidade, e pergunta de certeza) e as duas
+  habilidades gráficas (questões 34 e 35, com gráficos em SVG): redação, gabaritos e conferência das contas por Claude (ferramentas/diagnostico-etapa2/), a pedido do professor.
 - Decisões pedagógicas e revisão: professor da disciplina.

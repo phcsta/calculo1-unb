@@ -54,6 +54,8 @@ MAPA = {
  "logaritmos-dominio-propriedades": ["33.1", "34", "34.1", "36", ("T", 97, "Treino: Domínios")],
  "inversao-mudanca-base-potencias-variaveis": ["32.3", "35", "35.1", ("T", 98, "Treino: Conversão para a Base e")],
  "equacoes-inequacoes-exponenciais-logaritmicas": ["36.1", ("T", 100, "Treino: Equações e Inequações"), ("T", 100, "Exercícios: Logaritmos e Modelagem")],
+ "graficos-funcoes-elementares": ["12", ("T", 39, "Treino: Hipérboles"), "14", "17", "32.1", "34"],
+ "transformacoes-graficos": ["44", "45", "46", "47"],
 }
 
 LIMPA = {"Sistemas Lineares 2 2": "Sistemas Lineares 2×2", "O Logaritmo Natural ()": "O Logaritmo Natural (ln)",

@@ -34,7 +34,8 @@ const TREINO = {
 // habilidades do diagnóstico do Módulo 0 que sustentam os conceitos da Semana 01
 const DIAG = {
   'modulo-e-desigualdades': ['intervalos-desigualdades-propriedades', 'estudo-sinal-inequacoes-racionais', 'modulo-definicao-equacoes-inequacoes'],
-  'funcoes-e-composicao': ['avaliacao-notacao-funcional-raizes', 'dominio-imagem-restricoes', 'funcoes-definidas-por-partes', 'algebra-composicao-funcoes'],
+  'funcoes-e-composicao': ['avaliacao-notacao-funcional-raizes', 'dominio-imagem-restricoes', 'funcoes-definidas-por-partes', 'algebra-composicao-funcoes',
+    'graficos-funcoes-elementares', 'transformacoes-graficos'],
   'equacoes-de-retas': ['coeficiente-angular-taxa-variacao', 'equacao-reta-formas-ponto-inclinacao', 'paralelismo-perpendicularismo-intersecoes'],
   'funcoes-trigonometricas': ['radianos-arcos-triangulo-retangulo', 'ciclo-trigonometrico-valores-sinais', 'funcoes-trig-secundarias-dominios',
     'identidades-trigonometricas-adicao', 'equacoes-funcoes-trig-inversas'],
