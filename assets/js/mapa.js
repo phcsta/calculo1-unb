@@ -97,7 +97,8 @@ function calcular() {
     }
     if (diag && DIAG[id]) {
       const hs = DIAG[id].filter(h => h in diag), certas = hs.filter(h => diag[h]).length;
-      if (hs.length && certas === hs.length) { e.n = 2; e.fontes.push('diagnóstico'); }
+      // só conta como dominado se todas as habilidades do conceito foram respondidas (as em branco não entram no diagnóstico)
+      if (hs.length === DIAG[id].length && certas === hs.length) { e.n = 2; e.fontes.push('diagnóstico'); }
       else if (certas > 0) { e.n = Math.max(e.n, 1); e.fontes.push('diagnóstico'); }
       else if (hs.length && e.n === 0) e.revisar = true;
       e.diag = { certas, total: hs.length };

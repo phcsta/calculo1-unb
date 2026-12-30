@@ -5,7 +5,9 @@ Regras (aplicadas pelo script da página):
 - acerto marcado com certeza na 1ª etapa: habilidade "ok";
 - erro, branco ou acerto sem certeza: a habilidade recebe uma questão paralela (2ª etapa);
 - acerto sem certeza + acerto na 2ª: "ok"; erro ou branco + acerto com certeza na 2ª: "ok"; senão "revisar".
-Antes da 2ª etapa, as habilidades pendentes ficam salvas como "revisar".
+Questões em branco não entram no resultado ("ainda não respondida"); as respostas marcadas ficam salvas no
+navegador (calculo1:m0:diagnostico-respostas), para o aluno continuar depois. Antes da 2ª etapa, as habilidades
+pendentes ficam salvas como "revisar".
 
 Uso: python3 -I ferramentas/diagnostico-etapa2/montar.py   (idempotente; requer pandoc)
 """
@@ -39,51 +41,68 @@ CSS = '''.questao label.incerto{display:inline-flex;font:500 13.5px -apple-syste
 .questao label.incerto:hover{background:none}.questao label.incerto input{margin:0 6px 0 0}
 #etapa2{border-top:3px solid var(--green);padding-top:10px;margin-top:24px}#etapa2 h2{margin-top:.4em}
 #etapa2 .questao{border-color:var(--green)}
+.aviso-continuar{border-left:3px solid var(--green);padding:4px 12px;font-size:15.5px}
 '''
 
 JS = r'''<script id="diag-js">(()=>{
 const D=JSON.parse(document.getElementById('dados-diag').textContent),F=document.getElementById('diag'),F2=document.getElementById('diag2'),
- E2=document.getElementById('etapa2'),R=document.getElementById('resultado'),CH='calculo1:m0:diagnostico';
+ E2=document.getElementById('etapa2'),R=document.getElementById('resultado'),CH='calculo1:m0:diagnostico',CR='calculo1:m0:diagnostico-respostas';
+const ler=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// respostas marcadas ficam salvas: o aluno pode parar e continuar depois
+const salvaResp=()=>{const r={};for(const i of document.querySelectorAll('#diag input:checked,#diag2 input:checked'))r[i.name]=i.type==='radio'?i.value:true;grava(CR,r);};
+(()=>{const r=ler(CR);for(const [n,v] of Object.entries(r)){const i=document.querySelector(v===true?`input[name="${n}"]`:`input[name="${n}"][value="${v}"]`);if(i)i.checked=true;}
+ const n=Object.keys(r).filter(k=>/^q\d+$/.test(k)).length,av=document.getElementById('continuar');
+ if(n&&av){av.hidden=false;av.textContent=`Suas respostas anteriores foram recuperadas (${n} de ${F.querySelectorAll('.questao').length} questões). Continue de onde parou e clique em Corrigir quando quiser.`;}})();
+document.addEventListener('change',e=>{if(e.target.closest('#diag,#diag2'))salvaResp();});
 const alts=q=>[...q.querySelectorAll('label:not(.incerto)')];
-const limpa=q=>{q.classList.remove('corrigida');for(const l of alts(q))l.classList.remove('certa','errada');};
+const limpa=q=>{q.classList.remove('corrigida');for(const l of alts(q))l.classList.remove('certa','errada');for(const e of q.querySelectorAll('.erro'))e.hidden=true;};
 function corrige(q){const marc=q.querySelector('input[type=radio]:checked'),c=q.dataset.certa,inc=q.querySelector('.incerto input');
+ limpa(q);if(!marc)return {resp:false,ok:false,certo:false};
  q.classList.add('corrigida');for(const l of alts(q)){const v=l.querySelector('input').value;
-  l.classList.toggle('certa',v===c);l.classList.toggle('errada',!!marc&&marc.value===v&&v!==c);}
- for(const e of q.querySelectorAll('.erro'))e.hidden=!(marc&&e.dataset.i===marc.value);
- return {resp:!!marc,ok:!!marc&&marc.value===c,certo:!(inc&&inc.checked)};}
-const grava=res=>{try{localStorage.setItem(CH,JSON.stringify(res))}catch(e){}};
+  l.classList.toggle('certa',v===c);l.classList.toggle('errada',marc.value===v&&v!==c);}
+ for(const e of q.querySelectorAll('.erro'))e.hidden=e.dataset.i!==marc.value;
+ return {resp:true,ok:marc.value===c,certo:!(inc&&inc.checked)};}
 let r1={};
-function final(res){const hs=Object.keys(res),ok=hs.filter(h=>res[h]).length;
+const total=()=>F.querySelectorAll('.questao').length;
+function final(res){const hs=Object.keys(res),ok=hs.filter(h=>res[h]).length,nr=total()-hs.length;
  const rev=hs.filter(h=>!res[h]).sort((a,b)=>D[a].semana.localeCompare(D[b].semana));
- let t=`<h2>Resultado: ${ok} de ${hs.length} habilidades confirmadas</h2>`;
- t+=rev.length?`<p>Revise, nesta ordem (pela primeira semana do Cálculo 1 em que cada habilidade é usada):</p><ol>`+rev.map(h=>{const d=D[h];
+ let t=`<h2>Você acertou ${ok} das ${hs.length} habilidades que respondeu</h2>`;
+ if(nr)t+=`<p>${nr===1?'Uma questão ficou':nr+' questões ficaram'} sem resposta e não ${nr===1?'entra':'entram'} no resultado. Suas respostas estão salvas neste navegador: volte quando quiser, responda o que falta e corrija de novo.</p>`;
+ t+=rev.length?`<p>Vale revisar, nesta ordem (pela primeira semana do Cálculo 1 em que cada habilidade é usada):</p><ol>`+rev.map(h=>{const d=D[h];
    return `<li><b>${d.nome}</b> <small>· antes da Semana ${d.semana}</small><br>`+d.apostila.map(a=>`<a href="${a[0]}" target="_blank" rel="noopener">Apostila, ${a[1]}</a>`).join(' · ')+`</li>`}).join('')+'</ol>'
-  :'<p>Você confirmou todas. Pode seguir para o Módulo 1; volte à apostila se travar em alguma conta.</p>';
- t+='<p><small>Uma habilidade conta como confirmada quando você acerta com certeza (na primeira ou na segunda questão) ou acerta as duas questões dela. O resultado fica salvo só neste navegador.</small></p>';
+  :hs.length?`<p>Você acertou todas as que respondeu.${nr?'':' Pode seguir para o Módulo 1; volte à apostila se travar em alguma conta.'}</p>`:'';
+ t+='<p><small>“Acertou” quer dizer que, nesta tentativa, você acertou com certeza (na primeira ou na segunda questão) ou acertou as duas questões da habilidade. Uma ou duas questões não cobrem tudo o que a habilidade inclui: use o resultado como orientação, não como nota. Ele fica salvo só neste navegador.</small></p>';
  R.innerHTML=t;R.classList.add('visivel');R.scrollIntoView({behavior:'smooth'});}
-F.addEventListener('submit',ev=>{ev.preventDefault();r1={};let certas=0,seguras=0,brancas=0;
- for(const q of F.querySelectorAll('.questao')){const r=corrige(q);r1[q.dataset.hab]=r;if(!r.resp)brancas++;if(r.ok)certas++;if(r.ok&&r.certo)seguras++;}
+F.addEventListener('submit',ev=>{ev.preventDefault();r1={};let certas=0,seguras=0,resp=0;
+ for(const q of F.querySelectorAll('.questao')){const r=corrige(q);if(!r.resp)continue;r1[q.dataset.hab]=r;resp++;if(r.ok)certas++;if(r.ok&&r.certo)seguras++;}
+ if(!resp){E2.hidden=true;R.innerHTML='<p>Responda pelo menos uma questão antes de corrigir.</p>';R.classList.add('visivel');return;}
+ // habilidades em branco ficam fora do resultado ("ainda não respondida"); as pendentes valem "revisar" até a 2ª etapa
  const res={},pend=[];for(const h in r1){res[h]=r1[h].ok&&r1[h].certo;if(!res[h])pend.push(h);}
- grava(res);R.classList.remove('visivel');
+ grava(CH,res);R.classList.remove('visivel');
  if(!pend.length){E2.hidden=true;final(res);return;}
  let n=0;for(const q of F2.querySelectorAll('.questao')){const v=pend.includes(q.dataset.hab);q.hidden=!v;limpa(q);
-  for(const i of q.querySelectorAll('input'))i.checked=false;for(const e of q.querySelectorAll('.erro'))e.hidden=true;
   if(v)q.querySelector('.num b').textContent=`Confirmação ${++n} de ${pend.length}`;}
- E2.querySelector('.resumo').textContent=`Na primeira etapa você acertou ${certas} de ${Object.keys(r1).length} questões, ${seguras} delas com certeza`
-  +(brancas?` (e deixou ${brancas} em branco)`:'')+`. Para confirmar as outras ${pend.length} habilidades, responda uma questão parecida de cada uma. As resoluções da primeira etapa estão acima, mas tente sem consultá-las.`;
+ const nr=total()-resp;
+ E2.querySelector('.resumo').textContent=`Você respondeu ${resp} de ${total()} questões e acertou ${certas}, ${seguras} delas com certeza`
+  +(nr?`; as ${nr} sem resposta ficam para depois e não entram no resultado`:'')+`. Para conferir as outras ${pend.length} habilidades que respondeu, faça uma questão parecida de cada uma. As resoluções da primeira etapa estão acima, mas tente sem consultá-las.`;
  E2.hidden=false;E2.scrollIntoView({behavior:'smooth'});});
 F2.addEventListener('submit',ev=>{ev.preventDefault();const res={};for(const h in r1)res[h]=r1[h].ok&&r1[h].certo;
  for(const q of F2.querySelectorAll('.questao:not([hidden])')){const r=corrige(q),a=r1[q.dataset.hab];res[q.dataset.hab]=r.ok&&(a.ok||r.certo);}
- grava(res);final(res);});
-document.getElementById('refazer').onclick=()=>{F.reset();F2.reset();R.classList.remove('visivel');E2.hidden=true;
- for(const q of document.querySelectorAll('.questao')){limpa(q);for(const e of q.querySelectorAll('.erro'))e.hidden=true;}
+ grava(CH,res);final(res);});
+document.getElementById('refazer').onclick=()=>{if(!confirm('Apagar todas as respostas e o resultado deste diagnóstico neste navegador?'))return;
+ F.reset();F2.reset();R.classList.remove('visivel');E2.hidden=true;
+ try{localStorage.removeItem(CR);localStorage.removeItem(CH);}catch(e){}
+ const av=document.getElementById('continuar');if(av)av.hidden=true;
+ for(const q of document.querySelectorAll('.questao'))limpa(q);
  window.scrollTo({top:0,behavior:'smooth'});};
 })();</script>'''
 
 INTRO = '''<p>São 33 questões, uma para cada habilidade que o Cálculo 1 usa. Responda sem calculadora e sem pressa; se marcar uma alternativa
 sem ter certeza, assinale <em>Marquei sem certeza</em>. Ao final, clique em <em>Corrigir</em>. As habilidades em que você errou ou ficou
 em dúvida recebem, em seguida, uma segunda questão parecida, para confirmar o que revisar.
-O resultado fica salvo só neste navegador e aparece também na <a href="index.html">visão geral</a>.</p>'''
+Pode parar quando quiser: as respostas ficam salvas neste navegador, e as questões em branco não entram no resultado,
+que aparece também na <a href="index.html">visão geral</a>.</p>
+<p id="continuar" class="aviso-continuar" hidden></p>'''
 
 
 def renderiza(lista, pref, ini, cabeca, oculta):
@@ -156,7 +175,7 @@ def main():
         s = s.replace('</style>', CSS + '</style>', 1)
     if 'figure.graf-fig' not in s:
         s = s.replace('</style>', CSS_GRAF + '</style>', 1)
-    s, n = re.subn(r'<p>São \d+ questões, uma para cada habilidade.*?</p>', lambda _: INTRO.replace('São 33', f'São {len(Q)}'), s, count=1, flags=re.S)
+    s, n = re.subn(r'<p>São \d+ questões, uma para cada habilidade.*?</p>(?:\n<p id="continuar"[^>]*></p>)*', lambda _: INTRO.replace('São 33', f'São {len(Q)}'), s, count=1, flags=re.S)
     assert n == 1
     s, n = re.subn(r'<script(?: id="diag-js")?>\(\(\)=>\{\nconst D=JSON\.parse.*?\}\)\(\);</script>', lambda _: JS, s, count=1, flags=re.S)
     assert n == 1, 'script do diagnóstico'
@@ -174,6 +193,15 @@ def main():
         j = v.find('<h2 ', i)
         j = j if j >= 0 else v.index('<p><small>Apostila: Projeto Elos')
         v = v[:j] + sec + v[j:]
+    SELOS = '''<script id="selos-diag">(()=>{let r={};try{r=JSON.parse(localStorage.getItem('calculo1:m0:diagnostico')||'{}')}catch(e){}
+const fez=Object.keys(r).length>0;
+for(const s of document.querySelectorAll('[data-diag]')){const v=r[s.dataset.diag];
+ if(v===undefined){if(fez){s.textContent='diagnóstico: não respondida';s.classList.add('nr');}continue;}
+ s.textContent=v?'diagnóstico: acertou':'diagnóstico: revisar';s.classList.add(v?'ok':'rev');}})();</script>'''
+    v, n = re.subn(r'<script(?: id="selos-diag")?>\(\(\)=>\{let r=\{\};try\{r=JSON\.parse\(localStorage\.getItem\(\'calculo1:m0:diagnostico\'\).*?</script>', lambda _: SELOS, v, count=1, flags=re.S)
+    assert n == 1, 'selos da visão geral'
+    if '.selo.nr' not in v:
+        v = v.replace('.selo.rev{', '.selo.nr{background:#eef1f3;color:#506578}.selo.rev{', 1)
     v = re.sub(r'diagnóstico</a>: \d+ questões curtas', f'diagnóstico</a>: {len(Q)} questões curtas', v)
     IDX.write_text(v)
     print(f'ok: {len(Q)} questões em cada etapa')
