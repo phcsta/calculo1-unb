@@ -125,3 +125,10 @@ ul.itens.grade>li{display:flex;align-items:center;min-height:3.2em}
 p.formula,main p:has(>math[display=block]){overflow-x:auto;overflow-y:hidden;padding:.15em 0}
 mtable.quebrada mtd{padding:.28em 0;math-style:normal}mtable.quebrada mtd:first-child{text-align:right}mtable.quebrada mtd:last-child{text-align:left}
 ul.itens.grade munder{padding-right:.22em}
+/* fórmulas altas no meio de enunciados (exercícios e itens de lista): estilo destacado, como \displaystyle */
+math.dm{math-style:normal;margin:0 .08em}
+li:has(math.dm),main p:has(math.dm){line-height:1.75}
+p.item{position:relative;padding-left:2.4em;margin:.6em 0}
+p.item>strong:first-child{position:absolute;left:0;top:0;font:700 .82em/2.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--green);letter-spacing:.02em}
+math.dm munder{padding-right:.15em}
+main ol>li::marker{color:var(--green);font:700 .85em -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
