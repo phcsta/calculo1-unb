@@ -4,6 +4,7 @@ Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade 
 
 - **Módulo 0:** diagnóstico de pré-cálculo (33 questões) e fichas de revisão.
 - **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
+- **Laboratórios:** 11 manipuláveis em SVG e JavaScript puro (`assets/js/laboratorios.js`), entre eles ε-δ (semana 02), secante e tangente (05), somas de Riemann e área acumulada (11).
 - **Treino:** limites, derivadas, integrais definidas e primitivas sorteados na hora, com correção automática (`assets/js/treino.js`; teste em `ferramentas/testes/teste-integrais.js`).
 - **Mapa de conhecimentos:** pré-requisitos de cada assunto e onde estudá-lo.
 
