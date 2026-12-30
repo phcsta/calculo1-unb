@@ -6,7 +6,7 @@ Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade 
 - **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
 - **Modo escuro:** segue o sistema, com botão ☾/☀ no cabeçalho (`assets/js/tema.js`); figuras e gráficos ficam sobre fundo claro.
 - **Laboratórios:** 11 manipuláveis em SVG e JavaScript puro (`assets/js/laboratorios.js`), entre eles ε-δ (semana 02), secante e tangente (05), somas de Riemann e área acumulada (11).
-- **Treino:** limites, derivadas, integrais definidas e primitivas sorteados na hora, com correção automática (`assets/js/treino.js`; teste em `ferramentas/testes/teste-integrais.js`).
+- **Treino:** limites, derivadas, integrais definidas e primitivas sorteados na hora, com correção automática e explicação dos erros mais comuns, como esquecer a derivada de dentro ou o fator 1/k na substituição (`assets/js/treino.js`; testes em `ferramentas/testes/`).
 - **Mapa de conhecimentos:** pré-requisitos de cada assunto e onde estudá-lo.
 
 O site é estático: HTML, CSS e JavaScript, com a matemática em MathML, sem dependências nem etapa de compilação. Para usar, abra `index.html` no navegador ou publique a pasta em qualquer servidor de páginas estáticas, como o GitHub Pages.

@@ -95,51 +95,51 @@ const DER = {
   basicas: [
     () => { const a = nz(-5, 6), n = ri(2, 6), b = nz(-6, 6), m = ri(1, n - 1), c = ri(-9, 9);
       return { f: coef(a, xn(n), true) + coef(b, xn(m), false) + (c ? coef(c, '1', false) : ''),
-        d: x => a * n * x ** (n - 1) + b * m * x ** (m - 1), dica: 'Derive termo a termo: (xⁿ)′ = n·xⁿ⁻¹ e a derivada da constante é 0.',
+        d: x => a * n * x ** (n - 1) + b * m * x ** (m - 1), erros: [{ f: x => a * n * x ** n + b * m * x ** m, m: 'O expoente precisa diminuir 1: (xⁿ)′ = n·xⁿ⁻¹, e não n·xⁿ.' }, { f: x => a * x ** (n - 1) + b * x ** (m - 1), m: 'Faltou multiplicar pelo expoente: (xⁿ)′ = n·xⁿ⁻¹.' }, { f: x => a * n * x ** (n - 1) + b * m * x ** (m - 1) + c, m: 'A derivada de uma constante é 0: o termo constante some.' }], dica: 'Derive termo a termo: (xⁿ)′ = n·xⁿ⁻¹ e a derivada da constante é 0.',
         res: coef(a * n, xn(n - 1), true) + coef(b * m, xn(m - 1), false), dom: [-2, 2] }; },
     () => { const a = nz(1, 5), k = pick([2, 3]);
       return { f: `${a === 1 ? '' : a}√x + ${k}/x`, d: x => a / (2 * Math.sqrt(x)) - k / x ** 2, dom: [0.5, 3],
-        dica: 'Escreva √x = x^(1/2) e 1/x = x⁻¹ e use a regra da potência.', res: `${a}/(2√x) − ${k}/x²` }; },
+        erros: [{ f: x => a / Math.sqrt(x) - k / x ** 2, m: 'Cuidado com o fator 1/2: (√x)′ = (x^(1/2))′ = 1/(2√x).' }, { f: x => a / (2 * Math.sqrt(x)) + k / x ** 2, m: 'Sinal: (1/x)′ = (x⁻¹)′ = −x⁻² = −1/x².' }], dica: 'Escreva √x = x^(1/2) e 1/x = x⁻¹ e use a regra da potência.', res: `${a}/(2√x) − ${k}/x²` }; },
     () => { const a = nz(-4, 4), b = nz(-4, 4);
       return { f: `${coef(a, 'sen(x)', true)}${coef(b, 'cos(x)', false)}`, d: x => a * Math.cos(x) - b * Math.sin(x), dom: [-2, 2],
-        dica: '(sen x)′ = cos x e (cos x)′ = −sen x.', res: `${coef(a, 'cos(x)', true)}${coef(-b, 'sen(x)', false)}` }; },
+        erros: [{ f: x => a * Math.cos(x) + b * Math.sin(x), m: 'Sinal: a derivada de cos x é −sen x.' }], dica: '(sen x)′ = cos x e (cos x)′ = −sen x.', res: `${coef(a, 'cos(x)', true)}${coef(-b, 'sen(x)', false)}` }; },
   ],
   produto: [
     () => { const n = ri(2, 4), g = pick([['sen(x)', Math.sin, Math.cos, 'cos(x)'], ['cos(x)', Math.cos, x => -Math.sin(x), '−sen(x)'], ['eˣ', Math.exp, Math.exp, 'eˣ']]);
       return { f: `${xn(n)}·${g[0]}`, d: x => n * x ** (n - 1) * g[1](x) + x ** n * g[2](x), dom: [-2, 2],
-        dica: 'Regra do produto: (f·g)′ = f′·g + f·g′.', res: `${n === 1 ? '' : n}${xn(n - 1)}·${g[0]} + ${xn(n)}·${g[3]}` }; },
+        erros: [{ f: x => n * x ** (n - 1) * g[2](x), m: 'A derivada do produto não é o produto das derivadas: (f·g)′ = f′·g + f·g′.' }], dica: 'Regra do produto: (f·g)′ = f′·g + f·g′.', res: `${n === 1 ? '' : n}${xn(n - 1)}·${g[0]} + ${xn(n)}·${g[3]}` }; },
     () => { const a = nz(-4, 4), b = nz(-5, 5), c = nz(1, 4), e2 = nz(-5, 5);
       return { f: `(${lin(a, b)})(${coef(c, 'x²', true)}${coef(e2, '1', false)})`,
         d: x => a * (c * x * x + e2) + (a * x + b) * 2 * c * x, dom: [-2, 2],
-        dica: 'Use a regra do produto (ou expanda e derive).', res: `${a}(${coef(c, 'x²', true)}${coef(e2, '1', false)}) + (${lin(a, b)})·${2 * c}x` }; },
+        erros: [{ f: x => a * 2 * c * x, m: 'A derivada do produto não é o produto das derivadas: (f·g)′ = f′·g + f·g′.' }], dica: 'Use a regra do produto (ou expanda e derive).', res: `${a}(${coef(c, 'x²', true)}${coef(e2, '1', false)}) + (${lin(a, b)})·${2 * c}x` }; },
   ],
   quociente: [
     () => { const a = nz(-4, 4), b = nz(-5, 5), c = nz(1, 3), d0 = ri(1, 5);
       return { f: `(${lin(a, b)}) / (${coef(c, 'x²', true)} + ${d0})`,
         d: x => (a * (c * x * x + d0) - (a * x + b) * 2 * c * x) / (c * x * x + d0) ** 2, dom: [-2, 2],
-        dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${a}(${coef(c, 'x²', true)} + ${d0}) − (${lin(a, b)})·${2 * c}x] / (${coef(c, 'x²', true)} + ${d0})²` }; },
+        erros: [{ f: x => (a * (c * x * x + d0) + (a * x + b) * 2 * c * x) / (c * x * x + d0) ** 2, m: 'O numerador leva sinal de menos: (f/g)′ = (f′g − fg′)/g².' }, { f: x => ((a * x + b) * 2 * c * x - a * (c * x * x + d0)) / (c * x * x + d0) ** 2, m: 'A ordem do numerador está trocada: é f′g − fg′ (o sinal inverteu).' }, { f: x => a * (c * x * x + d0) - (a * x + b) * 2 * c * x, m: 'Faltou dividir por g² no final.' }, { f: x => a / (2 * c * x), m: 'A derivada do quociente não é o quociente das derivadas: (f/g)′ = (f′g − fg′)/g².' }], dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${a}(${coef(c, 'x²', true)} + ${d0}) − (${lin(a, b)})·${2 * c}x] / (${coef(c, 'x²', true)} + ${d0})²` }; },
     () => { const g = pick([['sen(x)', Math.sin, Math.cos], ['eˣ', Math.exp, Math.exp]]), n = ri(1, 3);
       return { f: `${g[0]} / ${xn(n)}`, d: x => (g[2](x) * x ** n - g[1](x) * n * x ** (n - 1)) / x ** (2 * n), dom: [0.5, 2.5],
-        dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${g[0] === 'eˣ' ? 'eˣ' : 'cos(x)'}·${xn(n)} − ${g[0]}·${n === 1 ? '' : n}${xn(n - 1)}] / ${xn(2 * n)}` }; },
+        erros: [{ f: x => (g[2](x) * x ** n + g[1](x) * n * x ** (n - 1)) / x ** (2 * n), m: 'O numerador leva sinal de menos: (f/g)′ = (f′g − fg′)/g².' }, { f: x => (g[1](x) * n * x ** (n - 1) - g[2](x) * x ** n) / x ** (2 * n), m: 'A ordem do numerador está trocada: é f′g − fg′ (o sinal inverteu).' }, { f: x => g[2](x) * x ** n - g[1](x) * n * x ** (n - 1), m: 'Faltou dividir por g² no final.' }, { f: x => g[2](x) / (n * x ** (n - 1)), m: 'A derivada do quociente não é o quociente das derivadas.' }], dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${g[0] === 'eˣ' ? 'eˣ' : 'cos(x)'}·${xn(n)} − ${g[0]}·${n === 1 ? '' : n}${xn(n - 1)}] / ${xn(2 * n)}` }; },
   ],
   cadeia: [
     () => { const a = nz(-4, 4), b = nz(-5, 5), n = ri(3, 7);
       return { f: `(${lin(a, b)})${sup(n)}`, d: x => n * a * (a * x + b) ** (n - 1), dom: [-1.5, 1.5],
-        dica: 'Regra da cadeia: derivada de fora (potência) vezes a derivada de dentro.', res: `${n * a}(${lin(a, b)})${sup(n - 1)}` }; },
+        erros: [{ f: x => n * (a * x + b) ** (n - 1), m: 'Faltou multiplicar pela derivada de dentro: a derivada de ' + lin(a, b) + ' é ' + a + '.' }, { f: x => n * a * (a * x + b) ** n, m: 'O expoente precisa diminuir 1.' }], dica: 'Regra da cadeia: derivada de fora (potência) vezes a derivada de dentro.', res: `${n * a}(${lin(a, b)})${sup(n - 1)}` }; },
     () => { const a = nz(1, 4), b = nz(-5, 5), g = pick([['sen', Math.sin, Math.cos, 'cos'], ['cos', Math.cos, x => -Math.sin(x), '−sen']]);
       return { f: `${g[0]}(${coef(a, 'x²', true)}${coef(b, '1', false)})`, d: x => g[2](a * x * x + b) * 2 * a * x, dom: [-1.5, 1.5],
-        dica: 'Derive a função de fora no ponto de dentro e multiplique pela derivada de dentro.', res: `${g[3]}(${coef(a, 'x²', true)}${coef(b, '1', false)})·${2 * a}x` }; },
+        erros: [{ f: x => g[2](a * x * x + b), m: 'Faltou multiplicar pela derivada de dentro, ' + 2 * a + 'x.' }, { f: x => g[2](2 * a * x), m: 'Derive a função de fora no ponto de dentro (sem mexer no argumento) e multiplique pela derivada de dentro: (f∘g)′ = f′(g(x))·g′(x), e não f′(g′(x)).' }], dica: 'Derive a função de fora no ponto de dentro e multiplique pela derivada de dentro.', res: `${g[3]}(${coef(a, 'x²', true)}${coef(b, '1', false)})·${2 * a}x` }; },
     () => { const k = nz(-3, 3), a = nz(1, 3);
       return { f: `e^(${coef(k, xn(a === 1 ? 1 : 2), true)})`, d: x => Math.exp(k * x ** (a === 1 ? 1 : 2)) * k * (a === 1 ? 1 : 2 * x), dom: [-1, 1],
-        dica: '(e^u)′ = e^u · u′.', res: `${a === 1 ? k : 2 * k + 'x'}·e^(${coef(k, xn(a === 1 ? 1 : 2), true)})` }; },
+        erros: [{ f: x => Math.exp(k * x ** (a === 1 ? 1 : 2)), m: 'Faltou multiplicar pela derivada do expoente: (e^u)′ = e^u·u′.' }], dica: '(e^u)′ = e^u · u′.', res: `${a === 1 ? k : 2 * k + 'x'}·e^(${coef(k, xn(a === 1 ? 1 : 2), true)})` }; },
     () => { const c = ri(1, 9);
-      return { f: `ln(x² + ${c})`, d: x => 2 * x / (x * x + c), dom: [-2, 2], dica: '(ln u)′ = u′/u.', res: `2x/(x² + ${c})` }; },
+      return { f: `ln(x² + ${c})`, d: x => 2 * x / (x * x + c), dom: [-2, 2], erros: [{ f: x => 1 / (x * x + c), m: 'Faltou multiplicar pela derivada de dentro: (ln u)′ = u′/u, com u′ = 2x.' }], dica: '(ln u)′ = u′/u.', res: `2x/(x² + ${c})` }; },
     () => { const a = nz(1, 4), c = ri(1, 9);
       return { f: `√(${coef(a, 'x²', true)} + ${c})`, d: x => a * x / Math.sqrt(a * x * x + c), dom: [-2, 2],
-        dica: '(√u)′ = u′/(2√u).', res: `${a === 1 ? '' : a}x/√(${coef(a, 'x²', true)} + ${c})` }; },
+        erros: [{ f: x => 1 / (2 * Math.sqrt(a * x * x + c)), m: 'Faltou multiplicar pela derivada de dentro, ' + 2 * a + 'x.' }], dica: '(√u)′ = u′/(2√u).', res: `${a === 1 ? '' : a}x/√(${coef(a, 'x²', true)} + ${c})` }; },
     () => { const n = ri(2, 4), g = pick([['sen', Math.sin, Math.cos, 'cos'], ['cos', Math.cos, x => -Math.sin(x), '−sen']]);
       return { f: `${g[0]}${sup(n)}(x)`, d: x => n * g[1](x) ** (n - 1) * g[2](x), dom: [-1.5, 1.5],
-        dica: `${g[0]}${sup(n)}(x) = (${g[0]} x)${sup(n)}: potência por fora, ${g[0]} por dentro.`, res: `${n}·${g[0]}${n - 1 === 1 ? '' : sup(n - 1)}(x)·${g[3]}(x)` }; },
+        erros: [{ f: x => n * g[1](x) ** (n - 1), m: 'Faltou multiplicar pela derivada de dentro, (' + g[0] + ' x)′.' }, { f: x => n * g[2](x) ** (n - 1), m: g[0] + sup(n) + '(x) é (' + g[0] + ' x)' + sup(n) + ': derive a potência e depois multiplique pela derivada de ' + g[0] + ' x.' }], dica: `${g[0]}${sup(n)}(x) = (${g[0]} x)${sup(n)}: potência por fora, ${g[0]} por dentro.`, res: `${n}·${g[0]}${n - 1 === 1 ? '' : sup(n - 1)}(x)·${g[3]}(x)` }; },
   ],
 };
 DER.tudo = [...DER.basicas, ...DER.produto, ...DER.quociente, ...DER.cadeia];
@@ -150,25 +150,25 @@ const LIM = [
     // (x − a)(x − b) / ((x − a)(x − c)) → (a − b)/(a − c)
     const r = fr(a - b, a - c);
     return { enun: `lim<sub>x→${String(a).replace('-', '−')}</sub> (${fixTerms(a, b)}) / (${fixTerms(a, c)})`, v: r.v, res: r.txt,
-      dica: `Numerador e denominador se anulam em x = ${String(a).replace('-', '−')}: fatore e cancele o fator (x ${a < 0 ? '+' : '−'} ${Math.abs(a)}).` }; },
+      erros: [{ v: (a - c) / (a - b), m: 'Você inverteu a fração: confira qual fator sobra no numerador e qual no denominador.' }], dica: `Numerador e denominador se anulam em x = ${String(a).replace('-', '−')}: fatore e cancele o fator (x ${a < 0 ? '+' : '−'} ${Math.abs(a)}).` }; },
   () => { const p = nz(-6, 6), q = nz(1, 5), g = ri(2, 3), b = ri(-5, 5), c = nz(-5, 5);
     const r = fr(p, q);
     return { enun: `lim<sub>x→+∞</sub> (${coef(p, xn(g), true)}${b ? coef(b, 'x', false) : ''} + 1) / (${coef(q, xn(g), true)}${coef(c, '1', false)})`,
-      v: r.v, res: r.txt, dica: 'Divida numerador e denominador pela maior potência de x.' }; },
+      v: r.v, res: r.txt, erros: [{ v: Infinity, m: 'Os graus do numerador e do denominador são iguais: o limite é a razão entre os coeficientes dos termos de maior grau.' }, { v: -Infinity, m: 'Os graus do numerador e do denominador são iguais: o limite é a razão entre os coeficientes dos termos de maior grau.' }, { v: 0, m: 'Os graus são iguais, então o limite não é 0: é a razão entre os coeficientes dos termos de maior grau.' }], dica: 'Divida numerador e denominador pela maior potência de x.' }; },
   () => { const p = nz(-6, 6), q = nz(1, 5), g = ri(1, 2);
     return { enun: `lim<sub>x→+∞</sub> (${coef(p, xn(g), true)} + 3) / (${coef(q, xn(g + 1), true)} − x)`, v: 0, res: '0',
-      dica: 'O grau do denominador é maior: divida tudo pela maior potência de x.' }; },
+      erros: [{ v: p / q, m: 'O grau do denominador é maior que o do numerador: o limite é 0.' }, { v: Infinity, m: 'O grau do denominador é maior: a fração vai a 0, não a infinito.' }, { v: -Infinity, m: 'O grau do denominador é maior: a fração vai a 0, não a infinito.' }], dica: 'O grau do denominador é maior: divida tudo pela maior potência de x.' }; },
   () => { const k = nz(-5, 5), m = nz(1, 5); const r = fr(k, m);
     return { enun: `lim<sub>x→0</sub> sen(${coef(k, 'x', true)}) / (${coef(m, 'x', true)})`, v: r.v, res: r.txt,
-      dica: 'Use lim sen(u)/u = 1 com u = ' + coef(k, 'x', true) + '.' }; },
+      erros: [{ v: 1, m: 'lim sen(u)/u = 1 só quando o denominador é o mesmo u. Escreva sen(' + coef(k, 'x', true) + ')/(' + coef(m, 'x', true) + ') = [sen(' + coef(k, 'x', true) + ')/(' + coef(k, 'x', true) + ')]·' + k + '/' + m + '.' }, { v: m / k, m: 'Você inverteu a fração: o fator que sobra é ' + k + '/' + m + '.' }, { v: 0, m: 'Substituir x = 0 dá 0/0, que é uma indeterminação, e não 0.' }], dica: 'Use lim sen(u)/u = 1 com u = ' + coef(k, 'x', true) + '.' }; },
   () => { const a = nz(-4, 4), c = nz(-6, 6), lado = pick(['+', '-']);
     const s = Math.sign(c) * (lado === '+' ? 1 : -1);
     return { enun: `lim<sub>x→${String(a).replace('-', '−')}${lado === '+' ? '⁺' : '⁻'}</sub> ${String(c).replace('-', '−')} / (x ${a < 0 ? '+' : '−'} ${Math.abs(a)})`,
-      v: s * Infinity, res: s > 0 ? '+∞' : '−∞', dica: 'O denominador vai a zero: descubra o sinal dele quando x se aproxima pelo lado indicado.' }; },
+      v: s * Infinity, res: s > 0 ? '+∞' : '−∞', erros: [{ v: -s * Infinity, m: 'O sinal está trocado: veja o sinal do numerador e o do denominador quando x se aproxima pelo lado indicado.' }, { v: 0, m: 'O denominador vai a 0 e o numerador não: o quociente fica ilimitado.' }], dica: 'O denominador vai a zero: descubra o sinal dele quando x se aproxima pelo lado indicado.' }; },
   () => { const a = ri(1, 9) ** 2, r = Math.sqrt(a);
     const v = fr(1, 2 * r);
     return { enun: `lim<sub>x→${a}</sub> (√x − ${r}) / (x − ${a})`, v: v.v, res: v.txt,
-      dica: 'Multiplique numerador e denominador por √x + ' + r + '.' }; },
+      erros: [{ v: 0, m: 'Substituir x = ' + a + ' dá 0/0, que é uma indeterminação, e não 0.' }, { v: 2 * r, m: 'Você inverteu a fração: depois de racionalizar sobra 1/(√x + ' + r + ').' }, { v: 1 / r, m: 'Quase: depois de racionalizar sobra 1/(√x + ' + r + '); com x = ' + a + ', o denominador é ' + 2 * r + '.' }], dica: 'Multiplique numerador e denominador por √x + ' + r + '.' }; },
 ];
 function fixTerms(a, b) {   // (x − a)(x − b) expandido
   const s = -(a + b), p = a * b;
@@ -181,86 +181,86 @@ const INT = {
   imediatas: [
     () => { const a = nz(-4, 5), n = ri(1, 5), b = nz(-6, 6), c = ri(-9, 9);
       return { f: coef(a * (n + 1), xn(n), true) + coef(2 * b, 'x', false) + (c ? coef(c, '1', false) : ''),
-        F: x => a * x ** (n + 1) + b * x * x + c * x, dom: [-2, 2], dica: '∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, termo a termo.',
+        F: x => a * x ** (n + 1) + b * x * x + c * x, dom: [-2, 2], erros: [{ F: x => a * (n + 1) * x ** (n + 1) + 2 * b * x * x + c * x, m: 'Faltou dividir pelo novo expoente: ∫ xⁿ dx = xⁿ⁺¹/(n + 1).' }], dica: '∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, termo a termo.',
         res: coef(a, xn(n + 1), true) + coef(b, 'x²', false) + (c ? coef(c, 'x', false) : '') }; },
     () => { const a = nz(-5, 5), b = nz(-4, 4);
       return { f: `${a}/x${coef(b, 'eˣ', false)}`, F: x => a * Math.log(Math.abs(x)) + b * Math.exp(x), dom: [0.4, 3],
         dica: '∫ 1/x dx = ln|x| + C e ∫ eˣ dx = eˣ + C.', res: `${coef(a, 'ln|x|', true)}${coef(b, 'eˣ', false)}` }; },
     () => { const a = nz(-4, 4), b = nz(-4, 4);
       return { f: `${coef(a, 'cos(x)', true)}${coef(b, 'sen(x)', false)}`, F: x => a * Math.sin(x) - b * Math.cos(x), dom: [-2, 2],
-        dica: '∫ cos x dx = sen x + C e ∫ sen x dx = −cos x + C.', res: `${coef(a, 'sen(x)', true)}${coef(-b, 'cos(x)', false)}` }; },
+        erros: [{ F: x => a * Math.sin(x) + b * Math.cos(x), m: 'Sinal: ∫ sen x dx = −cos x, porque (cos x)′ = −sen x.' }], dica: '∫ cos x dx = sen x + C e ∫ sen x dx = −cos x + C.', res: `${coef(a, 'sen(x)', true)}${coef(-b, 'cos(x)', false)}` }; },
     () => { const a = nz(1, 5), k = ri(1, 4);
       return { f: `${3 * a}√x + ${k}/x²`, F: x => 2 * a * x ** 1.5 - k / x, dom: [0.4, 3],
-        dica: 'Escreva √x = x^(1/2) e 1/x² = x⁻² e use a regra da potência.', res: `${2 * a}x√x − ${k}/x` }; },
+        erros: [{ F: x => 2 * a * x ** 1.5 + k / x, m: 'Sinal: ∫ x⁻² dx = x⁻¹/(−1) = −1/x.' }], dica: 'Escreva √x = x^(1/2) e 1/x² = x⁻² e use a regra da potência.', res: `${2 * a}x√x − ${k}/x` }; },
     () => { const a = nz(-4, 4), b = nz(-4, 4);
       return { f: `${a}/(1 + x²)${coef(b, 'sec²(x)', false)}`, F: x => a * Math.atan(x) + b * Math.tan(x), dom: [-1.2, 1.2],
-        dica: '∫ 1/(1 + x²) dx = arctg x + C e ∫ sec² x dx = tg x + C.', res: `${coef(a, 'arctg(x)', true)}${coef(b, 'tg(x)', false)}` }; },
+        erros: [{ F: x => a * Math.log(1 + x * x) + b * Math.tan(x), m: '1/(1 + x²) não é da forma u′/u (o numerador teria de ser 2x). A primitiva é arctg x.' }], dica: '∫ 1/(1 + x²) dx = arctg x + C e ∫ sec² x dx = tg x + C.', res: `${coef(a, 'arctg(x)', true)}${coef(b, 'tg(x)', false)}` }; },
   ],
   substituicao: [
     () => { const a = nz(1, 4), b = nz(-5, 5), n = ri(2, 5);
       return { f: `${2 * a * (n + 1)}x(${coef(a, 'x²', true)}${coef(b, '1', false)})${sup(n)}`, F: x => (a * x * x + b) ** (n + 1), dom: [-1.5, 1.5],
-        dica: `Faça u = ${coef(a, 'x²', true)}${coef(b, '1', false)}; então du = ${2 * a}x dx.`, res: `(${coef(a, 'x²', true)}${coef(b, '1', false)})${sup(n + 1)}` }; },
+        erros: [{ F: x => 2 * a * x * (a * x * x + b) ** (n + 1), m: 'O fator x não fica de fora: com u = ' + coef(a, 'x²', true) + coef(b, '1', false) + ', o produto ' + 2 * a + 'x dx inteiro vira du.' }, { F: x => (a * x * x + b) ** (n + 1) * 2 * a, m: 'Confira a constante: com u = ' + coef(a, 'x²', true) + coef(b, '1', false) + ', du = ' + 2 * a + 'x dx já absorve o ' + 2 * a + 'x.' }], dica: `Faça u = ${coef(a, 'x²', true)}${coef(b, '1', false)}; então du = ${2 * a}x dx.`, res: `(${coef(a, 'x²', true)}${coef(b, '1', false)})${sup(n + 1)}` }; },
     () => { const k = nz(-3, 3);
       return { f: `${2 * k}x·e^(${coef(k, 'x²', true)})`, F: x => Math.exp(k * x * x), dom: [-1, 1],
-        dica: `Faça u = ${coef(k, 'x²', true)}; então du = ${2 * k}x dx.`, res: `e^(${coef(k, 'x²', true)})` }; },
+        erros: [{ F: x => Math.exp(k * x * x) / (2 * k * x), m: 'Não se divide pela derivada de dentro quando ela depende de x: o ' + 2 * k + 'x dx vira du na substituição.' }], dica: `Faça u = ${coef(k, 'x²', true)}; então du = ${2 * k}x dx.`, res: `e^(${coef(k, 'x²', true)})` }; },
     () => { const k = nz(2, 5), b = ri(-4, 4), g = pick([['cos', 'sen', x => Math.sin(x), 1], ['sen', '−cos', x => Math.cos(x), -1]]);
       return { f: `${g[0]}(${lin(k, b)})`, F: x => g[3] * g[2](k * x + b) / k, dom: [-2, 2],
-        dica: `Faça u = ${lin(k, b)}; então du = ${k} dx.`, res: `${g[1]}(${lin(k, b)})/${k}` }; },
+        erros: [{ F: x => g[3] * g[2](k * x + b), m: 'Faltou dividir por ' + k + ': como du = ' + k + ' dx, temos dx = du/' + k + '.' }, { F: x => g[3] * k * g[2](k * x + b), m: 'Você multiplicou por ' + k + ', mas deve dividir: dx = du/' + k + '.' }], dica: `Faça u = ${lin(k, b)}; então du = ${k} dx.`, res: `${g[1]}(${lin(k, b)})/${k}` }; },
     () => { const a = nz(1, 5), c = ri(1, 9);
       return { f: `${2 * a}x / (${coef(a, 'x²', true)} + ${c})`, F: x => Math.log(a * x * x + c), dom: [-2, 2],
         dica: 'O numerador é a derivada do denominador: faça u igual ao denominador.', res: `ln(${coef(a, 'x²', true)} + ${c})` }; },
     () => { const n = ri(2, 5), g = pick([['sen', 'cos', Math.sin], ['cos', 'sen', Math.cos]]), s = g[0] === 'sen' ? 1 : -1;
       return { f: `${g[0]}${sup(n)}(x)·${g[1]}(x)`, F: x => s * g[2](x) ** (n + 1) / (n + 1), dom: [-1.5, 1.5],
-        dica: `Faça u = ${g[0]}(x); então du = ${s > 0 ? '' : '−'}${g[1]}(x) dx.`, res: `${s > 0 ? '' : '−'}${g[0]}${sup(n + 1)}(x)/${n + 1}` }; },
+        erros: [{ F: x => s * g[2](x) ** (n + 1), m: 'Faltou dividir por ' + (n + 1) + ': ∫ uⁿ du = uⁿ⁺¹/(n + 1).' }], dica: `Faça u = ${g[0]}(x); então du = ${s > 0 ? '' : '−'}${g[1]}(x) dx.`, res: `${s > 0 ? '' : '−'}${g[0]}${sup(n + 1)}(x)/${n + 1}` }; },
     () => { const n = ri(1, 3);
       return { f: `ln${n === 1 ? '' : sup(n)}(x) / x`, F: x => Math.log(x) ** (n + 1) / (n + 1), dom: [0.5, 4],
-        dica: 'Faça u = ln x; então du = dx/x.', res: `ln${sup(n + 1)}(x)/${n + 1}` }; },
+        erros: [{ F: x => Math.log(x) ** (n + 1), m: 'Faltou dividir por ' + (n + 1) + ': ∫ uⁿ du = uⁿ⁺¹/(n + 1).' }], dica: 'Faça u = ln x; então du = dx/x.', res: `ln${sup(n + 1)}(x)/${n + 1}` }; },
   ],
   partes: [
     () => { const k = nz(-3, 3);
       return { f: `x·e^(${coef(k, 'x', true)})`, F: x => Math.exp(k * x) * (x / k - 1 / (k * k)), dom: [-1, 1],
-        dica: `Partes com u = x e dv = e^(${coef(k, 'x', true)}) dx.`,
+        erros: [{ F: x => Math.exp(k * x) * (x / k + 1 / (k * k)), m: 'Sinal no segundo termo: ∫ u dv = uv − ∫ v du.' }, { F: x => x * Math.exp(k * x) / k, m: 'Faltou subtrair ∫ v du: ∫ u dv = uv − ∫ v du.' }, { F: x => x * x / 2 * Math.exp(k * x) / k, m: 'Não dá para integrar cada fator separadamente: use partes.' }], dica: `Partes com u = x e dv = e^(${coef(k, 'x', true)}) dx.`,
         res: k > 0 ? `e^(${coef(k, 'x', true)})·(x/${k} − 1/${k * k})` : `−e^(${coef(k, 'x', true)})·(x/${-k} + 1/${k * k})` }; },
     () => { const k = ri(1, 4), g = pick(['sen', 'cos']);
       const F = g === 'sen' ? x => -x * Math.cos(k * x) / k + Math.sin(k * x) / (k * k) : x => x * Math.sin(k * x) / k + Math.cos(k * x) / (k * k);
       const kx = k === 1 ? 'x' : k + 'x', d1 = k === 1 ? '' : '/' + k, d2 = k === 1 ? '' : '/' + k * k;
-      return { f: `x·${g}(${kx})`, F, dom: [-2, 2], dica: `Partes com u = x e dv = ${g}(${kx}) dx.`,
+      return { f: `x·${g}(${kx})`, F, dom: [-2, 2], erros: g === 'sen' ? [{ F: x => -x * Math.cos(k * x) / k, m: 'Faltou subtrair ∫ v du: ∫ u dv = uv − ∫ v du.' }, { F: x => -x * Math.cos(k * x) / k - Math.sin(k * x) / (k * k), m: 'Sinal no segundo termo: ∫ u dv = uv − ∫ v du, e aqui v = −cos(' + kx + ')' + d1 + '.' }] : [{ F: x => x * Math.sin(k * x) / k, m: 'Faltou subtrair ∫ v du: ∫ u dv = uv − ∫ v du.' }, { F: x => x * Math.sin(k * x) / k - Math.cos(k * x) / (k * k), m: 'Sinal no segundo termo: ∫ sen(' + kx + ') dx = −cos(' + kx + ')' + d1 + '.' }], dica: `Partes com u = x e dv = ${g}(${kx}) dx.`,
         res: g === 'sen' ? `−x·cos(${kx})${d1} + sen(${kx})${d2}` : `x·sen(${kx})${d1} + cos(${kx})${d2}` }; },
     () => { const n = ri(0, 3);
-      return n === 0 ? { f: 'ln(x)', F: x => x * Math.log(x) - x, dom: [0.5, 4], dica: 'Partes com u = ln x e dv = dx.', res: 'x·ln(x) − x' }
+      return n === 0 ? { f: 'ln(x)', F: x => x * Math.log(x) - x, dom: [0.5, 4], erros: [{ F: x => x * Math.log(x), m: 'Faltou subtrair ∫ v du = ∫ x·(1/x) dx = x.' }], dica: 'Partes com u = ln x e dv = dx.', res: 'x·ln(x) − x' }
         : { f: `${xn(n)}·ln(x)`, F: x => x ** (n + 1) * Math.log(x) / (n + 1) - x ** (n + 1) / (n + 1) ** 2, dom: [0.5, 3],
-          dica: `Partes com u = ln x e dv = ${xn(n)} dx.`, res: `${xn(n + 1)}·ln(x)/${n + 1} − ${xn(n + 1)}/${(n + 1) ** 2}` }; },
+          erros: [{ F: x => x ** (n + 1) * Math.log(x) / (n + 1), m: 'Faltou subtrair ∫ v du = ∫ ' + xn(n + 1) + '/' + (n + 1) + '·(1/x) dx.' }], dica: `Partes com u = ln x e dv = ${xn(n)} dx.`, res: `${xn(n + 1)}·ln(x)/${n + 1} − ${xn(n + 1)}/${(n + 1) ** 2}` }; },
     () => ({ f: 'x²·eˣ', F: x => Math.exp(x) * (x * x - 2 * x + 2), dom: [-1.5, 1.5],
-        dica: 'Use partes duas vezes, sempre com u = potência de x.', res: 'eˣ(x² − 2x + 2)' }),
+        erros: [{ F: x => Math.exp(x) * (x * x + 2 * x + 2), m: 'Sinal: cada aplicação de partes traz um sinal de menos (uv − ∫ v du).' }, { F: x => Math.exp(x) * (x * x - 2 * x), m: 'Falta a segunda aplicação de partes: ∫ 2x·eˣ dx ainda precisa ser feita.' }, { F: x => Math.exp(x) * x * x, m: 'Faltou subtrair ∫ v du: use partes (duas vezes).' }], dica: 'Use partes duas vezes, sempre com u = potência de x.', res: 'eˣ(x² − 2x + 2)' }),
   ],
   fracoes: [
     () => { const a = nz(-4, 4); let b = nz(-4, 4); while (b === a) b = nz(-4, 4);
       const m = Math.max(a, b) + 0.5, d = a - b;
       return { f: `${d} / ((${fx(a)})(${fx(b)}))`, F: x => Math.log(Math.abs(x - a)) - Math.log(Math.abs(x - b)), dom: [m, m + 3],
-        dica: `Escreva ${d}/((${fx(a)})(${fx(b)})) = A/(${fx(a)}) + B/(${fx(b)}) e encontre A e B.`, res: `ln|${fx(a)}| − ln|${fx(b)}|` }; },
+        erros: [{ F: x => Math.log(Math.abs(x - a)) + Math.log(Math.abs(x - b)), m: 'Confira o sinal de B: ' + d + '/((' + fx(a) + ')(' + fx(b) + ')) = 1/(' + fx(a) + ') − 1/(' + fx(b) + ').' }, { F: x => d * Math.log(Math.abs((x - a) * (x - b))), m: 'O integrando não é da forma u′/u: separe em frações parciais.' }], dica: `Escreva ${d}/((${fx(a)})(${fx(b)})) = A/(${fx(a)}) + B/(${fx(b)}) e encontre A e B.`, res: `ln|${fx(a)}| − ln|${fx(b)}|` }; },
     () => { const a = nz(-4, 4); let b = nz(-4, 4); while (b === a) b = nz(-4, 4);
       const A = nz(-3, 3), B = nz(-3, 3), m = Math.max(a, b) + 0.5;   // A/(x−a) + B/(x−b) = [(A+B)x − (Ab + Ba)]/((x−a)(x−b))
       return { f: `(${lin(A + B, -(A * b + B * a)) || '0'}) / (${'x²' + (-(a + b) ? coef(-(a + b), 'x', false) : '') + coef(a * b, '1', false)})`,
         F: x => A * Math.log(Math.abs(x - a)) + B * Math.log(Math.abs(x - b)), dom: [m, m + 3],
-        dica: `O denominador fatora como (${fx(a)})(${fx(b)}): separe em frações parciais.`, res: `${coef(A, `ln|${fx(a)}|`, true)}${coef(B, `ln|${fx(b)}|`, false)}` }; },
+        erros: A !== B ? [{ F: x => B * Math.log(Math.abs(x - a)) + A * Math.log(Math.abs(x - b)), m: 'Os coeficientes A e B estão trocados: confira cada um substituindo x = ' + a + ' e x = ' + b + '.' }] : [], dica: `O denominador fatora como (${fx(a)})(${fx(b)}): separe em frações parciais.`, res: `${coef(A, `ln|${fx(a)}|`, true)}${coef(B, `ln|${fx(b)}|`, false)}` }; },
     () => { const k = ri(1, 4), a = nz(-3, 3);
       return { f: `${a * k} / (x² + ${k * k})`, F: x => a * Math.atan(x / k), dom: [-3, 3],
-        dica: `∫ 1/(x² + k²) dx = (1/k)·arctg(x/k) + C, com k = ${k}.`, res: `${coef(a, `arctg(x${k === 1 ? '' : '/' + k})`, true)}` }; },
+        erros: k > 1 ? [{ F: x => a * k * Math.atan(x), m: 'Coloque k² em evidência: 1/(x² + ' + k * k + ') = (1/' + k * k + ')·1/((x/' + k + ')² + 1); a primitiva é (1/' + k + ')·arctg(x/' + k + ').' }, { F: x => a * Math.atan(x), m: 'O argumento do arco tangente é x/' + k + ', e não x.' }] : [], dica: `∫ 1/(x² + k²) dx = (1/k)·arctg(x/k) + C, com k = ${k}.`, res: `${coef(a, `arctg(x${k === 1 ? '' : '/' + k})`, true)}` }; },
     () => { const a = nz(-4, 4), c = nz(-4, 4), m = a + 0.5;
       return { f: `(x${coef(c, '1', false)}) / (${fx(a)})`, F: x => x + (a + c) * Math.log(Math.abs(x - a)), dom: [m, m + 3],
-        dica: `Divida: (x${coef(c, '1', false)})/(${fx(a)}) = 1 + ${a + c}/(${fx(a)}).`, res: `x${coef(a + c, `ln|${fx(a)}|`, false)}` }; },
+        erros: [{ F: x => (a + c) * Math.log(Math.abs(x - a)), m: 'Faltou o 1 da divisão: (x' + coef(c, '1', false) + ')/(' + fx(a) + ') = 1 + ' + (a + c) + '/(' + fx(a) + ').' }], dica: `Divida: (x${coef(c, '1', false)})/(${fx(a)}) = 1 + ${a + c}/(${fx(a)}).`, res: `x${coef(a + c, `ln|${fx(a)}|`, false)}` }; },
   ],
   trigonometricas: [
-    () => ({ f: 'sen²(x)', F: x => x / 2 - Math.sin(2 * x) / 4, dom: [-2, 2], dica: 'Use sen² x = (1 − cos 2x)/2.', res: 'x/2 − sen(2x)/4' }),
-    () => ({ f: 'cos²(x)', F: x => x / 2 + Math.sin(2 * x) / 4, dom: [-2, 2], dica: 'Use cos² x = (1 + cos 2x)/2.', res: 'x/2 + sen(2x)/4' }),
+    () => ({ f: 'sen²(x)', F: x => x / 2 - Math.sin(2 * x) / 4, dom: [-2, 2], erros: [{ F: x => Math.sin(x) ** 3 / 3, m: 'sen² x não é uⁿ·u′ (falta o fator cos x). Use o ângulo duplo: sen² x = (1 − cos 2x)/2.' }, { F: x => x / 2 + Math.sin(2 * x) / 4, m: 'Sinal: sen² x = (1 − cos 2x)/2.' }], dica: 'Use sen² x = (1 − cos 2x)/2.', res: 'x/2 − sen(2x)/4' }),
+    () => ({ f: 'cos²(x)', F: x => x / 2 + Math.sin(2 * x) / 4, dom: [-2, 2], erros: [{ F: x => Math.cos(x) ** 3 / 3, m: 'cos² x não é uⁿ·u′ (falta o fator −sen x). Use o ângulo duplo: cos² x = (1 + cos 2x)/2.' }, { F: x => x / 2 - Math.sin(2 * x) / 4, m: 'Sinal: cos² x = (1 + cos 2x)/2.' }], dica: 'Use cos² x = (1 + cos 2x)/2.', res: 'x/2 + sen(2x)/4' }),
     () => ({ f: 'sen³(x)', F: x => -Math.cos(x) + Math.cos(x) ** 3 / 3, dom: [-2, 2],
-        dica: 'Escreva sen³ x = (1 − cos² x)·sen x e faça u = cos x.', res: '−cos(x) + cos³(x)/3' }),
+        erros: [{ F: x => Math.sin(x) ** 4 / 4, m: 'sen³ x não é uⁿ·u′ com u = sen x (falta o cos x). Separe um sen x: sen³ x = (1 − cos² x)·sen x.' }], dica: 'Escreva sen³ x = (1 − cos² x)·sen x e faça u = cos x.', res: '−cos(x) + cos³(x)/3' }),
     () => { const k = ri(1, 4);
       return { f: `1 / √(${k * k} − x²)`, F: x => Math.asin(x / k), dom: [-0.8 * k, 0.8 * k],
-        dica: `Substitua x = ${k === 1 ? '' : k}sen θ.`, res: `arcsen(x${k === 1 ? '' : '/' + k})` }; },
+        erros: k > 1 ? [{ F: x => Math.asin(x), dom: [-0.8, 0.8], m: 'O argumento é x/' + k + ': com x = ' + k + 'sen θ, θ = arcsen(x/' + k + ').' }] : [], dica: `Substitua x = ${k === 1 ? '' : k}sen θ.`, res: `arcsen(x${k === 1 ? '' : '/' + k})` }; },
     () => { const k = ri(1, 3);
       return { f: `x / √(${k * k} − x²)`, F: x => -Math.sqrt(k * k - x * x), dom: [-0.8 * k, 0.8 * k],
-        dica: `Faça u = ${k * k} − x² (ou x = ${k === 1 ? '' : k}sen θ).`, res: `−√(${k * k} − x²)` }; },
+        erros: [{ F: x => Math.asin(x / k), m: 'Com o x no numerador, a substituição u = ' + k * k + ' − x² resolve direto: a resposta é −√(' + k * k + ' − x²).' }], dica: `Faça u = ${k * k} − x² (ou x = ${k === 1 ? '' : k}sen θ).`, res: `−√(${k * k} − x²)` }; },
   ],
 };
 INT.tudo = [...INT.imediatas, ...INT.substituicao, ...INT.partes, ...INT.fracoes, ...INT.trigonometricas];
@@ -271,21 +271,21 @@ const DEF = [
   () => { const a = ri(-2, 1), b = a + ri(1, 3), p = nz(-3, 3), q = ri(-4, 4);   // ∫ (3p x² + 2q x) dx
     const v = p * (b ** 3 - a ** 3) + q * (b * b - a * a);
     return { f: coef(3 * p, 'x²', true) + (q ? coef(2 * q, 'x', false) : ''), a: String(a), b: String(b), v, res: String(v).replace('-', '−'),
-      dica: 'Ache uma primitiva F e calcule F(b) − F(a).' }; },
+      erros: [{ v: p * b ** 3 + q * b * b, m: 'Faltou subtrair F(a): a integral é F(b) − F(a).' }], dica: 'Ache uma primitiva F e calcule F(b) − F(a).' }; },
   () => { const k = ri(1, 3);
     return { f: `sen(${k === 1 ? '' : k}x)`, a: '0', b: k === 1 ? 'π' : `π/${k}`, v: 2 / k, res: fr(2, k).txt,
-      dica: `Uma primitiva é −cos(${k === 1 ? '' : k}x)${k === 1 ? '' : '/' + k}.` }; },
+      erros: k > 1 ? [{ v: 2, m: 'Faltou dividir por ' + k + ': uma primitiva de sen(' + k + 'x) é −cos(' + k + 'x)/' + k + '.' }] : [], dica: `Uma primitiva é −cos(${k === 1 ? '' : k}x)${k === 1 ? '' : '/' + k}.` }; },
   () => { const n = ri(2, 5);
     return { f: '1/x', a: '1', b: n === 2 ? 'e' : `e${sup(n - 1)}`.replace('e¹', 'e'), v: n - 1, res: String(n - 1), dica: 'Uma primitiva de 1/x é ln|x|.' }; },
-  () => ({ f: 'x·e^(x²)', a: '0', b: '1', v: (Math.E - 1) / 2, res: '(e − 1)/2', dica: 'Substitua u = x²: os limites viram 0 e 1.' }),
+  () => ({ f: 'x·e^(x²)', a: '0', b: '1', v: (Math.E - 1) / 2, res: '(e − 1)/2', erros: [{ v: Math.E - 1, m: 'Faltou o fator 1/2: com u = x², du = 2x dx, então x dx = du/2.' }, { v: Math.E / 2, m: 'Faltou subtrair F(0) = e⁰/2 = 1/2: lembre que e⁰ = 1, e não 0.' }], dica: 'Substitua u = x²: os limites viram 0 e 1.' }),
   () => { const k = pick([1, 3]);
     return { f: '1/(1 + x²)', a: '0', b: k === 1 ? '1' : '√3', v: k === 1 ? Math.PI / 4 : Math.PI / 3, res: k === 1 ? 'π/4' : 'π/3', dica: 'Uma primitiva é arctg x.' }; },
   () => { const b = pick([1, 2, 3]);
     return { f: '2x/(x² + 1)', a: '0', b: String(b), v: Math.log(b * b + 1), res: `ln(${b * b + 1})`, dica: 'Substitua u = x² + 1.' }; },
-  () => ({ f: 'ln(x)', a: '1', b: 'e', v: 1, res: '1', dica: 'Por partes, uma primitiva é x ln x − x.' }),
+  () => ({ f: 'ln(x)', a: '1', b: 'e', v: 1, res: '1', erros: [{ v: Math.E, m: 'Faltou o termo −x da primitiva: ∫ ln x dx = x ln x − x.' }], dica: 'Por partes, uma primitiva é x ln x − x.' }),
   () => { const a = ri(1, 3), b = a + ri(1, 3);
     const v = Math.log(b / a); const r = b % a === 0 ? `ln(${b / a})` : `ln(${b}/${a})`;
-    return { f: '1/x', a: String(a), b: String(b), v, res: r, dica: 'Uma primitiva de 1/x é ln|x|; ln b − ln a = ln(b/a).' }; },
+    return { f: '1/x', a: String(a), b: String(b), v, res: r, erros: [{ v: Math.log(b), m: 'Faltou subtrair ln ' + a + ': a integral é ln ' + b + ' − ln ' + a + '.' }], dica: 'Uma primitiva de 1/x é ln|x|; ln b − ln a = ln(b/a).' }; },
 ];
 
 // ------------------------------------------------------------------ fórmulas em MathML
@@ -380,6 +380,56 @@ const el = (tag, attrs = {}, pai) => { const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) k === 'text' ? e.textContent = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v);
   if (pai) pai.appendChild(e); return e; };
 
+// ------------------------------------------------------------------ diagnóstico de erros comuns
+// Converte o texto exibido (com ², eˣ, ·) para a sintaxe do leitor, para comparar com a função do enunciado.
+const SUPC = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+const paraCalc = t => t.replace(/eˣ/g, 'e^x').replace(/([a-z]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)\(/g, (m, f, e) => `${f}^${[...e].map(c => SUPC[c]).join('')}(`)
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, e => '^(' + [...e].map(c => SUPC[c]).join('') + ')');
+// g coincide com h no intervalo? (a menos de constante, se pedido)
+function coincide(g, h, [u, v], ateConstante) {
+  let c = null, n = 0;
+  for (let i = 0; i < 10; i++) {
+    const x = u + (v - u) * (i + 0.41) / 10, a = h(x), b = g(x);
+    if (!isFinite(a)) continue;
+    if (!isFinite(b)) return false;
+    const d = b - a;
+    if (ateConstante) { if (c === null) c = d; else if (!(Math.abs(d - c) <= 1e-5 * (1 + Math.abs(a) + Math.abs(b)))) return false; }
+    else if (!(Math.abs(d) <= 1e-5 * (1 + Math.abs(a)))) return false;
+    n++;
+  }
+  return n >= 4;
+}
+const igual = (b, v) => !isFinite(v) ? b === v : Math.abs(b - v) <= 1e-6 * (1 + Math.abs(v));
+// Devolve uma explicação quando a resposta errada coincide com um erro conhecido.
+function diagnostico(q, g, tipo) {
+  if (tipo === 'lim' || tipo === 'def') {
+    const b = g(0);
+    for (const e of q.erros || []) if (igual(b, e.v)) return e.m;
+    if (isFinite(q.v) && q.v !== 0 && igual(b, -q.v)) return tipo === 'def' ? 'O sinal está trocado: a integral é F(b) − F(a), e não F(a) − F(b).' : 'O valor está certo, mas o sinal não.';
+    return null;
+  }
+  const dom = q.dom;
+  if (tipo === 'der') {
+    for (const e of q.erros || []) if (coincide(g, e.f, dom)) return e.m;
+    if (coincide(g, x => -q.d(x), dom)) return 'O sinal está trocado em toda a expressão.';
+    try { const f = compilar(paraCalc(q.f)); if (coincide(g, f, dom)) return 'Você reescreveu f(x): falta derivar.'; } catch (e) {}
+    return null;
+  }
+  for (const e of q.erros || []) if (coincide(g, e.F, e.dom || dom, true)) return e.m;
+  if (coincide(g, x => -q.F(x), dom, true)) return 'O sinal está trocado: derive a sua resposta e compare com o integrando.';
+  try {
+    const f = compilar(paraCalc(q.f)), h = 1e-4, df = x => (f(x + h) - f(x - h)) / (2 * h);
+    if (coincide(g, f, dom)) return 'Você escreveu o próprio integrando. Procure uma função cuja derivada seja ele.';
+    if (coincideFolga(g, df, dom)) return 'Você derivou o integrando, mas aqui é para integrar: a derivada da resposta deve ser o integrando.';
+  } catch (e) {}
+  return null;
+}
+function coincideFolga(g, h, [u, v]) {   // comparação mais tolerante, para derivadas numéricas
+  for (let i = 0; i < 8; i++) { const x = u + (v - u) * (i + 0.41) / 8, a = h(x), b = g(x);
+    if (!isFinite(a)) continue; if (!(Math.abs(a - b) <= 1e-3 * (1 + Math.abs(a)))) return false; }
+  return true;
+}
+
 // A primitiva do estudante, G, é aceita se G − F for constante no intervalo de teste.
 function confereInt(q, g) {
   const [u, v] = q.dom; let c = null, n = 0;
@@ -433,9 +483,9 @@ function painel(raiz, tipo) {
   }
   form.addEventListener('submit', ev => {
     ev.preventDefault();
-    let ok;
+    let ok, g;
     try {
-      const g = compilar((tipo === 'int' ? inp.value.replace(/\+\s*[ck]\s*$/i, '') : inp.value) || ' ');
+      g = compilar((tipo === 'int' ? inp.value.replace(/\+\s*[ck]\s*$/i, '') : inp.value) || ' ');
       if (tipo === 'int') ok = confereInt(q, g);
       else if (tipo === 'der') {
         const [u, v] = q.dom; let n = 0; ok = true;
@@ -451,8 +501,11 @@ function painel(raiz, tipo) {
     } catch (e) { fb.className = 'tr-fb aviso'; fb.textContent = 'Não consegui ler a expressão: ' + e.message + '.'; return; }
     if (!tentou) { tentou = true; placar(tipo, [ok ? 1 : 0, 1]); }
     mostra();
+    const porque = ok ? null : diagnostico(q, g, tipo);
+    const semC = ok && tipo === 'int' && !/\+\s*[ck]\s*$/i.test(inp.value);
     fb.className = 'tr-fb ' + (ok ? 'certo' : 'errado');
-    fb.textContent = ok ? 'Correto! ' + (tipo === 'der' ? 'Sua expressão coincide com f′(x) (mesmo que escrita de outro jeito).' : tipo === 'int' ? 'Sua primitiva difere da esperada só por uma constante.' : '')
+    fb.textContent = ok ? 'Correto! ' + (tipo === 'der' ? 'Sua expressão coincide com f′(x) (mesmo que escrita de outro jeito).' : tipo === 'int' ? 'Sua primitiva difere da esperada só por uma constante.' + (semC ? ' Na prova, não esqueça o + C: a primitiva é uma família de funções.' : '') : '')
+      : porque ? 'Ainda não. ' + porque
       : 'Ainda não. Revise as contas ou peça uma dica.' + (tipo === 'lim' ? ' (Para infinito, escreva +inf ou -inf.)' : tipo === 'int' ? ' (Derive a sua resposta: ela deve dar o integrando.)' : '');
   });
   novo();
@@ -461,6 +514,8 @@ for (const r of document.querySelectorAll('[data-treino]')) painel(r, r.dataset.
 window.__compilarTreino = compilar;   // usado só nos testes automáticos
 window.__geradoresTreino = { DER, LIM, INT, DEF };
 window.__confereInt = confereInt;
+window.__diagnosticoTreino = diagnostico;
+window.__paraCalc = paraCalc;
 window.__formulaIntTreino = formulaInt;
 window.__formulaTreino = formula;
 })();
