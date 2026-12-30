@@ -4,7 +4,7 @@ Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade 
 
 - **Módulo 0:** diagnóstico de pré-cálculo (33 questões) e fichas de revisão.
 - **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
-- **Treino:** exercícios sorteados, com correção automática.
+- **Treino:** limites, derivadas, integrais definidas e primitivas sorteados na hora, com correção automática (`assets/js/treino.js`; teste em `ferramentas/testes/teste-integrais.js`).
 - **Mapa de conhecimentos:** pré-requisitos de cada assunto e onde estudá-lo.
 
 O site é estático: HTML, CSS e JavaScript, com a matemática em MathML, sem dependências nem etapa de compilação. Para usar, abra `index.html` no navegador ou publique a pasta em qualquer servidor de páginas estáticas, como o GitHub Pages.
@@ -21,7 +21,7 @@ assets/               fonte, CSS, JavaScript e imagens compartilhados
 ferramentas/          scripts de manutenção (não fazem parte do site)
 ```
 
-O progresso do aluno (itens marcados, placar do treino, resultado do diagnóstico) fica salvo só no navegador dele (`localStorage`). Nenhum dado é enviado a servidor.
+Os dados do aluno (placar do treino, resultado do diagnóstico, conceitos marcados no mapa) fica salvo só no navegador dele (`localStorage`). Nenhum dado é enviado a servidor.
 
 ## Manutenção
 

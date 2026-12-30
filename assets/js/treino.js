@@ -1,0 +1,467 @@
+// Treino com correção automática (limites, derivadas e integrais). Nada é enviado para fora; o placar fica no navegador.
+(() => {
+'use strict';
+// ------------------------------------------------------------------ leitor de expressões do estudante
+const FUN = {
+  sen: Math.sin, sin: Math.sin, cos: Math.cos, tg: Math.tan, tan: Math.tan,
+  sec: x => 1 / Math.cos(x), cossec: x => 1 / Math.sin(x), csc: x => 1 / Math.sin(x),
+  cotg: x => 1 / Math.tan(x), cotan: x => 1 / Math.tan(x), cot: x => 1 / Math.tan(x),
+  ln: Math.log, exp: Math.exp, raiz: Math.sqrt, sqrt: Math.sqrt,
+  arctg: Math.atan, arctan: Math.atan, arcsen: Math.asin, arcsin: Math.asin, arccos: Math.acos, abs: Math.abs,
+};
+const CONST = { e: Math.E, pi: Math.PI, 'π': Math.PI };
+function lexico(s) {
+  s = s.toLowerCase().replace(/[·×]/g, '*').replace(/[−–]/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').replace(/∞/g, 'inf').replace(/infinity/g, 'inf')
+       .replace(/√\s*([a-z]|\d+\.?\d*)/g, 'raiz($1)').replace(/√/g, 'raiz').replace(/\*\*/g, '^').replace(/(\d),(\d)/g, '$1.$2')
+       .replace(/\|([^|]+)\|/g, '(abs($1))');   // |x| → abs(x)
+  const t = [], re = /\s*(\d+\.?\d*|\.\d+|[a-zπ]+|[-+*/^()])/y;
+  let m, i = 0;
+  s = s.trim();
+  while (i < s.length) {
+    re.lastIndex = i; m = re.exec(s);
+    if (!m) throw new Error(`não entendi o símbolo “${s[i]}”`);
+    const v = m[1];
+    if (/^[\d.]/.test(v)) t.push({ k: 'num', v: +v });
+    else if (/^[a-zπ]/.test(v)) {        // separa "xsen", "2pix" etc. em nomes conhecidos
+      let r = v;
+      while (r) {
+        const nome = Object.keys(FUN).concat(Object.keys(CONST), ['x', 'inf', 'infinito'])
+          .sort((a, b) => b.length - a.length).find(n => r.startsWith(n));
+        if (!nome) throw new Error(`não conheço “${r}”. Use x, sen, cos, tg, sec, ln, e, raiz…`);
+        t.push({ k: 'id', v: nome }); r = r.slice(nome.length);
+      }
+    } else t.push({ k: 'op', v });
+    i = re.lastIndex;
+  }
+  return t;
+}
+function compilar(s) {
+  const t = lexico(s); let p = 0;
+  const ver = () => t[p], eh = v => t[p] && t[p].k === 'op' && t[p].v === v;
+  const comeca = () => t[p] && (t[p].k !== 'op' || t[p].v === '(');
+  function expr() { let a = termo();
+    while (eh('+') || eh('-')) { const o = t[p++].v, b = termo(), A = a; a = o === '+' ? x => A(x) + b(x) : x => A(x) - b(x); } return a; }
+  function termo() { let a = unario();
+    for (;;) {
+      if (eh('*') || eh('/')) { const o = t[p++].v, b = unario(), A = a; a = o === '*' ? x => A(x) * b(x) : x => A(x) / b(x); }
+      else if (comeca()) { const b = potencia(), A = a; a = x => A(x) * b(x); }   // multiplicação implícita: 2x, x sen(x)
+      else return a;
+    } }
+  function unario() { if (eh('-')) { p++; const a = unario(); return x => -a(x); } if (eh('+')) { p++; return unario(); } return potencia(); }
+  function potencia() { const a = atomo(); if (eh('^')) { p++; const b = unario(); return x => Math.pow(a(x), b(x)); } return a; }
+  function atomo() {
+    const k = ver();
+    if (!k) throw new Error('a expressão terminou antes da hora');
+    if (k.k === 'num') { p++; return () => k.v; }
+    if (eh('(')) { p++; const a = expr(); if (!eh(')')) throw new Error('falta fechar um parêntese'); p++; return a; }
+    if (k.k === 'id') {
+      p++;
+      if (k.v === 'x') return x => x;
+      if (k.v === 'inf' || k.v === 'infinito') return () => Infinity;
+      if (k.v in CONST) return () => CONST[k.v];
+      const f = FUN[k.v];
+      let pot = null;
+      if (eh('^')) { p++; const n = atomo(); pot = n; }          // sen^2(x)
+      if (!eh('(')) throw new Error(`coloque o argumento de ${k.v} entre parênteses, por exemplo ${k.v}(x)`);
+      p++; const a = expr(); if (!eh(')')) throw new Error('falta fechar um parêntese'); p++;
+      return pot ? x => Math.pow(f(a(x)), pot(x)) : x => f(a(x));
+    }
+    throw new Error(`não esperava “${k.v}” aqui`);
+  }
+  const r = expr();
+  if (p < t.length) throw new Error(`sobrou “${t[p].v}” no fim da expressão`);
+  return r;
+}
+
+// ------------------------------------------------------------------ utilidades
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const nz = (a, b) => { let v = 0; while (v === 0) v = ri(a, b); return v; };
+const pick = l => l[Math.floor(Math.random() * l.length)];
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+const sup = n => String(n).split('').map(c => SUP[c]).join('');
+const xn = n => n === 0 ? '1' : n === 1 ? 'x' : 'x' + sup(n);
+const coef = (c, resto, primeiro) => {           // "3x²", "− x", "+ 5"
+  const s = c < 0 ? (primeiro ? '−' : ' − ') : (primeiro ? '' : ' + ');
+  const a = Math.abs(c);
+  return s + (resto === '1' ? a : (a === 1 ? '' : a) + resto);
+};
+const lin = (a, b, v = 'x') => coef(a, v, true) + (b ? coef(b, '1', false) : '');  // ax + b
+const par = s => /[ +−]/.test(s.trim()) ? `(${s})` : s;
+const fr = (p, q) => { const g = (u, v) => v ? g(v, u % v) : Math.abs(u); const d = g(p, q) * Math.sign(q);
+  return { v: p / q, txt: q / d === 1 ? String(p / d).replace('-', '−') : `${String(p / d).replace('-', '−')}/${q / d}` }; };
+
+// ------------------------------------------------------------------ geradores de derivadas
+const DER = {
+  basicas: [
+    () => { const a = nz(-5, 6), n = ri(2, 6), b = nz(-6, 6), m = ri(1, n - 1), c = ri(-9, 9);
+      return { f: coef(a, xn(n), true) + coef(b, xn(m), false) + (c ? coef(c, '1', false) : ''),
+        d: x => a * n * x ** (n - 1) + b * m * x ** (m - 1), dica: 'Derive termo a termo: (xⁿ)′ = n·xⁿ⁻¹ e a derivada da constante é 0.',
+        res: coef(a * n, xn(n - 1), true) + coef(b * m, xn(m - 1), false), dom: [-2, 2] }; },
+    () => { const a = nz(1, 5), k = pick([2, 3]);
+      return { f: `${a === 1 ? '' : a}√x + ${k}/x`, d: x => a / (2 * Math.sqrt(x)) - k / x ** 2, dom: [0.5, 3],
+        dica: 'Escreva √x = x^(1/2) e 1/x = x⁻¹ e use a regra da potência.', res: `${a}/(2√x) − ${k}/x²` }; },
+    () => { const a = nz(-4, 4), b = nz(-4, 4);
+      return { f: `${coef(a, 'sen(x)', true)}${coef(b, 'cos(x)', false)}`, d: x => a * Math.cos(x) - b * Math.sin(x), dom: [-2, 2],
+        dica: '(sen x)′ = cos x e (cos x)′ = −sen x.', res: `${coef(a, 'cos(x)', true)}${coef(-b, 'sen(x)', false)}` }; },
+  ],
+  produto: [
+    () => { const n = ri(2, 4), g = pick([['sen(x)', Math.sin, Math.cos, 'cos(x)'], ['cos(x)', Math.cos, x => -Math.sin(x), '−sen(x)'], ['eˣ', Math.exp, Math.exp, 'eˣ']]);
+      return { f: `${xn(n)}·${g[0]}`, d: x => n * x ** (n - 1) * g[1](x) + x ** n * g[2](x), dom: [-2, 2],
+        dica: 'Regra do produto: (f·g)′ = f′·g + f·g′.', res: `${n === 1 ? '' : n}${xn(n - 1)}·${g[0]} + ${xn(n)}·${g[3]}` }; },
+    () => { const a = nz(-4, 4), b = nz(-5, 5), c = nz(1, 4), e2 = nz(-5, 5);
+      return { f: `(${lin(a, b)})(${coef(c, 'x²', true)}${coef(e2, '1', false)})`,
+        d: x => a * (c * x * x + e2) + (a * x + b) * 2 * c * x, dom: [-2, 2],
+        dica: 'Use a regra do produto (ou expanda e derive).', res: `${a}(${coef(c, 'x²', true)}${coef(e2, '1', false)}) + (${lin(a, b)})·${2 * c}x` }; },
+  ],
+  quociente: [
+    () => { const a = nz(-4, 4), b = nz(-5, 5), c = nz(1, 3), d0 = ri(1, 5);
+      return { f: `(${lin(a, b)}) / (${coef(c, 'x²', true)} + ${d0})`,
+        d: x => (a * (c * x * x + d0) - (a * x + b) * 2 * c * x) / (c * x * x + d0) ** 2, dom: [-2, 2],
+        dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${a}(${coef(c, 'x²', true)} + ${d0}) − (${lin(a, b)})·${2 * c}x] / (${coef(c, 'x²', true)} + ${d0})²` }; },
+    () => { const g = pick([['sen(x)', Math.sin, Math.cos], ['eˣ', Math.exp, Math.exp]]), n = ri(1, 3);
+      return { f: `${g[0]} / ${xn(n)}`, d: x => (g[2](x) * x ** n - g[1](x) * n * x ** (n - 1)) / x ** (2 * n), dom: [0.5, 2.5],
+        dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${g[0] === 'eˣ' ? 'eˣ' : 'cos(x)'}·${xn(n)} − ${g[0]}·${n === 1 ? '' : n}${xn(n - 1)}] / ${xn(2 * n)}` }; },
+  ],
+  cadeia: [
+    () => { const a = nz(-4, 4), b = nz(-5, 5), n = ri(3, 7);
+      return { f: `(${lin(a, b)})${sup(n)}`, d: x => n * a * (a * x + b) ** (n - 1), dom: [-1.5, 1.5],
+        dica: 'Regra da cadeia: derivada de fora (potência) vezes a derivada de dentro.', res: `${n * a}(${lin(a, b)})${sup(n - 1)}` }; },
+    () => { const a = nz(1, 4), b = nz(-5, 5), g = pick([['sen', Math.sin, Math.cos, 'cos'], ['cos', Math.cos, x => -Math.sin(x), '−sen']]);
+      return { f: `${g[0]}(${coef(a, 'x²', true)}${coef(b, '1', false)})`, d: x => g[2](a * x * x + b) * 2 * a * x, dom: [-1.5, 1.5],
+        dica: 'Derive a função de fora no ponto de dentro e multiplique pela derivada de dentro.', res: `${g[3]}(${coef(a, 'x²', true)}${coef(b, '1', false)})·${2 * a}x` }; },
+    () => { const k = nz(-3, 3), a = nz(1, 3);
+      return { f: `e^(${coef(k, xn(a === 1 ? 1 : 2), true)})`, d: x => Math.exp(k * x ** (a === 1 ? 1 : 2)) * k * (a === 1 ? 1 : 2 * x), dom: [-1, 1],
+        dica: '(e^u)′ = e^u · u′.', res: `${a === 1 ? k : 2 * k + 'x'}·e^(${coef(k, xn(a === 1 ? 1 : 2), true)})` }; },
+    () => { const c = ri(1, 9);
+      return { f: `ln(x² + ${c})`, d: x => 2 * x / (x * x + c), dom: [-2, 2], dica: '(ln u)′ = u′/u.', res: `2x/(x² + ${c})` }; },
+    () => { const a = nz(1, 4), c = ri(1, 9);
+      return { f: `√(${coef(a, 'x²', true)} + ${c})`, d: x => a * x / Math.sqrt(a * x * x + c), dom: [-2, 2],
+        dica: '(√u)′ = u′/(2√u).', res: `${a === 1 ? '' : a}x/√(${coef(a, 'x²', true)} + ${c})` }; },
+    () => { const n = ri(2, 4), g = pick([['sen', Math.sin, Math.cos, 'cos'], ['cos', Math.cos, x => -Math.sin(x), '−sen']]);
+      return { f: `${g[0]}${sup(n)}(x)`, d: x => n * g[1](x) ** (n - 1) * g[2](x), dom: [-1.5, 1.5],
+        dica: `${g[0]}${sup(n)}(x) = (${g[0]} x)${sup(n)}: potência por fora, ${g[0]} por dentro.`, res: `${n}·${g[0]}${n - 1 === 1 ? '' : sup(n - 1)}(x)·${g[3]}(x)` }; },
+  ],
+};
+DER.tudo = [...DER.basicas, ...DER.produto, ...DER.quociente, ...DER.cadeia];
+
+// ------------------------------------------------------------------ geradores de limites (resposta: número, +∞ ou −∞)
+const LIM = [
+  () => { const a = nz(-4, 4); let b = nz(-5, 5), c = nz(-5, 5); while (b === a || c === a || b === c) { b = nz(-5, 5); c = nz(-5, 5); }
+    // (x − a)(x − b) / ((x − a)(x − c)) → (a − b)/(a − c)
+    const r = fr(a - b, a - c);
+    return { enun: `lim<sub>x→${String(a).replace('-', '−')}</sub> (${fixTerms(a, b)}) / (${fixTerms(a, c)})`, v: r.v, res: r.txt,
+      dica: `Numerador e denominador se anulam em x = ${String(a).replace('-', '−')}: fatore e cancele o fator (x ${a < 0 ? '+' : '−'} ${Math.abs(a)}).` }; },
+  () => { const p = nz(-6, 6), q = nz(1, 5), g = ri(2, 3), b = ri(-5, 5), c = nz(-5, 5);
+    const r = fr(p, q);
+    return { enun: `lim<sub>x→+∞</sub> (${coef(p, xn(g), true)}${b ? coef(b, 'x', false) : ''} + 1) / (${coef(q, xn(g), true)}${coef(c, '1', false)})`,
+      v: r.v, res: r.txt, dica: 'Divida numerador e denominador pela maior potência de x.' }; },
+  () => { const p = nz(-6, 6), q = nz(1, 5), g = ri(1, 2);
+    return { enun: `lim<sub>x→+∞</sub> (${coef(p, xn(g), true)} + 3) / (${coef(q, xn(g + 1), true)} − x)`, v: 0, res: '0',
+      dica: 'O grau do denominador é maior: divida tudo pela maior potência de x.' }; },
+  () => { const k = nz(-5, 5), m = nz(1, 5); const r = fr(k, m);
+    return { enun: `lim<sub>x→0</sub> sen(${coef(k, 'x', true)}) / (${coef(m, 'x', true)})`, v: r.v, res: r.txt,
+      dica: 'Use lim sen(u)/u = 1 com u = ' + coef(k, 'x', true) + '.' }; },
+  () => { const a = nz(-4, 4), c = nz(-6, 6), lado = pick(['+', '-']);
+    const s = Math.sign(c) * (lado === '+' ? 1 : -1);
+    return { enun: `lim<sub>x→${String(a).replace('-', '−')}${lado === '+' ? '⁺' : '⁻'}</sub> ${String(c).replace('-', '−')} / (x ${a < 0 ? '+' : '−'} ${Math.abs(a)})`,
+      v: s * Infinity, res: s > 0 ? '+∞' : '−∞', dica: 'O denominador vai a zero: descubra o sinal dele quando x se aproxima pelo lado indicado.' }; },
+  () => { const a = ri(1, 9) ** 2, r = Math.sqrt(a);
+    const v = fr(1, 2 * r);
+    return { enun: `lim<sub>x→${a}</sub> (√x − ${r}) / (x − ${a})`, v: v.v, res: v.txt,
+      dica: 'Multiplique numerador e denominador por √x + ' + r + '.' }; },
+];
+function fixTerms(a, b) {   // (x − a)(x − b) expandido
+  const s = -(a + b), p = a * b;
+  return 'x²' + (s ? coef(s, 'x', false) : '') + (p ? coef(p, '1', false) : '');
+}
+
+// ------------------------------------------------------------------ geradores de integrais
+// Indefinidas: F é uma primitiva de f; a resposta do estudante é aceita se diferir de F por uma constante.
+const INT = {
+  imediatas: [
+    () => { const a = nz(-4, 5), n = ri(1, 5), b = nz(-6, 6), c = ri(-9, 9);
+      return { f: coef(a * (n + 1), xn(n), true) + coef(2 * b, 'x', false) + (c ? coef(c, '1', false) : ''),
+        F: x => a * x ** (n + 1) + b * x * x + c * x, dom: [-2, 2], dica: '∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, termo a termo.',
+        res: coef(a, xn(n + 1), true) + coef(b, 'x²', false) + (c ? coef(c, 'x', false) : '') }; },
+    () => { const a = nz(-5, 5), b = nz(-4, 4);
+      return { f: `${a}/x${coef(b, 'eˣ', false)}`, F: x => a * Math.log(Math.abs(x)) + b * Math.exp(x), dom: [0.4, 3],
+        dica: '∫ 1/x dx = ln|x| + C e ∫ eˣ dx = eˣ + C.', res: `${coef(a, 'ln|x|', true)}${coef(b, 'eˣ', false)}` }; },
+    () => { const a = nz(-4, 4), b = nz(-4, 4);
+      return { f: `${coef(a, 'cos(x)', true)}${coef(b, 'sen(x)', false)}`, F: x => a * Math.sin(x) - b * Math.cos(x), dom: [-2, 2],
+        dica: '∫ cos x dx = sen x + C e ∫ sen x dx = −cos x + C.', res: `${coef(a, 'sen(x)', true)}${coef(-b, 'cos(x)', false)}` }; },
+    () => { const a = nz(1, 5), k = ri(1, 4);
+      return { f: `${3 * a}√x + ${k}/x²`, F: x => 2 * a * x ** 1.5 - k / x, dom: [0.4, 3],
+        dica: 'Escreva √x = x^(1/2) e 1/x² = x⁻² e use a regra da potência.', res: `${2 * a}x√x − ${k}/x` }; },
+    () => { const a = nz(-4, 4), b = nz(-4, 4);
+      return { f: `${a}/(1 + x²)${coef(b, 'sec²(x)', false)}`, F: x => a * Math.atan(x) + b * Math.tan(x), dom: [-1.2, 1.2],
+        dica: '∫ 1/(1 + x²) dx = arctg x + C e ∫ sec² x dx = tg x + C.', res: `${coef(a, 'arctg(x)', true)}${coef(b, 'tg(x)', false)}` }; },
+  ],
+  substituicao: [
+    () => { const a = nz(1, 4), b = nz(-5, 5), n = ri(2, 5);
+      return { f: `${2 * a * (n + 1)}x(${coef(a, 'x²', true)}${coef(b, '1', false)})${sup(n)}`, F: x => (a * x * x + b) ** (n + 1), dom: [-1.5, 1.5],
+        dica: `Faça u = ${coef(a, 'x²', true)}${coef(b, '1', false)}; então du = ${2 * a}x dx.`, res: `(${coef(a, 'x²', true)}${coef(b, '1', false)})${sup(n + 1)}` }; },
+    () => { const k = nz(-3, 3);
+      return { f: `${2 * k}x·e^(${coef(k, 'x²', true)})`, F: x => Math.exp(k * x * x), dom: [-1, 1],
+        dica: `Faça u = ${coef(k, 'x²', true)}; então du = ${2 * k}x dx.`, res: `e^(${coef(k, 'x²', true)})` }; },
+    () => { const k = nz(2, 5), b = ri(-4, 4), g = pick([['cos', 'sen', x => Math.sin(x), 1], ['sen', '−cos', x => Math.cos(x), -1]]);
+      return { f: `${g[0]}(${lin(k, b)})`, F: x => g[3] * g[2](k * x + b) / k, dom: [-2, 2],
+        dica: `Faça u = ${lin(k, b)}; então du = ${k} dx.`, res: `${g[1]}(${lin(k, b)})/${k}` }; },
+    () => { const a = nz(1, 5), c = ri(1, 9);
+      return { f: `${2 * a}x / (${coef(a, 'x²', true)} + ${c})`, F: x => Math.log(a * x * x + c), dom: [-2, 2],
+        dica: 'O numerador é a derivada do denominador: faça u igual ao denominador.', res: `ln(${coef(a, 'x²', true)} + ${c})` }; },
+    () => { const n = ri(2, 5), g = pick([['sen', 'cos', Math.sin], ['cos', 'sen', Math.cos]]), s = g[0] === 'sen' ? 1 : -1;
+      return { f: `${g[0]}${sup(n)}(x)·${g[1]}(x)`, F: x => s * g[2](x) ** (n + 1) / (n + 1), dom: [-1.5, 1.5],
+        dica: `Faça u = ${g[0]}(x); então du = ${s > 0 ? '' : '−'}${g[1]}(x) dx.`, res: `${s > 0 ? '' : '−'}${g[0]}${sup(n + 1)}(x)/${n + 1}` }; },
+    () => { const n = ri(1, 3);
+      return { f: `ln${n === 1 ? '' : sup(n)}(x) / x`, F: x => Math.log(x) ** (n + 1) / (n + 1), dom: [0.5, 4],
+        dica: 'Faça u = ln x; então du = dx/x.', res: `ln${sup(n + 1)}(x)/${n + 1}` }; },
+  ],
+  partes: [
+    () => { const k = nz(-3, 3);
+      return { f: `x·e^(${coef(k, 'x', true)})`, F: x => Math.exp(k * x) * (x / k - 1 / (k * k)), dom: [-1, 1],
+        dica: `Partes com u = x e dv = e^(${coef(k, 'x', true)}) dx.`,
+        res: k > 0 ? `e^(${coef(k, 'x', true)})·(x/${k} − 1/${k * k})` : `−e^(${coef(k, 'x', true)})·(x/${-k} + 1/${k * k})` }; },
+    () => { const k = ri(1, 4), g = pick(['sen', 'cos']);
+      const F = g === 'sen' ? x => -x * Math.cos(k * x) / k + Math.sin(k * x) / (k * k) : x => x * Math.sin(k * x) / k + Math.cos(k * x) / (k * k);
+      const kx = k === 1 ? 'x' : k + 'x', d1 = k === 1 ? '' : '/' + k, d2 = k === 1 ? '' : '/' + k * k;
+      return { f: `x·${g}(${kx})`, F, dom: [-2, 2], dica: `Partes com u = x e dv = ${g}(${kx}) dx.`,
+        res: g === 'sen' ? `−x·cos(${kx})${d1} + sen(${kx})${d2}` : `x·sen(${kx})${d1} + cos(${kx})${d2}` }; },
+    () => { const n = ri(0, 3);
+      return n === 0 ? { f: 'ln(x)', F: x => x * Math.log(x) - x, dom: [0.5, 4], dica: 'Partes com u = ln x e dv = dx.', res: 'x·ln(x) − x' }
+        : { f: `${xn(n)}·ln(x)`, F: x => x ** (n + 1) * Math.log(x) / (n + 1) - x ** (n + 1) / (n + 1) ** 2, dom: [0.5, 3],
+          dica: `Partes com u = ln x e dv = ${xn(n)} dx.`, res: `${xn(n + 1)}·ln(x)/${n + 1} − ${xn(n + 1)}/${(n + 1) ** 2}` }; },
+    () => ({ f: 'x²·eˣ', F: x => Math.exp(x) * (x * x - 2 * x + 2), dom: [-1.5, 1.5],
+        dica: 'Use partes duas vezes, sempre com u = potência de x.', res: 'eˣ(x² − 2x + 2)' }),
+  ],
+  fracoes: [
+    () => { const a = nz(-4, 4); let b = nz(-4, 4); while (b === a) b = nz(-4, 4);
+      const m = Math.max(a, b) + 0.5, d = a - b;
+      return { f: `${d} / ((${fx(a)})(${fx(b)}))`, F: x => Math.log(Math.abs(x - a)) - Math.log(Math.abs(x - b)), dom: [m, m + 3],
+        dica: `Escreva ${d}/((${fx(a)})(${fx(b)})) = A/(${fx(a)}) + B/(${fx(b)}) e encontre A e B.`, res: `ln|${fx(a)}| − ln|${fx(b)}|` }; },
+    () => { const a = nz(-4, 4); let b = nz(-4, 4); while (b === a) b = nz(-4, 4);
+      const A = nz(-3, 3), B = nz(-3, 3), m = Math.max(a, b) + 0.5;   // A/(x−a) + B/(x−b) = [(A+B)x − (Ab + Ba)]/((x−a)(x−b))
+      return { f: `(${lin(A + B, -(A * b + B * a)) || '0'}) / (${'x²' + (-(a + b) ? coef(-(a + b), 'x', false) : '') + coef(a * b, '1', false)})`,
+        F: x => A * Math.log(Math.abs(x - a)) + B * Math.log(Math.abs(x - b)), dom: [m, m + 3],
+        dica: `O denominador fatora como (${fx(a)})(${fx(b)}): separe em frações parciais.`, res: `${coef(A, `ln|${fx(a)}|`, true)}${coef(B, `ln|${fx(b)}|`, false)}` }; },
+    () => { const k = ri(1, 4), a = nz(-3, 3);
+      return { f: `${a * k} / (x² + ${k * k})`, F: x => a * Math.atan(x / k), dom: [-3, 3],
+        dica: `∫ 1/(x² + k²) dx = (1/k)·arctg(x/k) + C, com k = ${k}.`, res: `${coef(a, `arctg(x${k === 1 ? '' : '/' + k})`, true)}` }; },
+    () => { const a = nz(-4, 4), c = nz(-4, 4), m = a + 0.5;
+      return { f: `(x${coef(c, '1', false)}) / (${fx(a)})`, F: x => x + (a + c) * Math.log(Math.abs(x - a)), dom: [m, m + 3],
+        dica: `Divida: (x${coef(c, '1', false)})/(${fx(a)}) = 1 + ${a + c}/(${fx(a)}).`, res: `x${coef(a + c, `ln|${fx(a)}|`, false)}` }; },
+  ],
+  trigonometricas: [
+    () => ({ f: 'sen²(x)', F: x => x / 2 - Math.sin(2 * x) / 4, dom: [-2, 2], dica: 'Use sen² x = (1 − cos 2x)/2.', res: 'x/2 − sen(2x)/4' }),
+    () => ({ f: 'cos²(x)', F: x => x / 2 + Math.sin(2 * x) / 4, dom: [-2, 2], dica: 'Use cos² x = (1 + cos 2x)/2.', res: 'x/2 + sen(2x)/4' }),
+    () => ({ f: 'sen³(x)', F: x => -Math.cos(x) + Math.cos(x) ** 3 / 3, dom: [-2, 2],
+        dica: 'Escreva sen³ x = (1 − cos² x)·sen x e faça u = cos x.', res: '−cos(x) + cos³(x)/3' }),
+    () => { const k = ri(1, 4);
+      return { f: `1 / √(${k * k} − x²)`, F: x => Math.asin(x / k), dom: [-0.8 * k, 0.8 * k],
+        dica: `Substitua x = ${k === 1 ? '' : k}sen θ.`, res: `arcsen(x${k === 1 ? '' : '/' + k})` }; },
+    () => { const k = ri(1, 3);
+      return { f: `x / √(${k * k} − x²)`, F: x => -Math.sqrt(k * k - x * x), dom: [-0.8 * k, 0.8 * k],
+        dica: `Faça u = ${k * k} − x² (ou x = ${k === 1 ? '' : k}sen θ).`, res: `−√(${k * k} − x²)` }; },
+  ],
+};
+INT.tudo = [...INT.imediatas, ...INT.substituicao, ...INT.partes, ...INT.fracoes, ...INT.trigonometricas];
+function fx(a) { return `x ${a < 0 ? '+' : '−'} ${Math.abs(a)}`; }
+
+// Definidas (Teorema Fundamental do Cálculo): resposta numérica, aceita em forma exata (ln(2), pi/4, (e-1)/2…).
+const DEF = [
+  () => { const a = ri(-2, 1), b = a + ri(1, 3), p = nz(-3, 3), q = ri(-4, 4);   // ∫ (3p x² + 2q x) dx
+    const v = p * (b ** 3 - a ** 3) + q * (b * b - a * a);
+    return { f: coef(3 * p, 'x²', true) + (q ? coef(2 * q, 'x', false) : ''), a: String(a), b: String(b), v, res: String(v).replace('-', '−'),
+      dica: 'Ache uma primitiva F e calcule F(b) − F(a).' }; },
+  () => { const k = ri(1, 3);
+    return { f: `sen(${k === 1 ? '' : k}x)`, a: '0', b: k === 1 ? 'π' : `π/${k}`, v: 2 / k, res: fr(2, k).txt,
+      dica: `Uma primitiva é −cos(${k === 1 ? '' : k}x)${k === 1 ? '' : '/' + k}.` }; },
+  () => { const n = ri(2, 5);
+    return { f: '1/x', a: '1', b: n === 2 ? 'e' : `e${sup(n - 1)}`.replace('e¹', 'e'), v: n - 1, res: String(n - 1), dica: 'Uma primitiva de 1/x é ln|x|.' }; },
+  () => ({ f: 'x·e^(x²)', a: '0', b: '1', v: (Math.E - 1) / 2, res: '(e − 1)/2', dica: 'Substitua u = x²: os limites viram 0 e 1.' }),
+  () => { const k = pick([1, 3]);
+    return { f: '1/(1 + x²)', a: '0', b: k === 1 ? '1' : '√3', v: k === 1 ? Math.PI / 4 : Math.PI / 3, res: k === 1 ? 'π/4' : 'π/3', dica: 'Uma primitiva é arctg x.' }; },
+  () => { const b = pick([1, 2, 3]);
+    return { f: '2x/(x² + 1)', a: '0', b: String(b), v: Math.log(b * b + 1), res: `ln(${b * b + 1})`, dica: 'Substitua u = x² + 1.' }; },
+  () => ({ f: 'ln(x)', a: '1', b: 'e', v: 1, res: '1', dica: 'Por partes, uma primitiva é x ln x − x.' }),
+  () => { const a = ri(1, 3), b = a + ri(1, 3);
+    const v = Math.log(b / a); const r = b % a === 0 ? `ln(${b / a})` : `ln(${b}/${a})`;
+    return { f: '1/x', a: String(a), b: String(b), v, res: r, dica: 'Uma primitiva de 1/x é ln|x|; ln b − ln a = ln(b/a).' }; },
+];
+
+// ------------------------------------------------------------------ fórmulas em MathML
+// Converte o texto dos exercícios (ex.: "(−2x − 1)⁴", "e^(3x)", "√(x² + 3)", "[a] / (b)²") em MathML.
+const SUPR = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', 'ⁿ': 'n', 'ˣ': 'x', '⁺': '+' };
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function mathml(src) {
+  const s = src.replace(/-/g, '−').replace(/\s+/g, ' ').trim()
+    .replace(/(^|[\[(\s−+=])1(?=[(\[a-z√])/g, '$1')   // 1·(…) → (…), −1(…) → −(…)
+    .replace(/·−([^ ·]+)/g, '·(−$1)'); let i = 0;
+  const ws = () => { while (s[i] === ' ') i++; };
+  const ve = () => { ws(); return s[i]; };
+  const supRun = () => { let t = ''; while (i < s.length && SUPR[s[i]] !== undefined) t += SUPR[s[i++]]; return t; };
+  const supM = t => /^[0-9]+$/.test(t) ? `<mn>${t}</mn>` : /^−[0-9]+$/.test(t) ? `<mrow><mo>−</mo><mn>${t.slice(1)}</mn></mrow>` : t === '+' || t === '−' ? `<mo>${t}</mo>` : `<mi>${t}</mi>`;
+  const comSup = b => { const t = supRun(); return t ? `<msup>${b}${supM(t)}</msup>` : b; };
+  const tira = m => m.replace(/^<mrow><mo(?: [^>]*)?>[(\[]<\/mo>(.*)<mo(?: [^>]*)?>[)\]]<\/mo><\/mrow>$/, '<mrow>$1</mrow>');
+  function expr(fim) {
+    let out = ''; ws();
+    while (i < s.length && !fim.includes(s[i])) {
+      const c = s[i];
+      if (c === '+' || c === '−' || c === '=') { const pre = c !== '=' && (out === '' || out.endsWith('=</mo>'));
+        out += pre ? `<mo form="prefix">${c}</mo>` : `<mo>${c}</mo>`; i++; ws(); continue; }
+      out += termo(fim); ws();
+    }
+    return `<mrow>${out}</mrow>`;
+  }
+  function termo(fim) {
+    let a = produto(fim);
+    for (;;) { ws(); if (s[i] !== '/') break; i++; ws(); const b = produto(fim); a = `<mfrac>${tira(a)}${tira(b)}</mfrac>`; }
+    return a;
+  }
+  function produto(fim) {
+    let out = '', n = 0;
+    for (;;) {
+      ws(); const c = s[i];
+      if (i >= s.length || fim.includes(c) || '+−=/'.includes(c)) break;
+      if (c === '·') { out += '<mo lspace="0.15em" rspace="0.15em">·</mo>'; i++; continue; }
+      out += fator(); n++;
+    }
+    return n === 1 && !out.includes('·</mo>') ? out : `<mrow>${out}</mrow>`;
+  }
+  function grupo(a, f) { i++; const e = expr(f); if (s[i] === f) i++; return `<mrow><mo stretchy="false" lspace="0" rspace="0">${a}</mo>${e}<mo stretchy="false" lspace="0" rspace="0">${f}</mo></mrow>`; }
+  function fator() {
+    const c = s[i];
+    if (/[0-9]/.test(c)) { let t = ''; while (/[0-9.,]/.test(s[i] || '')) t += s[i++]; return comSup(`<mn>${t}</mn>`); }
+    if (c === '(') return comSup(grupo('(', ')'));
+    if (c === '[') return comSup(grupo('[', ']'));
+    if (c === '√') { i++; if (s[i] === '(') { i++; const e = expr(')'); i++; return comSup(`<msqrt>${e}</msqrt>`); }
+      return comSup(`<msqrt>${fator()}</msqrt>`); }
+    if (c === '∞') { i++; return '<mi mathvariant="normal">∞</mi>'; }
+    const m = /^(arcsen|arccos|arctg|sen|cos|sec|tg|tan|ln|lim)/.exec(s.slice(i));
+    if (m) { i += m[1].length; const t = supRun(); let nome = `<mi>${m[1]}</mi>`; if (t) nome = `<msup>${nome}${supM(t)}</msup>`;
+      ws(); const arg = s[i] === '(' ? grupo('(', ')') : fator(); return `<mrow>${nome}<mo>&#x2061;</mo>${arg}</mrow>`; }
+    if (c === 'e' && s[i + 1] === '^') { i += 2; let ex; if (s[i] === '(') { i++; ex = expr(')'); i++; } else ex = fator(); return `<msup><mi>e</mi>${ex}</msup>`; }
+    if (c === '|') { i++; const e = expr('|'); if (s[i] === '|') i++; return `<mrow><mo stretchy="false">|</mo>${e}<mo stretchy="false">|</mo></mrow>`; }
+    if (/[a-zA-Zπ]/.test(c)) { i++; return comSup(`<mi>${c}</mi>`); }
+    if (SUPR[c] !== undefined) return comSup('<mrow></mrow>');
+    i++; return `<mo>${esc(c)}</mo>`;
+  }
+  return expr('');
+}
+// Integral: ∫ f(x) dx ou, com limites, ∫ₐᵇ f(x) dx.
+function formulaInt(f, a, b) {
+  try {
+    const sinal = a === undefined ? '<mo>∫</mo>' : `<msubsup><mo>∫</mo>${mathml(a)}${mathml(b)}</msubsup>`;
+    let nivel = 0, soma = false;   // integrando com soma no nível de fora vai entre parênteses
+    [...f].forEach((c, i) => { if ('([{'.includes(c)) nivel++; else if (')]}'.includes(c)) nivel--; else if (nivel === 0 && i > 0 && /[+−-]/.test(c) && f[i - 1] === ' ') soma = true; });
+    if (soma) f = `(${f})`;
+    return `<math displaystyle="true">${sinal}${mathml(f)}<mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>x</mi></math>`;
+  } catch (e) { return `<b>∫ ${f} dx</b>`; }
+}
+// "lim<sub>x→a</sub> resto": o limite vira lim com o índice embaixo.
+function formula(txt) {
+  try {
+    const m = /^lim<sub>(.*?)<\/sub>\s*(.*)$/.exec(txt);
+    if (m) {
+      const [, ind, resto] = m, v = ind.split('→');
+      let alvo = v[1]; const lado = /[⁺⁻]$/.test(alvo) ? alvo.slice(-1) : '';
+      if (lado) alvo = alvo.slice(0, -1);
+      const idx = `<mrow><mi>${v[0]}</mi><mo>→</mo>${lado ? `<msup>${mathml(alvo)}<mo>${lado === '⁺' ? '+' : '−'}</mo></msup>` : mathml(alvo)}</mrow>`;
+      return `<math displaystyle="true"><munder><mo movablelimits="false">lim</mo>${idx}</munder><mspace width="0.2em"/>${mathml(resto)}</math>`;
+    }
+    return `<math displaystyle="true">${mathml(txt)}</math>`;
+  } catch (e) { return `<b>${txt}</b>`; }
+}
+
+// ------------------------------------------------------------------ interface
+const P = 'calculo1-m1:treino:';
+const placar = (k, d) => { try { const v = JSON.parse(localStorage.getItem(P + k) || '[0,0]'); if (d) { v[0] += d[0]; v[1] += d[1];
+  localStorage.setItem(P + k, JSON.stringify(v)); } return v; } catch (e) { return [0, 0]; } };
+const el = (tag, attrs = {}, pai) => { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'text' ? e.textContent = v : k === 'html' ? e.innerHTML = v : e.setAttribute(k, v);
+  if (pai) pai.appendChild(e); return e; };
+
+// A primitiva do estudante, G, é aceita se G − F for constante no intervalo de teste.
+function confereInt(q, g) {
+  const [u, v] = q.dom; let c = null, n = 0;
+  for (let i = 0; i < 12; i++) {
+    const x = u + (v - u) * (i + 0.37) / 12, a = q.F(x), b = g(x);
+    if (!isFinite(a)) continue;
+    if (!isFinite(b)) return false;
+    n++; const d = b - a;
+    if (c === null) c = d; else if (!(Math.abs(d - c) <= 1e-6 * (1 + Math.abs(a) + Math.abs(b)))) return false;
+  }
+  return n >= 4;
+}
+function painel(raiz, tipo) {
+  const cab = el('div', { class: 'tr-cab' }, raiz);
+  let nivel = 'tudo';
+  const NIVEIS = {
+    der: [['tudo', 'misturado'], ['basicas', 'regras básicas (Semana 05)'], ['produto', 'regra do produto'], ['quociente', 'regra do quociente'], ['cadeia', 'regra da cadeia (Semana 06)']],
+    int: [['tudo', 'misturado'], ['imediatas', 'imediatas (Semana 12)'], ['substituicao', 'substituição (Semana 12)'], ['partes', 'por partes (Semana 13)'],
+      ['fracoes', 'frações parciais (Semana 14)'], ['trigonometricas', 'trigonométricas (Semana 15)']],
+  };
+  if (NIVEIS[tipo]) {
+    const s = el('select', { 'aria-label': tipo === 'der' ? 'tipo de derivada' : 'técnica de integração' }, el('label', { text: tipo === 'der' ? 'Tipo: ' : 'Técnica: ' }, cab));
+    for (const [v, t] of NIVEIS[tipo]) el('option', { value: v, text: t }, s);
+    s.addEventListener('change', () => { nivel = s.value; novo(true); });
+  }
+  const ROT = { der: ['f′(x) = ', 'ex.: 2x*cos(x^2)'], lim: ['limite = ', 'ex.: 3/2, -inf'], int: ['F(x) = ', 'ex.: x^3/3 + ln|x|'], def: ['integral = ', 'ex.: 3/2, ln(2), pi/4'] };
+  const pl = el('span', { class: 'tr-placar' }, cab);
+  const enun = el('p', { class: 'tr-enun' }, raiz);
+  const form = el('form', { class: 'tr-form' }, raiz);
+  const inp = el('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'sua resposta',
+    placeholder: ROT[tipo][1] }, el('label', { text: ROT[tipo][0] }, form));
+  el('button', { type: 'submit', text: 'Conferir' }, form);
+  const prev = el('p', { class: 'tr-prev' }, raiz);
+  const acoes = el('div', { class: 'tr-acoes' }, raiz);
+  const fb = el('p', { class: 'tr-fb', 'aria-live': 'polite' }, raiz);
+  let q, tentou = false;
+  const bDica = el('button', { type: 'button', text: 'Dica', class: 'sec' }, acoes);
+  const bRes = el('button', { type: 'button', text: 'Ver resposta', class: 'sec' }, acoes);
+  const bNovo = el('button', { type: 'button', text: 'Novo exercício →' }, acoes);
+  bDica.onclick = () => { fb.className = 'tr-fb'; fb.textContent = 'Dica: ' + q.dica; };
+  bRes.onclick = () => { if (!tentou) { tentou = true; placar(tipo, [0, 1]); mostra(); }
+    fb.className = 'tr-fb'; fb.innerHTML = 'Uma resposta possível:' + formula((tipo === 'der' ? 'f′(x) = ' : tipo === 'int' ? 'F(x) = ' : '') + q.res + (tipo === 'int' ? ' + C' : '')); };
+  bNovo.onclick = () => novo(true);
+  inp.addEventListener('input', () => { prev.textContent = ''; });
+  const mostra = () => { const [c, t] = placar(tipo); pl.textContent = `acertos: ${c} de ${t}`; };
+  function novo(foco) {
+    q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
+    enun.innerHTML = tipo === 'der' ? 'Derive' + formula('f(x) = ' + q.f) : tipo === 'int' ? 'Encontre uma primitiva:' + formulaInt(q.f)
+      : tipo === 'def' ? 'Calcule' + formulaInt(q.f, q.a, q.b) : 'Calcule' + formula(q.enun);
+    inp.value = ''; fb.textContent = ''; fb.className = 'tr-fb'; tentou = false; mostra(); if (foco) inp.focus({ preventScroll: true });
+  }
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    let ok;
+    try {
+      const g = compilar((tipo === 'int' ? inp.value.replace(/\+\s*[ck]\s*$/i, '') : inp.value) || ' ');
+      if (tipo === 'int') ok = confereInt(q, g);
+      else if (tipo === 'der') {
+        const [u, v] = q.dom; let n = 0; ok = true;
+        for (let i = 0; i < 12 && n < 6; i++) {
+          const x = u + (v - u) * (i + 0.37) / 12, a = q.d(x), b = g(x);
+          if (!isFinite(a)) continue; n++;
+          if (!(Math.abs(a - b) <= 1e-6 * (1 + Math.abs(a)))) { ok = false; break; }
+        }
+      } else {
+        const b = g(0);
+        ok = !isFinite(q.v) ? b === q.v : Math.abs(b - q.v) <= 1e-9 * (1 + Math.abs(q.v));
+      }
+    } catch (e) { fb.className = 'tr-fb aviso'; fb.textContent = 'Não consegui ler a expressão: ' + e.message + '.'; return; }
+    if (!tentou) { tentou = true; placar(tipo, [ok ? 1 : 0, 1]); }
+    mostra();
+    fb.className = 'tr-fb ' + (ok ? 'certo' : 'errado');
+    fb.textContent = ok ? 'Correto! ' + (tipo === 'der' ? 'Sua expressão coincide com f′(x) (mesmo que escrita de outro jeito).' : tipo === 'int' ? 'Sua primitiva difere da esperada só por uma constante.' : '')
+      : 'Ainda não. Revise as contas ou peça uma dica.' + (tipo === 'lim' ? ' (Para infinito, escreva +inf ou -inf.)' : tipo === 'int' ? ' (Derive a sua resposta: ela deve dar o integrando.)' : '');
+  });
+  novo();
+}
+for (const r of document.querySelectorAll('[data-treino]')) painel(r, r.dataset.treino);
+window.__compilarTreino = compilar;   // usado só nos testes automáticos
+window.__geradoresTreino = { DER, LIM, INT, DEF };
+window.__confereInt = confereInt;
+window.__formulaIntTreino = formulaInt;
+window.__formulaTreino = formula;
+})();
+
