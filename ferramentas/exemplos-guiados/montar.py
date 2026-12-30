@@ -52,6 +52,11 @@ def secao(id_, sem):
     out.append('</details>')
     return '\n'.join(out)
 
+# pontuação após fórmula em linha fica junto da fórmula (mesma regra de ferramentas/pontuacao-formulas.py)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('pontuacao', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'pontuacao-formulas.py'))
+_pf = _iu.module_from_spec(_sp); _sp.loader.exec_module(_pf)
+
 for mod, temas in MOD.items():
     p = os.path.join(ROOT, mod, 'treino.html'); s = open(p, encoding='utf-8').read()
     s = re.sub(r'(?s)\n?<section class="treino guiados">.*?</section>', '', s)
@@ -62,4 +67,5 @@ for mod, temas in MOD.items():
     a = '\n<noscript>'
     assert s.count(a) == 1, p
     s = s.replace(a, sec + a)
+    s = _pf.corrige(s)[0]
     open(p, 'w', encoding='utf-8').write(s); print('ok', p)

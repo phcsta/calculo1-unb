@@ -22,6 +22,11 @@ Q, EXTRA1, GRAF = _d['Q'], _d['EXTRA1'], _d['GRAF']
 grafico, CSS_GRAF = (lambda g: (g['grafico'], g['CSS']))(runpy.run_path(str(AQUI / 'graficos.py')))
 
 
+# pontuação após fórmula em linha fica junto da fórmula (mesma regra de ferramentas/pontuacao-formulas.py)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('pontuacao', __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))), 'pontuacao-formulas.py'))
+_pf = _iu.module_from_spec(_sp); _sp.loader.exec_module(_pf)
+
 def pandoc(md):
     md = re.sub(r'(\d)\{,\}(\d)', r'\1\\text{VIRGDEC}\2', md)
     r = subprocess.run(['pandoc', '-f', 'markdown+tex_math_dollars+fenced_divs', '-t', 'html5', '--wrap=none', '--math-method=mathml'],
@@ -179,7 +184,7 @@ def main():
     assert n == 1
     s, n = re.subn(r'<script(?: id="diag-js")?>\(\(\)=>\{\nconst D=JSON\.parse.*?\}\)\(\);</script>', lambda _: JS, s, count=1, flags=re.S)
     assert n == 1, 'script do diagnóstico'
-    PAG.write_text(s)
+    PAG.write_text(_pf.corrige(s)[0])
     # visão geral: uma seção por habilidade nova, no fim da sua unidade
     v = IDX.read_text()
     for q in EXTRA1:
@@ -203,7 +208,7 @@ for(const s of document.querySelectorAll('[data-diag]')){const v=r[s.dataset.dia
     if '.selo.nr' not in v:
         v = v.replace('.selo.rev{', '.selo.nr{background:#eef1f3;color:#506578}.selo.rev{', 1)
     v = re.sub(r'diagnóstico</a>: \d+ questões curtas', f'diagnóstico</a>: {len(Q)} questões curtas', v)
-    IDX.write_text(v)
+    IDX.write_text(_pf.corrige(v)[0])
     print(f'ok: {len(Q)} questões em cada etapa')
 
 
