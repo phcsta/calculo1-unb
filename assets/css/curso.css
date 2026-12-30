@@ -132,3 +132,8 @@ p.item{position:relative;padding-left:2.4em;margin:.6em 0}
 p.item>strong:first-child{position:absolute;left:0;top:0;font:700 .82em/2.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--green);letter-spacing:.02em}
 math.dm munder{padding-right:.15em}
 main ol>li::marker{color:var(--green);font:700 .85em -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+
+/* treino: qual técnica? */
+.tr-opcoes button.certa{background:#e3f3ea;border-color:#15803d;color:#15603a}.tr-opcoes button.errada{background:#fdf2dc;border-color:#b45309;color:#8a5a00}
+.tr-perg{display:block;font-size:16px;line-height:1.5;margin-top:.3em}
+[data-tema=escuro] .tr-opcoes button.certa{background:#173d2a;color:#9be7b8}[data-tema=escuro] .tr-opcoes button.errada{background:#3d2e14;color:#f5c77a}

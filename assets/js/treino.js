@@ -729,7 +729,94 @@ function painel(raiz, modo) {
   });
   novo();
 }
-for (const r of document.querySelectorAll('[data-treino]')) painel(r, r.dataset.treino);
+// ------------------------------------------------------------------ qual técnica? (Módulo 3)
+// Treina a decisão que vem antes da primeira conta. Onde dois caminhos são bons, os dois são aceitos.
+const TECNICAS = [['imediata', 'Primitiva imediata (tabela)'], ['subst', 'Substituição u = g(x)'], ['partes', 'Por partes'],
+  ['fracoes', 'Frações parciais'], ['trigid', 'Identidade trigonométrica'], ['trigsub', 'Substituição trigonométrica']];
+const SINAL = {
+  imediata: 'a primitiva imediata serve quando cada termo já está na tabela (potências, 1/x, eˣ, sen, cos, sec², 1/(1 + x²)…)',
+  subst: 'a substituição serve quando há uma função composta e a derivada da função de dentro aparece multiplicando, a menos de constante',
+  partes: 'partes serve para produtos de tipos diferentes (polinômio vezes exponencial, seno, cosseno ou logaritmo) em que um fator não é a derivada do outro, e para ln x sozinho',
+  fracoes: 'frações parciais servem para funções racionais cujo denominador fatora em fatores lineares',
+  trigid: 'uma identidade trigonométrica serve para potências de seno e cosseno, como sen² x = (1 − cos 2x)/2',
+  trigsub: 'a substituição trigonométrica serve quando aparece √(a² − x²), √(a² + x²) ou √(x² − a²)',
+};
+const POR = {
+  imediata: 'Cada termo está na tabela de primitivas; não é preciso trocar de variável.',
+  subst: 'Há uma função composta e a derivada da função de dentro aparece multiplicando (a menos de constante).',
+  partes: 'É um produto de tipos diferentes em que nenhum fator é a derivada do outro (ou um logaritmo sozinho).',
+  fracoes: 'É uma função racional cujo denominador fatora em fatores lineares.',
+  trigid: 'É uma potência de seno ou cosseno: uma identidade reduz a potência ou separa um fator para substituir.',
+  trigsub: 'Aparece √(a² − x²): com x = a·sen θ a raiz vira a·cos θ.',
+};
+const TEC_ITENS = [
+  ...INT.imediatas.map(g => ({ g, ok: ['imediata'] })),
+  ...INT.substituicao.map((g, i) => i === 2
+    ? { g, ok: ['subst', 'imediata'], extra: 'Com a função de dentro linear, u = kx + b, a substituição é tão simples que muita gente a faz de cabeça, como se fosse imediata.' }
+    : { g, ok: ['subst'] }),
+  ...INT.partes.map(g => ({ g, ok: ['partes'] })),
+  { g: INT.fracoes[0], ok: ['fracoes'] }, { g: INT.fracoes[1], ok: ['fracoes'] },
+  { g: INT.fracoes[2], ok: ['imediata', 'subst'], extra: 'O denominador x² + k² não fatora nos reais, então não há frações parciais: é a forma do arco tangente.' },
+  { g: INT.trigonometricas[0], ok: ['trigid'] }, { g: INT.trigonometricas[1], ok: ['trigid'] },
+  { g: INT.trigonometricas[2], ok: ['trigid', 'subst'], extra: 'Separando sen³ x = (1 − cos² x)·sen x, o resto é uma substituição u = cos x.' },
+  { g: INT.trigonometricas[3], ok: ['trigsub', 'imediata'], extra: 'Também é a forma do arco seno, que está na tabela.' },
+  { g: INT.trigonometricas[4], ok: ['subst', 'trigsub'], extra: 'O fator x é, a menos de constante, a derivada de k² − x²: u = k² − x² é o caminho mais curto.' },
+];
+// pares parecidos: em qual deles a técnica funciona?
+const TEC_PARES = [
+  { a: 'x·e^(x²)', b: 'x·eˣ', perg: 'Em qual delas a substituição u = x² resolve?', ok: 0,
+    exp: 'Na primeira, du = 2x dx e o fator x dx já está lá. Na segunda, o expoente é x: não há o que substituir, e o caminho é por partes (u = x, dv = eˣ dx).' },
+  { a: 'x / (x² + 1)', b: '1 / (x² + 1)', perg: 'Em qual delas a substituição u = x² + 1 resolve?', ok: 0,
+    exp: 'Na primeira, o numerador é metade de du = 2x dx e a resposta é ln(x² + 1)/2. Na segunda não há o fator x: é a primitiva imediata arctg x.' },
+  { a: 'x·cos(x²)', b: 'x·cos(x)', perg: 'Em qual delas você integraria por partes?', ok: 1,
+    exp: 'Na primeira, x dx é metade de d(x²): substituição. Na segunda, x vezes cos x não tem essa relação: partes com u = x e dv = cos x dx.' },
+  { a: 'ln(x) / x', b: 'ln(x)', perg: 'Em qual delas a substituição u = ln x resolve?', ok: 0,
+    exp: 'Na primeira, du = dx/x aparece inteiro e a resposta é (ln x)²/2. Na segunda falta o 1/x: por partes, com u = ln x e dv = dx, dá x ln x − x.' },
+  { a: '1 / (x² − 1)', b: '1 / (x² + 1)', perg: 'Em qual delas frações parciais é o caminho?', ok: 0,
+    exp: 'x² − 1 = (x − 1)(x + 1) fatora: frações parciais. x² + 1 não fatora nos reais: é a primitiva imediata arctg x.' },
+  { a: 'x / √(4 − x²)', b: '1 / √(4 − x²)', perg: 'Em qual delas a substituição u = 4 − x² resolve?', ok: 0,
+    exp: 'Na primeira, x dx é −du/2 e a resposta é −√(4 − x²). Na segunda falta o fator x: é o arco seno, arcsen(x/2), da tabela ou com x = 2 sen θ.' },
+];
+function painelTecnica(raiz) {
+  const cab = el('div', { class: 'tr-cab' }, raiz);
+  el('span', { text: 'Escolha o caminho; não precisa fazer a conta.' }, cab);
+  const pl = el('span', { class: 'tr-placar' }, cab);
+  const enun = el('p', { class: 'tr-enun' }, raiz);
+  const ops = el('div', { class: 'tr-acoes tr-opcoes', role: 'group', 'aria-label': 'técnicas' }, raiz);
+  const fb = el('p', { class: 'tr-fb', 'aria-live': 'polite' }, raiz);
+  const acoes = el('div', { class: 'tr-acoes' }, raiz);
+  el('button', { type: 'button', text: 'Novo exercício →' }, acoes).onclick = () => novo(true);
+  let item, tentou, n = 0;
+  const mostra = () => { const [c, t] = placar('tecnica'); pl.textContent = `acertos: ${c} de ${t}`; };
+  function responde(v, bt) {
+    const ok = item.par ? v === item.ok : item.ok.includes(v);
+    if (!tentou) { tentou = true; placar('tecnica', [ok ? 1 : 0, 1]); mostra(); }
+    for (const b of ops.children) b.classList.remove('certa', 'errada');
+    bt.classList.add(ok ? 'certa' : 'errada');
+    fb.className = 'tr-fb ' + (ok ? 'certo' : 'errado');
+    if (item.par) fb.textContent = (ok ? 'Isso. ' : 'Ainda não. ') + item.exp;
+    else {
+      const certa = item.ok[0];
+      fb.textContent = ok ? 'Isso. ' + POR[v] + (item.extra ? ' ' + item.extra : '') + ' ' + item.q.dica
+        : `Ainda não: ${SINAL[v]}. Aqui: ${POR[certa][0].toLowerCase() + POR[certa].slice(1)}${item.extra ? ' ' + item.extra : ''}`;
+    }
+  }
+  function novo(foco) {
+    n++; tentou = false; fb.textContent = ''; fb.className = 'tr-fb'; ops.textContent = '';
+    if (n % 4 === 0) {   // a cada quatro, um par para comparar
+      const p = pick(TEC_PARES); item = { par: true, ...p };
+      enun.innerHTML = '(1)' + formulaInt(p.a) + '&emsp;(2)' + formulaInt(p.b) + `<br><span class="tr-perg">${p.perg}</span>`;
+      ['na (1)', 'na (2)', 'nas duas', 'em nenhuma'].forEach((t, i) => { const b = el('button', { type: 'button', class: 'sec', text: t }, ops); b.onclick = () => responde(i, b); });
+    } else {
+      const it = pick(TEC_ITENS); item = { ...it, q: it.g() };
+      enun.innerHTML = 'Qual técnica você usaria para' + formulaInt(item.q.f) + '?';
+      for (const [v, t] of TECNICAS) { const b = el('button', { type: 'button', class: 'sec', text: t }, ops); b.onclick = () => responde(v, b); }
+    }
+    mostra(); if (foco) ops.firstChild.focus({ preventScroll: true });
+  }
+  novo();
+}
+for (const r of document.querySelectorAll('[data-treino]')) r.dataset.treino === 'tecnica' ? painelTecnica(r) : painel(r, r.dataset.treino);
 window.montarTreino = (raiz, modo) => painel(raiz, modo);   // o mapa monta o teste rápido com isto
 // link com âncora para um exemplo guiado (ex.: treino.html#guiado-partes) abre o quadro correspondente
 const abrirAncora = () => { let d = null; try { d = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
@@ -737,6 +824,7 @@ const abrirAncora = () => { let d = null; try { d = document.getElementById(deco
 if (typeof addEventListener === 'function' && typeof location !== 'undefined') { addEventListener('hashchange', abrirAncora); abrirAncora(); }
 window.__compilarTreino = compilar;   // usado só nos testes automáticos
 window.__geradoresTreino = { DER, LIM, INT, DEF, LH, APL };
+window.__tecnicaTreino = { TEC_ITENS, TEC_PARES, TECNICAS };
 window.__confereInt = confereInt;
 window.__diagnosticoTreino = diagnostico;
 window.__agendaTreino = { agenda, ASSUNTOS, PRAZO };
