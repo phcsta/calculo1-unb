@@ -1,16 +1,6 @@
 {
 "arquivos": [
 "Modulo-0/diagnostico.html",
-"Modulo-0/ficha-equacoes-irracionais.html",
-"Modulo-0/ficha-fatoracao.html",
-"Modulo-0/ficha-fracoes-algebricas.html",
-"Modulo-0/ficha-geometria.html",
-"Modulo-0/ficha-identidades-trigonometricas.html",
-"Modulo-0/ficha-inequacoes.html",
-"Modulo-0/ficha-logaritmos.html",
-"Modulo-0/ficha-modulo.html",
-"Modulo-0/ficha-racionalizacao.html",
-"Modulo-0/ficha-trigonometria-valores.html",
 "Modulo-0/index.html",
 "Modulo-1/index.html",
 "Modulo-1/semana-01/circulo.html",
@@ -206,5 +196,5 @@
 "offline.html",
 "sobre.html"
 ],
-"bytes": 24668693
+"bytes": 23676710
 }

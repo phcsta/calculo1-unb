@@ -1,12 +1,15 @@
 Cálculo 1 · Módulo 0 · Pré-cálculo
 
-Texto principal de estudo: apostila de pré-cálculo do Projeto Elos (Departamento de Matemática, UnB),
-https://mat.unb.br/images/Elos/apostila-elos.pdf (o site só aponta para as páginas; a apostila não é copiada).
+Texto principal de estudo: apostila de pré-cálculo do Projeto Elos (Departamento de Matemática, UnB).
+Enquanto a versão oficial (https://mat.unb.br/images/Elos/apostila-elos.pdf) não é atualizada, o site usa a
+versão revisada de 30/12/2026, fornecida pelo professor da disciplina: Modulo-0/apostila-elos.pdf.
 
-- Levantamento das 527 passagens do Cálculo 1 que usam pré-cálculo, agrupamento em 7 unidades e 33 habilidades,
-  indicação das páginas da apostila, redação das 10 fichas de complemento e das 33 questões do diagnóstico:
-  Gemini Neon (Medium), via Antigravity.
-- Conferência do programa, das fichas e do diagnóstico: Luna (gpt-5.6-luna).
-- Curadoria: Claude (citações conferidas contra os textos; páginas e seções conferidas contra o PDF; os 33
-  gabaritos refeitos; correções de domínio e de enunciado nas fichas e no diagnóstico; montagem das páginas).
+- Levantamento das 527 passagens do Cálculo 1 que usam pré-cálculo, agrupamento em 7 unidades e 33 habilidades
+  e redação das 33 questões do diagnóstico: Gemini Neon (Medium), via Antigravity.
+- Conferência do programa e do diagnóstico: Luna (gpt-5.6-luna).
+- Curadoria: Claude (citações conferidas contra os textos; os 33 gabaritos refeitos; correções de enunciado
+  no diagnóstico; montagem das páginas).
+- Indicação das seções e páginas da apostila revisada (30/12/2026): Claude, conferida contra o sumário e o texto
+  do PDF; gerada por ferramentas/apostila-elos.py. Como a apostila revisada cobre todas as habilidades, as fichas
+  de complemento foram retiradas a pedido do professor.
 - Decisões pedagógicas e revisão: professor da disciplina.

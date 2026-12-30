@@ -2,7 +2,7 @@
 
 Material de estudo de Cálculo 1 do Departamento de Matemática da Universidade de Brasília, organizado em módulos e semanas.
 
-- **Módulo 0:** diagnóstico de pré-cálculo (33 questões) e fichas de revisão.
+- **Módulo 0:** diagnóstico de pré-cálculo (33 questões), com indicação das páginas da apostila do Projeto Elos (`Modulo-0/apostila-elos.pdf`; páginas refeitas com `ferramentas/apostila-elos.py`).
 - **Módulos 1 a 3:** 15 semanas, cada uma com roteiro de estudos, textos, listas de exercícios e de aplicações, soluções e revisão rápida.
 - **Sem internet:** pode ser instalado na tela inicial (`manifest.webmanifest`); as páginas abertas ficam guardadas e o botão da página inicial salva o curso inteiro (`sw.js`, `assets/js/offline.js`). **Ao criar, remover ou renomear páginas, rode `python3 ferramentas/lista-offline.py`** para atualizar `offline.json`; ao mudar a lista de arquivos básicos em `sw.js`, troque `VERSAO`.
 - **Modo escuro:** segue o sistema, com botão ☾/☀ no cabeçalho (`assets/js/tema.js`); figuras e gráficos ficam sobre fundo claro.
