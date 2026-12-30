@@ -8,7 +8,7 @@ const { agenda, ASSUNTOS, PRAZO } = window.__agendaTreino; let falhas = 0;
 const ok = (c, m) => { if (!c) { falhas++; console.log('FALHA', m); } };
 const T0 = Date.UTC(2027, 2, 1), DIA = 864e5;
 // todos os assuntos geram exercícios válidos
-for (const t of ASSUNTOS) for (let i = 0; i < 50; i++) { const q = t.ger()(); ok(q && (q.f || q.enun), 'gerador ' + t.id); }
+for (const t of ASSUNTOS) for (let i = 0; i < 50; i++) { const q = t.ger()(); ok(q && (q.f || q.enun || q.txt), 'gerador ' + t.id); }
 // subir de caixa ao acertar, voltar à 1 ao errar
 let e = agenda.registrar('der-cadeia', true, T0); ok(e.c === 2 && e.p === T0 + PRAZO[2], 'primeiro acerto vai para a caixa 2 (1 dia)');
 e = agenda.registrar('der-cadeia', true, T0 + 1000); ok(e.c === 2, 'acerto antes do prazo não sobe de caixa');
@@ -23,4 +23,10 @@ let r = agenda.proximo(5, null, T0); ok(!r.vencidos, 'tudo em dia deve dar exerc
 const a = JSON.parse(mem['calculo1-m1:treino:revisao']); a['der-produto'].p = T0 - 1; mem['calculo1-m1:treino:revisao'] = JSON.stringify(a);
 for (let i = 0; i < 50; i++) { r = agenda.proximo(5, null, T0); ok(r.vencidos && r.t.id === 'der-produto', 'vencido deve ser escolhido'); }
 const s = agenda.resumo(5, T0); ok(s.hoje === 1 && s.novos === 0 && s.emDia === s.lista.length - 1, 'resumo');
+// faixa de semanas por módulo: o M2 (Semanas 06 a 10) não sorteia assuntos do M1 nem do M3
+mem['calculo1-m1:treino:revisao'] = '{}';
+for (let i = 0; i < 500; i++) { const r2 = agenda.proximo(10, null, T0, 6); ok(r2.t.sem >= 6 && r2.t.sem <= 10, 'M2 sorteou fora das Semanas 06 a 10: ' + r2.t.id); }
+for (let i = 0; i < 500; i++) { const r2 = agenda.proximo(15, null, T0, 11); ok(r2.t.sem >= 11, 'M3 sorteou fora: ' + r2.t.id); }
+for (let i = 0; i < 500; i++) { const r2 = agenda.proximo(5, null, T0, 1); ok(r2.t.sem <= 5, 'M1 sorteou fora: ' + r2.t.id); }
+ok(agenda.resumo(10, T0, 6).lista.every(t => t.sem >= 6 && t.sem <= 10), 'resumo do M2 com assunto de fora');
 console.log(`revisão mista: ${falhas} falhas`);

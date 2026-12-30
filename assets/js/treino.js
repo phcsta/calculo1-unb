@@ -105,7 +105,7 @@ const DER = {
         erros: [{ f: x => a * Math.cos(x) + b * Math.sin(x), m: 'Sinal: a derivada de cos x é −sen x.' }], dica: '(sen x)′ = cos x e (cos x)′ = −sen x.', res: `${coef(a, 'cos(x)', true)}${coef(-b, 'sen(x)', false)}` }; },
   ],
   produto: [
-    () => { const n = ri(2, 4), g = pick([['sen(x)', Math.sin, Math.cos, 'cos(x)'], ['cos(x)', Math.cos, x => -Math.sin(x), '−sen(x)'], ['eˣ', Math.exp, Math.exp, 'eˣ']]);
+    () => { const n = ri(2, 4), g = pick([['sen(x)', Math.sin, Math.cos, 'cos(x)'], ['cos(x)', Math.cos, x => -Math.sin(x), '−sen(x)']]);
       return { f: `${xn(n)}·${g[0]}`, d: x => n * x ** (n - 1) * g[1](x) + x ** n * g[2](x), dom: [-2, 2],
         erros: [{ f: x => n * x ** (n - 1) * g[2](x), m: 'A derivada do produto não é o produto das derivadas: (f·g)′ = f′·g + f·g′.' }], dica: 'Regra do produto: (f·g)′ = f′·g + f·g′.', res: `${n === 1 ? '' : n}${xn(n - 1)}·${g[0]} + ${xn(n)}·${g[3]}` }; },
     () => { const a = nz(-4, 4), b = nz(-5, 5), c = nz(1, 4), e2 = nz(-5, 5);
@@ -118,7 +118,7 @@ const DER = {
       return { f: `(${lin(a, b)}) / (${coef(c, 'x²', true)} + ${d0})`,
         d: x => (a * (c * x * x + d0) - (a * x + b) * 2 * c * x) / (c * x * x + d0) ** 2, dom: [-2, 2],
         erros: [{ f: x => (a * (c * x * x + d0) + (a * x + b) * 2 * c * x) / (c * x * x + d0) ** 2, m: 'O numerador leva sinal de menos: (f/g)′ = (f′g − fg′)/g².' }, { f: x => ((a * x + b) * 2 * c * x - a * (c * x * x + d0)) / (c * x * x + d0) ** 2, m: 'A ordem do numerador está trocada: é f′g − fg′ (o sinal inverteu).' }, { f: x => a * (c * x * x + d0) - (a * x + b) * 2 * c * x, m: 'Faltou dividir por g² no final.' }, { f: x => a / (2 * c * x), m: 'A derivada do quociente não é o quociente das derivadas: (f/g)′ = (f′g − fg′)/g².' }], dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${a}(${coef(c, 'x²', true)} + ${d0}) − (${lin(a, b)})·${2 * c}x] / (${coef(c, 'x²', true)} + ${d0})²` }; },
-    () => { const g = pick([['sen(x)', Math.sin, Math.cos], ['eˣ', Math.exp, Math.exp]]), n = ri(1, 3);
+    () => { const g = ['sen(x)', Math.sin, Math.cos], n = ri(1, 3);
       return { f: `${g[0]} / ${xn(n)}`, d: x => (g[2](x) * x ** n - g[1](x) * n * x ** (n - 1)) / x ** (2 * n), dom: [0.5, 2.5],
         erros: [{ f: x => (g[2](x) * x ** n + g[1](x) * n * x ** (n - 1)) / x ** (2 * n), m: 'O numerador leva sinal de menos: (f/g)′ = (f′g − fg′)/g².' }, { f: x => (g[1](x) * n * x ** (n - 1) - g[2](x) * x ** n) / x ** (2 * n), m: 'A ordem do numerador está trocada: é f′g − fg′ (o sinal inverteu).' }, { f: x => g[2](x) * x ** n - g[1](x) * n * x ** (n - 1), m: 'Faltou dividir por g² no final.' }, { f: x => g[2](x) / (n * x ** (n - 1)), m: 'A derivada do quociente não é o quociente das derivadas.' }], dica: 'Regra do quociente: (f/g)′ = (f′g − fg′)/g².', res: `[${g[0] === 'eˣ' ? 'eˣ' : 'cos(x)'}·${xn(n)} − ${g[0]}·${n === 1 ? '' : n}${xn(n - 1)}] / ${xn(2 * n)}` }; },
   ],
@@ -142,7 +142,30 @@ const DER = {
         erros: [{ f: x => n * g[1](x) ** (n - 1), m: 'Faltou multiplicar pela derivada de dentro, (' + g[0] + ' x)′.' }, { f: x => n * g[2](x) ** (n - 1), m: g[0] + sup(n) + '(x) é (' + g[0] + ' x)' + sup(n) + ': derive a potência e depois multiplique pela derivada de ' + g[0] + ' x.' }], dica: `${g[0]}${sup(n)}(x) = (${g[0]} x)${sup(n)}: potência por fora, ${g[0]} por dentro.`, res: `${n}·${g[0]}${n - 1 === 1 ? '' : sup(n - 1)}(x)·${g[3]}(x)` }; },
   ],
 };
-DER.tudo = [...DER.basicas, ...DER.produto, ...DER.quociente, ...DER.cadeia];
+// Semana 06: exponencial, logaritmo, tangente, secante, aˣ e arctg
+DER.elementares = [
+  () => { const a = nz(-4, 4), b = nz(-4, 4);
+    return { f: `${coef(a, 'tg(x)', true)}${coef(b, 'sec(x)', false)}`, d: x => a / Math.cos(x) ** 2 + b * Math.sin(x) / Math.cos(x) ** 2, dom: [-1.2, 1.2],
+      erros: [{ f: x => a / Math.cos(x) + b * Math.sin(x) / Math.cos(x) ** 2, m: 'A derivada de tg x é sec²x (com o quadrado).' }, { f: x => a / Math.cos(x) ** 2 + b * Math.sin(x), m: 'A derivada de sec x é sec x·tg x.' }],
+      dica: '(tg x)′ = sec²x e (sec x)′ = sec x·tg x.', res: `${coef(a, 'sec²(x)', true)}${coef(b, 'sec(x)·tg(x)', false)}` }; },
+  () => { const n = ri(1, 4);
+    return { f: `${xn(n)}·eˣ`, d: x => n * x ** (n - 1) * Math.exp(x) + x ** n * Math.exp(x), dom: [-2, 2],
+      erros: [{ f: x => n * x ** (n - 1) * Math.exp(x), m: 'A derivada do produto não é o produto das derivadas: (f·g)′ = f′·g + f·g′.' }],
+      dica: '(eˣ)′ = eˣ; use a regra do produto.', res: `${n === 1 ? '' : n}${xn(n - 1)}·eˣ + ${xn(n)}·eˣ` }; },
+  () => { const n = ri(1, 3);
+    return { f: `eˣ / ${xn(n)}`, d: x => (Math.exp(x) * x ** n - Math.exp(x) * n * x ** (n - 1)) / x ** (2 * n), dom: [0.5, 2.5],
+      erros: [{ f: x => (Math.exp(x) * x ** n + Math.exp(x) * n * x ** (n - 1)) / x ** (2 * n), m: 'O numerador leva sinal de menos: (f/g)′ = (f′g − fg′)/g².' }, { f: x => Math.exp(x) / (n * x ** (n - 1)), m: 'A derivada do quociente não é o quociente das derivadas.' }],
+      dica: '(eˣ)′ = eˣ; use a regra do quociente.', res: `[eˣ·${xn(n)} − eˣ·${n === 1 ? '' : n}${xn(n - 1)}] / ${xn(2 * n)}` }; },
+  () => { const a = nz(-5, 5), k = pick([2, 3, 5]);
+    return { f: `${coef(a, 'ln(x)', true)} + ${k}ˣ`, d: x => a / x + k ** x * Math.log(k), dom: [0.5, 2.5],
+      erros: [{ f: x => a / x + x * k ** (x - 1), m: `A regra da potência não vale para ${k}ˣ (a variável está no expoente): (aˣ)′ = aˣ·ln a.` }, { f: x => a / x + k ** x, m: `Faltou o fator ln ${k}: (aˣ)′ = aˣ·ln a; só para a base e esse fator é 1.` }],
+      dica: '(ln x)′ = 1/x e (aˣ)′ = aˣ·ln a.', res: `${a}/x + ${k}ˣ·ln(${k})` }; },
+  () => { const a = nz(-4, 4), b = nz(-3, 3);
+    return { f: `${coef(a, 'arctg(x)', true)}${coef(b, 'x²', false)}`, d: x => a / (1 + x * x) + 2 * b * x, dom: [-2, 2],
+      erros: [{ f: x => a / (1 - x * x) + 2 * b * x, m: 'A derivada de arctg x é 1/(1 + x²), com sinal de mais.' }],
+      dica: '(arctg x)′ = 1/(1 + x²).', res: `${a}/(1 + x²) ${2 * b < 0 ? '−' : '+'} ${Math.abs(2 * b)}x` }; },
+];
+DER.tudo = [...DER.basicas, ...DER.produto, ...DER.quociente, ...DER.elementares, ...DER.cadeia];
 
 // ------------------------------------------------------------------ geradores de limites (resposta: número, +∞ ou −∞)
 const LIM = [
@@ -170,6 +193,92 @@ const LIM = [
     return { enun: `lim<sub>x→${a}</sub> (√x − ${r}) / (x − ${a})`, v: v.v, res: v.txt,
       erros: [{ v: 0, m: 'Substituir x = ' + a + ' dá 0/0, que é uma indeterminação, e não 0.' }, { v: 2 * r, m: 'Você inverteu a fração: depois de racionalizar sobra 1/(√x + ' + r + ').' }, { v: 1 / r, m: 'Quase: depois de racionalizar sobra 1/(√x + ' + r + '); com x = ' + a + ', o denominador é ' + 2 * r + '.' }], dica: 'Multiplique numerador e denominador por √x + ' + r + '.' }; },
 ];
+// Regra de L'Hôpital (Semana 10)
+const LH = [
+  () => { const k = nz(-5, 5), m = nz(1, 5), r = fr(k, m);
+    return { enun: `lim<sub>x→0</sub> (e^(${coef(k, 'x', true)}) − 1) / (${coef(m, 'x', true)})`, v: r.v, res: r.txt,
+      erros: [{ v: m / k, m: 'Você inverteu a fração: derivando em cima e embaixo, sobra ' + k + 'e^(' + k + 'x)/' + m + '.' }, { v: 1 / m, m: 'Faltou a regra da cadeia: a derivada de e^(' + k + 'x) é ' + k + 'e^(' + k + 'x).' }],
+      dica: 'É do tipo 0/0: derive o numerador e o denominador separadamente (não é a regra do quociente).' }; },
+  () => { const k = ri(1, 4), r = fr(k * k, 2);
+    return { enun: `lim<sub>x→0</sub> (1 − cos(${k === 1 ? '' : k}x)) / x²`, v: r.v, res: r.txt,
+      erros: [{ v: k * k, m: 'Faltou o fator 1/2: a derivada de x² é 2x, e na segunda aplicação aparece 2.' }, { v: 0, m: 'Depois de uma aplicação ainda sobra 0/0: aplique a regra de novo.' }],
+      dica: 'É do tipo 0/0. Talvez seja preciso aplicar a regra duas vezes.' }; },
+  () => { const k = nz(-5, 5), m = nz(1, 5), r = fr(k, m);
+    return { enun: `lim<sub>x→0</sub> ln(1 ${k < 0 ? '−' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x) / (${coef(m, 'x', true)})`, v: r.v, res: r.txt,
+      erros: [{ v: m / k, m: 'Você inverteu a fração.' }, { v: 1 / m, m: 'Faltou a regra da cadeia: a derivada de ln(1 + kx) é k/(1 + kx).' }],
+      dica: 'É do tipo 0/0: derive o numerador e o denominador.' }; },
+  () => { const n = ri(1, 3);
+    return { enun: `lim<sub>x→+∞</sub> ${xn(n)} / e^x`, v: 0, res: '0',
+      erros: [{ v: Infinity, m: 'A exponencial cresce mais depressa que qualquer potência: aplique a regra ' + n + ' vez' + (n > 1 ? 'es' : '') + ' e o numerador vira constante.' }, { v: 1, m: '∞/∞ não vale 1: aplique a regra de L\'Hôpital.' }],
+      dica: 'É do tipo ∞/∞: derive em cima e embaixo até o numerador ficar constante.' }; },
+  () => { const k = ri(1, 3), r = fr(-(k ** 3), 6);
+    return { enun: `lim<sub>x→0</sub> (sen(${k === 1 ? '' : k}x) − ${k === 1 ? '' : k}x) / x³`, v: r.v, res: r.txt,
+      erros: [{ v: 0, m: 'Ainda é 0/0 depois da primeira (e da segunda) aplicação: continue até o denominador deixar de se anular.' }, { v: -(k ** 3), m: 'Faltou dividir por 6 = (x³)‴.' }],
+      dica: 'É do tipo 0/0; serão necessárias três aplicações.' }; },
+];
+// Derivação implícita e taxas relacionadas (Semana 07); extremos (08); TVM (09); concavidade (10).
+// Resposta numérica: q.txt é o enunciado em HTML.
+const TRIPLAS = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13]];
+const num = n => String(n).replace('-', '−');
+const APL = {
+  implicita: [
+    () => { const [a, b, r] = pick(TRIPLAS), p = a * pick([1, -1]), q = b * pick([1, -1]), v = fr(-p, q);
+      return { txt: `Encontre dy/dx no ponto (${num(p)}, ${num(q)}) da curva ` + formula(`x² + y² = ${r * r}`), v: v.v, res: v.txt,
+        erros: [{ v: -q / p, m: 'Você inverteu a fração: derivando, 2x + 2y·y′ = 0, logo y′ = −x/y.' }],
+        dica: 'Derive os dois lados em relação a x, lembrando que (y²)′ = 2y·y′, e isole y′.' }; },
+    () => { let p, q; do { p = nz(-3, 3); q = nz(-3, 3); } while (p + 2 * q === 0 || 2 * p + q === 0);
+      const c = p * p + p * q + q * q, v = fr(-(2 * p + q), p + 2 * q);
+      return { txt: `Encontre dy/dx no ponto (${num(p)}, ${num(q)}) da curva ` + formula(`x² + xy + y² = ${c}`), v: v.v, res: v.txt,
+        erros: [{ v: -2 * p / (1 + 2 * q), m: 'A derivada de xy pede a regra do produto: (xy)′ = y + x·y′.' }],
+        dica: 'Derive termo a termo: (xy)′ = y + x·y′ e (y²)′ = 2y·y′. Depois substitua o ponto e isole y′.' }; },
+    () => { const p = nz(-2, 2), q = nz(1, 3), c = p ** 3 + q ** 3, v = fr(-(p * p), q * q);
+      return { txt: `Encontre dy/dx no ponto (${num(p)}, ${q}) da curva ` + formula(`x³ + y³ = ${c}`), v: v.v, res: v.txt,
+        erros: q !== Math.abs(p) ? [{ v: -(q * q) / (p * p), m: 'Você inverteu a fração: 3x² + 3y²·y′ = 0, logo y′ = −x²/y².' }] : [],
+        dica: '(y³)′ = 3y²·y′; isole y′.' }; },
+  ],
+  taxas: [
+    () => { const R = ri(1, 5), k = ri(2, 4);
+      return { txt: `O raio de uma esfera cresce a ${k} cm/s. A que taxa, em cm³/s, cresce o volume quando o raio mede ${R} cm? (Use pi para π.)`,
+        v: 4 * Math.PI * R * R * k, res: `${4 * R * R * k}π`, erros: [{ v: 4 * Math.PI * R * R, m: 'Faltou multiplicar por dr/dt = ' + k + ': dV/dt = 4πr²·dr/dt.' }],
+        dica: 'V = (4/3)πr³; derive em relação a t: dV/dt = 4πr²·dr/dt.' }; },
+    () => { const R = ri(2, 10), k = ri(2, 5);
+      return { txt: `Uma mancha circular se espalha e seu raio cresce a ${k} m/min. A que taxa, em m²/min, cresce a área quando o raio mede ${R} m? (Use pi para π.)`,
+        v: 2 * Math.PI * R * k, res: `${2 * R * k}π`, erros: [{ v: 2 * Math.PI * R, m: 'Faltou multiplicar por dr/dt = ' + k + ': dA/dt = 2πr·dr/dt.' }, { v: Math.PI * R * R * k, m: 'Derive A = πr² antes de substituir o raio: dA/dt = 2πr·dr/dt.' }],
+        dica: 'A = πr²; derive em relação a t: dA/dt = 2πr·dr/dt.' }; },
+    () => { const [x, y, L] = pick(TRIPLAS), k = ri(1, 3), v = fr(-x * k, y);
+      return { txt: `Uma escada de ${L} m está apoiada numa parede. A base se afasta da parede a ${k} m/s. Qual é a taxa de variação da altura do topo (dy/dt, em m/s) quando a base está a ${x} m da parede?`,
+        v: v.v, res: v.txt, erros: [{ v: -y * k / x, m: 'Você inverteu x e y: de x² + y² = ' + L * L + ' vem 2x·dx/dt + 2y·dy/dt = 0, logo dy/dt = −(x/y)·dx/dt.' }],
+        dica: `x² + y² = ${L * L}. Derive em relação a t, ache y quando x = ${x} e isole dy/dt (o topo desce: o sinal é negativo).` }; },
+  ],
+  extremos: [
+    () => { const p = ri(1, 2), a = ri(-4, -1), b = ri(1, 4), c = ri(-5, 5), qual = pick(['máximo', 'mínimo']);
+      const f = x => x ** 3 - 3 * p * p * x + c, crit = [-p, p].filter(x => x > a && x < b);
+      const pega = l => qual === 'máximo' ? Math.max(...l.map(f)) : Math.min(...l.map(f));
+      const v = pega([a, b, ...crit]), soExt = pega([a, b]), soCrit = crit.length ? pega(crit) : v;
+      return { txt: `Qual é o valor ${qual} absoluto de ` + formula(`f(x) = x³${coef(-3 * p * p, 'x', false)}${c ? coef(c, '1', false) : ''}`) + ` no intervalo [${num(a)}, ${b}]?`,
+        v, res: num(v), erros: [{ v: soExt, m: 'Faltou comparar com os valores nos pontos críticos (onde f′(x) = 0).' }, { v: soCrit, m: 'Faltou comparar com os valores nas extremidades do intervalo.' }],
+        dica: 'Ache os pontos críticos dentro do intervalo (f′(x) = 0) e compare f neles e nas extremidades.' }; },
+  ],
+  tvm: [
+    () => { const a = ri(-3, 2), d = a + ri(1, 4), b = nz(-4, 4), v = fr(a + d, 2);
+      return { txt: `Encontre o número c do Teorema do Valor Médio para ` + formula(`f(x) = x²${coef(b, 'x', false)}`) + ` no intervalo [${num(a)}, ${num(d)}].`, v: v.v, res: v.txt,
+        dica: 'Resolva f′(c) = [f(b) − f(a)]/(b − a).' }; },
+    () => { const [a, d, c] = pick([[1, 4, 2], [1, 9, 3], [2, 8, 4], [4, 9, 6], [1, 16, 4], [3, 12, 6]]);
+      return { txt: `Encontre o número c do Teorema do Valor Médio para ` + formula('f(x) = 1/x') + ` no intervalo [${a}, ${d}].`, v: c, res: String(c),
+        erros: [{ v: (a + d) / 2, m: 'O ponto médio do intervalo só funciona para parábolas. Resolva −1/c² = [f(b) − f(a)]/(b − a).' }],
+        dica: 'Resolva f′(c) = [f(b) − f(a)]/(b − a), com f′(x) = −1/x².' }; },
+    () => { const d = ri(1, 4);
+      return { txt: `Encontre o número c do Teorema do Valor Médio para ` + formula('f(x) = x³') + ` no intervalo [0, ${d}].`, v: d / Math.sqrt(3), res: `${d}/√3`,
+        erros: [{ v: d / 2, m: 'O ponto médio do intervalo só funciona para parábolas. Resolva 3c² = [f(b) − f(a)]/(b − a).' }, { v: -d / Math.sqrt(3), m: 'O número c precisa estar dentro do intervalo (0, ' + d + ').' }],
+        dica: 'Resolva 3c² = (' + d + '³ − 0)/(' + d + ' − 0) e escolha a raiz no intervalo. Escreva, por exemplo, 2/raiz(3).' }; },
+  ],
+  inflexao: [
+    () => { const a = nz(-2, 2), b = nz(-6, 6), c = ri(-5, 5), d0 = ri(-5, 5), v = fr(-b, 3 * a);
+      return { txt: 'Qual é a abscissa do ponto de inflexão de ' + formula(`f(x) = ${coef(a, 'x³', true)}${coef(b, 'x²', false)}${c ? coef(c, 'x', false) : ''}${d0 ? coef(d0, '1', false) : ''}`) + '?',
+        v: v.v, res: v.txt, erros: [{ v: -b / (2 * a), m: 'Use a segunda derivada: f″(x) = ' + 6 * a + 'x ' + (2 * b < 0 ? '−' : '+') + ' ' + Math.abs(2 * b) + ' = 0.' }],
+        dica: 'O ponto de inflexão está onde f″ muda de sinal; para uma cúbica, onde f″(x) = 0.' }; },
+  ],
+};
 function fixTerms(a, b) {   // (x − a)(x − b) expandido
   const s = -(a + b), p = a * b;
   return 'x²' + (s ? coef(s, 'x', false) : '') + (p ? coef(p, '1', false) : '');
@@ -383,7 +492,7 @@ const el = (tag, attrs = {}, pai) => { const e = document.createElement(tag);
 // ------------------------------------------------------------------ diagnóstico de erros comuns
 // Converte o texto exibido (com ², eˣ, ·) para a sintaxe do leitor, para comparar com a função do enunciado.
 const SUPC = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
-const paraCalc = t => t.replace(/eˣ/g, 'e^x').replace(/([a-z]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)\(/g, (m, f, e) => `${f}^${[...e].map(c => SUPC[c]).join('')}(`)
+const paraCalc = t => t.replace(/eˣ/g, 'e^x').replace(/(\d)ˣ/g, '$1^x').replace(/([a-z]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)\(/g, (m, f, e) => `${f}^${[...e].map(c => SUPC[c]).join('')}(`)
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, e => '^(' + [...e].map(c => SUPC[c]).join('') + ')');
 // g coincide com h no intervalo? (a menos de constante, se pedido)
 function coincide(g, h, [u, v], ateConstante) {
@@ -402,7 +511,7 @@ function coincide(g, h, [u, v], ateConstante) {
 const igual = (b, v) => !isFinite(v) ? b === v : Math.abs(b - v) <= 1e-6 * (1 + Math.abs(v));
 // Devolve uma explicação quando a resposta errada coincide com um erro conhecido.
 function diagnostico(q, g, tipo) {
-  if (tipo === 'lim' || tipo === 'def') {
+  if (tipo === 'lim' || tipo === 'def' || tipo === 'val') {
     const b = g(0);
     for (const e of q.erros || []) if (igual(b, e.v)) return e.m;
     if (isFinite(q.v) && q.v !== 0 && igual(b, -q.v)) return tipo === 'def' ? 'O sinal está trocado: a integral é F(b) − F(a), e não F(a) − F(b).' : 'O valor está certo, mas o sinal não.';
@@ -454,7 +563,14 @@ const ASSUNTOS = [
   { id: 'der-basicas', sem: 5, nome: 'regras básicas de derivação', tipo: 'der', ger: () => pick(DER.basicas) },
   { id: 'der-produto', sem: 5, nome: 'regra do produto', tipo: 'der', ger: () => pick(DER.produto) },
   { id: 'der-quociente', sem: 5, nome: 'regra do quociente', tipo: 'der', ger: () => pick(DER.quociente) },
+  { id: 'der-elementares', sem: 6, nome: 'derivadas de exponencial, logaritmo e trigonométricas', tipo: 'der', ger: () => pick(DER.elementares) },
   { id: 'der-cadeia', sem: 6, nome: 'regra da cadeia', tipo: 'der', ger: () => pick(DER.cadeia) },
+  { id: 'implicita', sem: 7, nome: 'derivação implícita', tipo: 'val', ger: () => pick(APL.implicita) },
+  { id: 'taxas', sem: 7, nome: 'taxas relacionadas', tipo: 'val', ger: () => pick(APL.taxas) },
+  { id: 'extremos', sem: 8, nome: 'extremos em intervalo fechado', tipo: 'val', ger: () => pick(APL.extremos) },
+  { id: 'tvm', sem: 9, nome: 'Teorema do Valor Médio', tipo: 'val', ger: () => pick(APL.tvm) },
+  { id: 'inflexao', sem: 10, nome: 'concavidade e inflexão', tipo: 'val', ger: () => pick(APL.inflexao) },
+  { id: 'lhopital', sem: 10, nome: "Regra de L'Hôpital", tipo: 'lim', ger: () => pick(LH) },
   { id: 'def', sem: 11, nome: 'integral definida pelo TFC', tipo: 'def', ger: () => pick(DEF) },
   { id: 'int-imediatas', sem: 12, nome: 'primitivas imediatas', tipo: 'int', ger: () => pick(INT.imediatas) },
   { id: 'int-subst', sem: 12, nome: 'integração por substituição', tipo: 'int', ger: () => pick(INT.substituicao) },
@@ -472,8 +588,8 @@ const agenda = {
     a[id] = e; this.gravar(a); return e;
   },
   // escolhe o próximo assunto: primeiro os vencidos e os nunca vistos, com mais peso para as caixas baixas
-  proximo(ate, anterior, agora = Date.now()) {
-    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem <= ate);
+  proximo(ate, anterior, agora = Date.now(), de = 1) {
+    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem >= de && t.sem <= ate);
     let cand = lista.filter(t => !a[t.id] || a[t.id].p <= agora);
     const vencidos = cand.length > 0;
     if (!vencidos) cand = lista;
@@ -483,8 +599,8 @@ const agenda = {
     for (const t of cand) { r -= peso(t); if (r <= 0) return { t, vencidos }; }
     return { t: cand[cand.length - 1], vencidos };
   },
-  resumo(ate, agora = Date.now()) {
-    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem <= ate);
+  resumo(ate, agora = Date.now(), de = 1) {
+    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem >= de && t.sem <= ate);
     const novos = lista.filter(t => !a[t.id]).length, hoje = lista.filter(t => a[t.id] && (a[t.id].p <= agora || a[t.id].c === 1)).length;
     return { novos, hoje, emDia: lista.length - novos - hoje, lista: lista.map(t => ({ ...t, e: a[t.id] })) };
   },
@@ -496,28 +612,43 @@ function painel(raiz, modo) {
   // modo 'assunto': um só assunto da revisão (data-assunto), usado no teste rápido do mapa de conhecimentos
   const fixo = modo === 'assunto' ? ASSUNTOS.find(t => t.id === raiz.dataset.assunto) : null;
   if (modo === 'assunto' && !fixo) return;
-  let tipo = modo === 'mix' ? 'lim' : fixo ? fixo.tipo : modo, assunto = null, extra = false;
+  let tipo = modo === 'mix' || modo === 'lh' ? 'lim' : modo === 'apl' ? 'val' : fixo ? fixo.tipo : modo, assunto = null, extra = false;
+  // faixa de semanas do módulo da página: o treino só mostra assuntos dessas semanas
+  const de = +(raiz.dataset.de || 1), ateMax = +(raiz.dataset.ate || 15);
   const cab = el('div', { class: 'tr-cab' }, raiz);
   let nivel = 'tudo';
   const NIVEIS = {
-    der: [['tudo', 'misturado'], ['basicas', 'regras básicas (Semana 05)'], ['produto', 'regra do produto'], ['quociente', 'regra do quociente'], ['cadeia', 'regra da cadeia (Semana 06)']],
+    der: [['tudo', 'misturado'], ['basicas', 'regras básicas (Semana 05)'], ['produto', 'regra do produto (Semana 05)'], ['quociente', 'regra do quociente (Semana 05)'],
+      ['elementares', 'exponencial, logaritmo e trigonométricas (Semana 06)'], ['cadeia', 'regra da cadeia (Semana 06)']],
+    apl: [['tudo', 'misturado'], ['implicita', 'derivação implícita (Semana 07)'], ['taxas', 'taxas relacionadas (Semana 07)'], ['extremos', 'extremos em intervalo fechado (Semana 08)'],
+      ['tvm', 'Teorema do Valor Médio (Semana 09)'], ['inflexao', 'concavidade e inflexão (Semana 10)']],
     int: [['tudo', 'misturado'], ['imediatas', 'imediatas (Semana 12)'], ['substituicao', 'substituição (Semana 12)'], ['partes', 'por partes (Semana 13)'],
       ['fracoes', 'frações parciais (Semana 14)'], ['trigonometricas', 'trigonométricas (Semana 15)']],
   };
-  let ate = 15, sit = null, lst = null;
+  let ate = ateMax, sit = null, lst = null;
+  const CHATE = P + 'ate:' + de;
   if (modo === 'mix') {
-    try { ate = +(localStorage.getItem(P + 'ate') || raiz.dataset.ate || 15); } catch (e) { ate = +(raiz.dataset.ate || 15); }
+    const sems = [...new Set(ASSUNTOS.map(t => t.sem).filter(n => n >= de && n <= ateMax))].sort((a, b) => a - b);
+    try { ate = +(localStorage.getItem(CHATE) || ateMax); } catch (e) { ate = ateMax; }
     const s = el('select', { 'aria-label': 'conteúdo até a semana' }, el('label', { text: 'Conteúdo até a ' }, cab));
-    for (const n of [2, 3, 5, 6, 11, 12, 13, 14, 15]) el('option', { value: n, text: 'Semana ' + String(n).padStart(2, '0') }, s);
-    s.value = String([2, 3, 5, 6, 11, 12, 13, 14, 15].filter(n => n <= ate).pop() || 2); ate = +s.value;
-    s.addEventListener('change', () => { ate = +s.value; try { localStorage.setItem(P + 'ate', s.value); } catch (e) {} novo(true); });
+    for (const n of sems) el('option', { value: n, text: 'Semana ' + String(n).padStart(2, '0') }, s);
+    s.value = String(sems.filter(n => n <= ate).pop() || sems[0]); ate = +s.value;
+    s.addEventListener('change', () => { ate = +s.value; try { localStorage.setItem(CHATE, s.value); } catch (e) {} novo(true); });
   }
-  if (NIVEIS[tipo] && modo !== 'mix') {
-    const s = el('select', { 'aria-label': tipo === 'der' ? 'tipo de derivada' : 'técnica de integração' }, el('label', { text: tipo === 'der' ? 'Tipo: ' : 'Técnica: ' }, cab));
-    for (const [v, t] of NIVEIS[tipo]) el('option', { value: v, text: t }, s);
-    s.addEventListener('change', () => { nivel = s.value; novo(true); });
+  // níveis permitidos nesta página (data-niveis); "misturado" junta só esses
+  const FONTE = modo === 'der' ? DER : modo === 'int' ? INT : APL;
+  const permitidos = NIVEIS[modo] ? (raiz.dataset.niveis ? raiz.dataset.niveis.split(/\s+/) : NIVEIS[modo].map(n => n[0]).filter(k => k !== 'tudo')) : [];
+  const gens = () => nivel === 'tudo' ? permitidos.flatMap(k => FONTE[k]) : FONTE[nivel];
+  if (NIVEIS[modo] && !fixo) {
+    const opcoes = NIVEIS[modo].filter(([v]) => v === 'tudo' || permitidos.includes(v));
+    if (opcoes.length > 2) {
+      const rotS = modo === 'der' ? 'Tipo: ' : modo === 'int' ? 'Técnica: ' : 'Assunto: ';
+      const s = el('select', { 'aria-label': modo === 'der' ? 'tipo de derivada' : modo === 'int' ? 'técnica de integração' : 'assunto' }, el('label', { text: rotS }, cab));
+      for (const [v, t] of opcoes) el('option', { value: v, text: t }, s);
+      s.addEventListener('change', () => { nivel = s.value; novo(true); });
+    } else nivel = permitidos[0];
   }
-  const ROT = { der: ['f′(x) = ', 'ex.: 2x*cos(x^2)'], lim: ['limite = ', 'ex.: 3/2, -inf'], int: ['F(x) = ', 'ex.: x^3/3 + ln|x|'], def: ['integral = ', 'ex.: 3/2, ln(2), pi/4'] };
+  const ROT = { der: ['f′(x) = ', 'ex.: 2x*cos(x^2)'], lim: ['limite = ', 'ex.: 3/2, -inf'], int: ['F(x) = ', 'ex.: x^3/3 + ln|x|'], def: ['integral = ', 'ex.: 3/2, ln(2), pi/4'], val: ['resposta = ', 'ex.: 3/2, 16pi, 2/raiz(3)'] };
   const pl = el('span', { class: 'tr-placar' }, cab);
   const enun = el('p', { class: 'tr-enun' }, raiz);
   const form = el('form', { class: 'tr-form' }, raiz);
@@ -535,8 +666,9 @@ function painel(raiz, modo) {
     lst = el('ul', {}, det);
   }
   let q, tentou = false;
+  const chaveP = modo + (raiz.dataset.niveis ? ':' + raiz.dataset.niveis : '');   // placar próprio de cada painel
   // registra a primeira tentativa: placar e, na revisão mista, o calendário do assunto
-  const conta = ok => { if (tentou) return; tentou = true; placar(modo, [ok ? 1 : 0, 1]);
+  const conta = ok => { if (tentou) return; tentou = true; placar(chaveP, [ok ? 1 : 0, 1]);
     if ((modo === 'mix' || fixo) && assunto && !extra) { const e = agenda.registrar(assunto.id, ok); assunto.depois = e;
       try { window.dispatchEvent(new CustomEvent('calculo1:progresso', { detail: { assunto: assunto.id, ok } })); } catch (e2) {} } mostra(); };
   const rotulo = () => fixo ? (assunto && assunto.depois ? ` Seu nível neste assunto: ${assunto.depois.c} de 5 · ${quando(assunto.depois.p)}.` : '') : modo === 'mix' && assunto ? ` Assunto: ${assunto.nome} (Semana ${String(assunto.sem).padStart(2, '0')})${assunto.depois ? ' · ' + quando(assunto.depois.p) : ''}.` : '';
@@ -549,9 +681,9 @@ function painel(raiz, modo) {
     if (rotulo()) el('span', { class: 'tr-assunto', text: rotulo() }, fb); };
   bNovo.onclick = () => novo(true);
   inp.addEventListener('input', () => { prev.textContent = ''; });
-  const mostra = () => { const [c, t] = placar(modo); pl.textContent = `acertos: ${c} de ${t}`;
+  const mostra = () => { const [c, t] = placar(chaveP); pl.textContent = `acertos: ${c} de ${t}`;
     if (modo !== 'mix') return;
-    const r = agenda.resumo(ate);
+    const r = agenda.resumo(ate, undefined, de);
     sit.textContent = `Para revisar hoje: ${r.hoje} · ainda não praticados: ${r.novos} · em dia: ${r.emDia}` + (extra ? ' · tudo em dia: este é um exercício extra, que não muda o calendário.' : '');
     lst.textContent = '';
     for (const t of r.lista) { const li = el('li', {}, lst);
@@ -560,11 +692,11 @@ function painel(raiz, modo) {
   };
   function novo(foco) {
     if (modo === 'mix') {
-      const r = agenda.proximo(ate, assunto && assunto.id); assunto = { ...r.t }; extra = !r.vencidos; tipo = r.t.tipo;
+      const r = agenda.proximo(ate, assunto && assunto.id, undefined, de); assunto = { ...r.t }; extra = !r.vencidos; tipo = r.t.tipo;
       q = r.t.ger()(); rotTxt.textContent = ROT[tipo][0]; inp.placeholder = ROT[tipo][1];
     } else if (fixo) { assunto = { ...fixo }; q = fixo.ger()(); }
-    else q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
-    enun.innerHTML = tipo === 'der' ? 'Derive' + formula('f(x) = ' + q.f) : tipo === 'int' ? 'Encontre uma primitiva:' + formulaInt(q.f)
+    else q = NIVEIS[modo] ? pick(gens())() : modo === 'def' ? pick(DEF)() : modo === 'lh' ? pick(LH)() : pick(LIM)();
+    enun.innerHTML = tipo === 'val' ? q.txt : tipo === 'der' ? 'Derive' + formula('f(x) = ' + q.f) : tipo === 'int' ? 'Encontre uma primitiva:' + formulaInt(q.f)
       : tipo === 'def' ? 'Calcule' + formulaInt(q.f, q.a, q.b) : 'Calcule' + formula(q.enun);
     inp.value = ''; fb.textContent = ''; fb.className = 'tr-fb'; tentou = false; mostra(); if (foco) inp.focus({ preventScroll: true });
   }
@@ -604,7 +736,7 @@ const abrirAncora = () => { let d = null; try { d = document.getElementById(deco
   if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } };
 if (typeof addEventListener === 'function' && typeof location !== 'undefined') { addEventListener('hashchange', abrirAncora); abrirAncora(); }
 window.__compilarTreino = compilar;   // usado só nos testes automáticos
-window.__geradoresTreino = { DER, LIM, INT, DEF };
+window.__geradoresTreino = { DER, LIM, INT, DEF, LH, APL };
 window.__confereInt = confereInt;
 window.__diagnosticoTreino = diagnostico;
 window.__agendaTreino = { agenda, ASSUNTOS, PRAZO };

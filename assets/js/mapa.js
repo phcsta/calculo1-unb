@@ -27,6 +27,9 @@ const TREINO = {
   'regras-produto-e-quociente': ['der-produto', 'der-quociente'], 'regra-da-cadeia': ['der-cadeia'],
   'teorema-fundamental-do-calculo-parte-2': ['def'], 'integral-indefinida-e-primitivas': ['int-imediatas'],
   'integracao-por-substituicao': ['int-subst'], 'integracao-por-partes': ['int-partes'], 'fracoes-parciais-fatores-lineares': ['int-fracoes'],
+  'derivada-da-exponencial': ['der-elementares'], 'derivada-do-logaritmo': ['der-elementares'], 'derivacao-implicita': ['implicita'],
+  'taxas-relacionadas': ['taxas'], 'extremos-absolutos': ['extremos'], 'otimizacao-em-intervalo-fechado': ['extremos'],
+  'teorema-do-valor-medio': ['tvm'], 'concavidade': ['inflexao'], 'regra-de-lhopital': ['lhopital'],
 };
 // habilidades do diagnóstico do Módulo 0 que sustentam os conceitos da Semana 01
 const DIAG = {
