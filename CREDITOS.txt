@@ -7,3 +7,9 @@ Mapa de conhecimentos (curso/mapa.json):
 - Curadoria, conferência com os textos e montagem da página: Claude.
 
 Os créditos de cada módulo estão em Modulo-N/CREDITOS.txt, quando houver.
+
+Exemplos guiados (que vão sumindo) nas páginas de treino dos três módulos (30/12/2026)
+  Redação dos 28 exemplos (7 assuntos, 4 exemplos cada): Luna (gpt-5.6-luna), pela conta do Codex do professor, a pedido dele.
+  Revisão das contas, uma correção de notação ((cos x)(x² + 1)) e montagem das páginas: Claude.
+  Fontes em Markdown e montador: ferramentas/exemplos-guiados/.
+Coordenação e supervisão: professor Paulo Henrique da Costa.
