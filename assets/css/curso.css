@@ -111,3 +111,17 @@ html[data-tema=escuro]{color-scheme:dark;--ink:#e6edf3;--green:#5fd39b;--muted:#
 [data-tema=escuro] .painel.aberto{background:var(--sup)}[data-tema=escuro] .legenda{color:var(--muted)}[data-tema=escuro] .legenda .l-ok{background:#173a28}
 [data-tema=escuro] .painel .chips button.ant{color:#7fb0ff;border-color:#7fb0ff}[data-tema=escuro] .painel .chips button.pos{color:#ff9a62;border-color:#ff9a62}
 }
+/* listas de itens (a), (b), ... (ferramentas/estilo-itens.py) */
+ul.itens{list-style:none;padding-left:0;margin:1em 0 1.3em}
+ul.itens>li{position:relative;padding-left:2.4em;margin:.55em 0}
+ul.itens>li>strong:first-child{position:absolute;left:0;top:0;font:700 .82em/2.05 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--green);letter-spacing:.02em}
+ul.itens.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:1.1em 2.2em;margin:1.2em 0 1.6em}
+ul.itens.grade>li{margin:0;min-width:0;overflow-x:auto;overflow-y:hidden;padding-top:.15em;padding-bottom:.15em;text-align:left}
+ul.itens.grade>li>strong:first-child{top:50%;transform:translateY(-50%);line-height:1}
+ul.itens.grade math{math-style:normal;font-size:1.06em}
+ul.itens.grade>li{display:flex;align-items:center;min-height:3.2em}
+@media print{ul.itens.grade{grid-template-columns:repeat(2,1fr)}}
+/* fórmulas destacadas longas: reduzidas para caber (navegacao.js) e, se preciso, rolam sem cortar */
+p.formula,main p:has(>math[display=block]){overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+mtable.quebrada mtd{padding:.28em 0;math-style:normal}mtable.quebrada mtd:first-child{text-align:right}mtable.quebrada mtd:last-child{text-align:left}
+ul.itens.grade munder{padding-right:.22em}

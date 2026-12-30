@@ -35,7 +35,7 @@ Verificar os links externos (YouTube, mat.unb.br):
 python3 ferramentas/verificar-links.py
 ```
 
-O script não altera o site. Ele gera `relatorio-links.md` e termina com código 1 se houver link quebrado.
+O script não altera o site. Listas de itens (a), (b), ... de páginas novas: rode `python3 ferramentas/estilo-itens.py` para aplicar o estilo de exercícios (rótulos à esquerda; listas só de fórmulas em colunas, com o lim na forma destacada). Ele gera `relatorio-links.md` e termina com código 1 se houver link quebrado.
 
 ## Autores e licença
 
