@@ -493,7 +493,10 @@ const quando = (p, agora = Date.now()) => { const d = p - agora; if (d <= 0) ret
   if (d < 60 * MIN) return 'volta em alguns minutos'; if (d < DIA) return 'volta hoje'; const n = Math.round(d / DIA); return `volta em ${n} dia${n > 1 ? 's' : ''}`; };
 
 function painel(raiz, modo) {
-  let tipo = modo === 'mix' ? 'lim' : modo, assunto = null, extra = false;
+  // modo 'assunto': um só assunto da revisão (data-assunto), usado no teste rápido do mapa de conhecimentos
+  const fixo = modo === 'assunto' ? ASSUNTOS.find(t => t.id === raiz.dataset.assunto) : null;
+  if (modo === 'assunto' && !fixo) return;
+  let tipo = modo === 'mix' ? 'lim' : fixo ? fixo.tipo : modo, assunto = null, extra = false;
   const cab = el('div', { class: 'tr-cab' }, raiz);
   let nivel = 'tudo';
   const NIVEIS = {
@@ -534,8 +537,9 @@ function painel(raiz, modo) {
   let q, tentou = false;
   // registra a primeira tentativa: placar e, na revisão mista, o calendário do assunto
   const conta = ok => { if (tentou) return; tentou = true; placar(modo, [ok ? 1 : 0, 1]);
-    if (modo === 'mix' && assunto && !extra) { const e = agenda.registrar(assunto.id, ok); assunto.depois = e; } mostra(); };
-  const rotulo = () => modo === 'mix' && assunto ? ` Assunto: ${assunto.nome} (Semana ${String(assunto.sem).padStart(2, '0')})${assunto.depois ? ' · ' + quando(assunto.depois.p) : ''}.` : '';
+    if ((modo === 'mix' || fixo) && assunto && !extra) { const e = agenda.registrar(assunto.id, ok); assunto.depois = e;
+      try { window.dispatchEvent(new CustomEvent('calculo1:progresso', { detail: { assunto: assunto.id, ok } })); } catch (e2) {} } mostra(); };
+  const rotulo = () => fixo ? (assunto && assunto.depois ? ` Seu nível neste assunto: ${assunto.depois.c} de 5 · ${quando(assunto.depois.p)}.` : '') : modo === 'mix' && assunto ? ` Assunto: ${assunto.nome} (Semana ${String(assunto.sem).padStart(2, '0')})${assunto.depois ? ' · ' + quando(assunto.depois.p) : ''}.` : '';
   const bDica = el('button', { type: 'button', text: 'Dica', class: 'sec' }, acoes);
   const bRes = el('button', { type: 'button', text: 'Ver resposta', class: 'sec' }, acoes);
   const bNovo = el('button', { type: 'button', text: 'Novo exercício →' }, acoes);
@@ -558,7 +562,8 @@ function painel(raiz, modo) {
     if (modo === 'mix') {
       const r = agenda.proximo(ate, assunto && assunto.id); assunto = { ...r.t }; extra = !r.vencidos; tipo = r.t.tipo;
       q = r.t.ger()(); rotTxt.textContent = ROT[tipo][0]; inp.placeholder = ROT[tipo][1];
-    } else q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
+    } else if (fixo) { assunto = { ...fixo }; q = fixo.ger()(); }
+    else q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
     enun.innerHTML = tipo === 'der' ? 'Derive' + formula('f(x) = ' + q.f) : tipo === 'int' ? 'Encontre uma primitiva:' + formulaInt(q.f)
       : tipo === 'def' ? 'Calcule' + formulaInt(q.f, q.a, q.b) : 'Calcule' + formula(q.enun);
     inp.value = ''; fb.textContent = ''; fb.className = 'tr-fb'; tentou = false; mostra(); if (foco) inp.focus({ preventScroll: true });
@@ -593,6 +598,11 @@ function painel(raiz, modo) {
   novo();
 }
 for (const r of document.querySelectorAll('[data-treino]')) painel(r, r.dataset.treino);
+window.montarTreino = (raiz, modo) => painel(raiz, modo);   // o mapa monta o teste rápido com isto
+// link com âncora para um exemplo guiado (ex.: treino.html#guiado-partes) abre o quadro correspondente
+const abrirAncora = () => { let d = null; try { d = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+  if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } };
+if (typeof addEventListener === 'function' && typeof location !== 'undefined') { addEventListener('hashchange', abrirAncora); abrirAncora(); }
 window.__compilarTreino = compilar;   // usado só nos testes automáticos
 window.__geradoresTreino = { DER, LIM, INT, DEF };
 window.__confereInt = confereInt;

@@ -194,6 +194,7 @@
 "assets/img/icone-maskable-512.png",
 "assets/img/logo-unb.jpg",
 "assets/js/laboratorios.js",
+"assets/js/mapa.js",
 "assets/js/navegacao.js",
 "assets/js/offline.js",
 "assets/js/progresso.js",
@@ -205,5 +206,5 @@
 "offline.html",
 "sobre.html"
 ],
-"bytes": 24584136
+"bytes": 24630351
 }
