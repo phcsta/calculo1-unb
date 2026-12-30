@@ -442,7 +442,58 @@ function confereInt(q, g) {
   }
   return n >= 4;
 }
-function painel(raiz, tipo) {
+// ------------------------------------------------------------------ revisão mista (intercalada e espaçada)
+// Cada assunto tem uma caixa de 1 a 5 (sistema de Leitner). Acertar sobe uma caixa e adia a próxima revisão;
+// errar volta para a caixa 1. Tudo fica no navegador.
+const ASSUNTOS = [
+  { id: 'lim-fator', sem: 2, nome: 'limites com fatoração', tipo: 'lim', ger: () => LIM[0] },
+  { id: 'lim-trig', sem: 2, nome: 'limite trigonométrico fundamental', tipo: 'lim', ger: () => LIM[3] },
+  { id: 'lim-raiz', sem: 2, nome: 'limites com racionalização', tipo: 'lim', ger: () => LIM[5] },
+  { id: 'lim-lateral', sem: 2, nome: 'limites laterais infinitos', tipo: 'lim', ger: () => LIM[4] },
+  { id: 'lim-inf', sem: 3, nome: 'limites no infinito', tipo: 'lim', ger: () => pick([LIM[1], LIM[2]]) },
+  { id: 'der-basicas', sem: 5, nome: 'regras básicas de derivação', tipo: 'der', ger: () => pick(DER.basicas) },
+  { id: 'der-produto', sem: 5, nome: 'regra do produto', tipo: 'der', ger: () => pick(DER.produto) },
+  { id: 'der-quociente', sem: 5, nome: 'regra do quociente', tipo: 'der', ger: () => pick(DER.quociente) },
+  { id: 'der-cadeia', sem: 6, nome: 'regra da cadeia', tipo: 'der', ger: () => pick(DER.cadeia) },
+  { id: 'def', sem: 11, nome: 'integral definida pelo TFC', tipo: 'def', ger: () => pick(DEF) },
+  { id: 'int-imediatas', sem: 12, nome: 'primitivas imediatas', tipo: 'int', ger: () => pick(INT.imediatas) },
+  { id: 'int-subst', sem: 12, nome: 'integração por substituição', tipo: 'int', ger: () => pick(INT.substituicao) },
+  { id: 'int-partes', sem: 13, nome: 'integração por partes', tipo: 'int', ger: () => pick(INT.partes) },
+  { id: 'int-fracoes', sem: 14, nome: 'frações parciais', tipo: 'int', ger: () => pick(INT.fracoes) },
+  { id: 'int-trig', sem: 15, nome: 'integrais trigonométricas', tipo: 'int', ger: () => pick(INT.trigonometricas) },
+];
+const MIN = 60e3, DIA = 864e5, PRAZO = [0, 3 * MIN, DIA, 3 * DIA, 7 * DIA, 16 * DIA];   // prazo após chegar à caixa k
+const agenda = {
+  ler() { try { return JSON.parse(localStorage.getItem(P + 'revisao') || '{}'); } catch (e) { return {}; } },
+  gravar(a) { try { localStorage.setItem(P + 'revisao', JSON.stringify(a)); } catch (e) {} },
+  registrar(id, ok, agora = Date.now()) {
+    const a = this.ler(), e = a[id] || { c: 0, p: 0 };
+    if (e.c === 0 || e.p <= agora || !ok) { e.c = ok ? Math.min(5, Math.max(1, e.c) + 1) : 1; e.p = agora + PRAZO[e.c]; }
+    a[id] = e; this.gravar(a); return e;
+  },
+  // escolhe o próximo assunto: primeiro os vencidos e os nunca vistos, com mais peso para as caixas baixas
+  proximo(ate, anterior, agora = Date.now()) {
+    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem <= ate);
+    let cand = lista.filter(t => !a[t.id] || a[t.id].p <= agora);
+    const vencidos = cand.length > 0;
+    if (!vencidos) cand = lista;
+    if (cand.length > 1) cand = cand.filter(t => t.id !== anterior);
+    const peso = t => !a[t.id] ? 3 : 6 - a[t.id].c;
+    let r = Math.random() * cand.reduce((s, t) => s + peso(t), 0);
+    for (const t of cand) { r -= peso(t); if (r <= 0) return { t, vencidos }; }
+    return { t: cand[cand.length - 1], vencidos };
+  },
+  resumo(ate, agora = Date.now()) {
+    const a = this.ler(), lista = ASSUNTOS.filter(t => t.sem <= ate);
+    const novos = lista.filter(t => !a[t.id]).length, hoje = lista.filter(t => a[t.id] && (a[t.id].p <= agora || a[t.id].c === 1)).length;
+    return { novos, hoje, emDia: lista.length - novos - hoje, lista: lista.map(t => ({ ...t, e: a[t.id] })) };
+  },
+};
+const quando = (p, agora = Date.now()) => { const d = p - agora; if (d <= 0) return 'revisar agora';
+  if (d < 60 * MIN) return 'volta em alguns minutos'; if (d < DIA) return 'volta hoje'; const n = Math.round(d / DIA); return `volta em ${n} dia${n > 1 ? 's' : ''}`; };
+
+function painel(raiz, modo) {
+  let tipo = modo === 'mix' ? 'lim' : modo, assunto = null, extra = false;
   const cab = el('div', { class: 'tr-cab' }, raiz);
   let nivel = 'tudo';
   const NIVEIS = {
@@ -450,7 +501,15 @@ function painel(raiz, tipo) {
     int: [['tudo', 'misturado'], ['imediatas', 'imediatas (Semana 12)'], ['substituicao', 'substituição (Semana 12)'], ['partes', 'por partes (Semana 13)'],
       ['fracoes', 'frações parciais (Semana 14)'], ['trigonometricas', 'trigonométricas (Semana 15)']],
   };
-  if (NIVEIS[tipo]) {
+  let ate = 15, sit = null, lst = null;
+  if (modo === 'mix') {
+    try { ate = +(localStorage.getItem(P + 'ate') || raiz.dataset.ate || 15); } catch (e) { ate = +(raiz.dataset.ate || 15); }
+    const s = el('select', { 'aria-label': 'conteúdo até a semana' }, el('label', { text: 'Conteúdo até a ' }, cab));
+    for (const n of [2, 3, 5, 6, 11, 12, 13, 14, 15]) el('option', { value: n, text: 'Semana ' + String(n).padStart(2, '0') }, s);
+    s.value = String([2, 3, 5, 6, 11, 12, 13, 14, 15].filter(n => n <= ate).pop() || 2); ate = +s.value;
+    s.addEventListener('change', () => { ate = +s.value; try { localStorage.setItem(P + 'ate', s.value); } catch (e) {} novo(true); });
+  }
+  if (NIVEIS[tipo] && modo !== 'mix') {
     const s = el('select', { 'aria-label': tipo === 'der' ? 'tipo de derivada' : 'técnica de integração' }, el('label', { text: tipo === 'der' ? 'Tipo: ' : 'Técnica: ' }, cab));
     for (const [v, t] of NIVEIS[tipo]) el('option', { value: v, text: t }, s);
     s.addEventListener('change', () => { nivel = s.value; novo(true); });
@@ -459,24 +518,47 @@ function painel(raiz, tipo) {
   const pl = el('span', { class: 'tr-placar' }, cab);
   const enun = el('p', { class: 'tr-enun' }, raiz);
   const form = el('form', { class: 'tr-form' }, raiz);
+  const rot = el('label', {}, form), rotTxt = document.createTextNode(ROT[tipo][0]); rot.append(rotTxt);
   const inp = el('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'sua resposta',
-    placeholder: ROT[tipo][1] }, el('label', { text: ROT[tipo][0] }, form));
+    placeholder: ROT[tipo][1] }, rot);
   el('button', { type: 'submit', text: 'Conferir' }, form);
   const prev = el('p', { class: 'tr-prev' }, raiz);
   const acoes = el('div', { class: 'tr-acoes' }, raiz);
   const fb = el('p', { class: 'tr-fb', 'aria-live': 'polite' }, raiz);
+  if (modo === 'mix') {
+    sit = el('p', { class: 'tr-agenda' }, raiz);
+    const det = el('details', { class: 'tr-assuntos' }, raiz);
+    el('summary', { text: 'ver o calendário por assunto' }, det);
+    lst = el('ul', {}, det);
+  }
   let q, tentou = false;
+  // registra a primeira tentativa: placar e, na revisão mista, o calendário do assunto
+  const conta = ok => { if (tentou) return; tentou = true; placar(modo, [ok ? 1 : 0, 1]);
+    if (modo === 'mix' && assunto && !extra) { const e = agenda.registrar(assunto.id, ok); assunto.depois = e; } mostra(); };
+  const rotulo = () => modo === 'mix' && assunto ? ` Assunto: ${assunto.nome} (Semana ${String(assunto.sem).padStart(2, '0')})${assunto.depois ? ' · ' + quando(assunto.depois.p) : ''}.` : '';
   const bDica = el('button', { type: 'button', text: 'Dica', class: 'sec' }, acoes);
   const bRes = el('button', { type: 'button', text: 'Ver resposta', class: 'sec' }, acoes);
   const bNovo = el('button', { type: 'button', text: 'Novo exercício →' }, acoes);
   bDica.onclick = () => { fb.className = 'tr-fb'; fb.textContent = 'Dica: ' + q.dica; };
-  bRes.onclick = () => { if (!tentou) { tentou = true; placar(tipo, [0, 1]); mostra(); }
-    fb.className = 'tr-fb'; fb.innerHTML = 'Uma resposta possível:' + formula((tipo === 'der' ? 'f′(x) = ' : tipo === 'int' ? 'F(x) = ' : '') + q.res + (tipo === 'int' ? ' + C' : '')); };
+  bRes.onclick = () => { conta(false);
+    fb.className = 'tr-fb'; fb.innerHTML = 'Uma resposta possível:' + formula((tipo === 'der' ? 'f′(x) = ' : tipo === 'int' ? 'F(x) = ' : '') + q.res + (tipo === 'int' ? ' + C' : ''));
+    if (rotulo()) el('span', { class: 'tr-assunto', text: rotulo() }, fb); };
   bNovo.onclick = () => novo(true);
   inp.addEventListener('input', () => { prev.textContent = ''; });
-  const mostra = () => { const [c, t] = placar(tipo); pl.textContent = `acertos: ${c} de ${t}`; };
+  const mostra = () => { const [c, t] = placar(modo); pl.textContent = `acertos: ${c} de ${t}`;
+    if (modo !== 'mix') return;
+    const r = agenda.resumo(ate);
+    sit.textContent = `Para revisar hoje: ${r.hoje} · ainda não praticados: ${r.novos} · em dia: ${r.emDia}` + (extra ? ' · tudo em dia: este é um exercício extra, que não muda o calendário.' : '');
+    lst.textContent = '';
+    for (const t of r.lista) { const li = el('li', {}, lst);
+      el('span', { class: 'tr-caixas', text: '●'.repeat(t.e ? t.e.c : 0) + '○'.repeat(5 - (t.e ? t.e.c : 0)), 'aria-label': `nível ${t.e ? t.e.c : 0} de 5` }, li);
+      li.append(` ${t.nome} (Semana ${String(t.sem).padStart(2, '0')}): ${t.e ? quando(t.e.p) : 'ainda não praticado'}`); }
+  };
   function novo(foco) {
-    q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
+    if (modo === 'mix') {
+      const r = agenda.proximo(ate, assunto && assunto.id); assunto = { ...r.t }; extra = !r.vencidos; tipo = r.t.tipo;
+      q = r.t.ger()(); rotTxt.textContent = ROT[tipo][0]; inp.placeholder = ROT[tipo][1];
+    } else q = tipo === 'der' ? pick(DER[nivel])() : tipo === 'int' ? pick(INT[nivel])() : tipo === 'def' ? pick(DEF)() : pick(LIM)();
     enun.innerHTML = tipo === 'der' ? 'Derive' + formula('f(x) = ' + q.f) : tipo === 'int' ? 'Encontre uma primitiva:' + formulaInt(q.f)
       : tipo === 'def' ? 'Calcule' + formulaInt(q.f, q.a, q.b) : 'Calcule' + formula(q.enun);
     inp.value = ''; fb.textContent = ''; fb.className = 'tr-fb'; tentou = false; mostra(); if (foco) inp.focus({ preventScroll: true });
@@ -499,14 +581,14 @@ function painel(raiz, tipo) {
         ok = !isFinite(q.v) ? b === q.v : Math.abs(b - q.v) <= 1e-9 * (1 + Math.abs(q.v));
       }
     } catch (e) { fb.className = 'tr-fb aviso'; fb.textContent = 'Não consegui ler a expressão: ' + e.message + '.'; return; }
-    if (!tentou) { tentou = true; placar(tipo, [ok ? 1 : 0, 1]); }
-    mostra();
+    conta(ok);
     const porque = ok ? null : diagnostico(q, g, tipo);
     const semC = ok && tipo === 'int' && !/\+\s*[ck]\s*$/i.test(inp.value);
     fb.className = 'tr-fb ' + (ok ? 'certo' : 'errado');
     fb.textContent = ok ? 'Correto! ' + (tipo === 'der' ? 'Sua expressão coincide com f′(x) (mesmo que escrita de outro jeito).' : tipo === 'int' ? 'Sua primitiva difere da esperada só por uma constante.' + (semC ? ' Na prova, não esqueça o + C: a primitiva é uma família de funções.' : '') : '')
       : porque ? 'Ainda não. ' + porque
       : 'Ainda não. Revise as contas ou peça uma dica.' + (tipo === 'lim' ? ' (Para infinito, escreva +inf ou -inf.)' : tipo === 'int' ? ' (Derive a sua resposta: ela deve dar o integrando.)' : '');
+    if (rotulo()) el('span', { class: 'tr-assunto', text: rotulo() }, fb);
   });
   novo();
 }
@@ -515,6 +597,7 @@ window.__compilarTreino = compilar;   // usado só nos testes automáticos
 window.__geradoresTreino = { DER, LIM, INT, DEF };
 window.__confereInt = confereInt;
 window.__diagnosticoTreino = diagnostico;
+window.__agendaTreino = { agenda, ASSUNTOS, PRAZO };
 window.__paraCalc = paraCalc;
 window.__formulaIntTreino = formulaInt;
 window.__formulaTreino = formula;
