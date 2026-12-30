@@ -4,5 +4,5 @@
   b.addEventListener('click', () => document.querySelectorAll('.cartao-revisao')
    .forEach(d => d.open = b.hasAttribute('data-abrir-todos')));
  // Imprimir: abre as respostas de revisão para que saiam no papel.
- addEventListener('beforeprint', () => document.querySelectorAll('.cartao-revisao').forEach(d => d.open = true));
+ addEventListener('beforeprint', () => document.querySelectorAll('.cartao-revisao, .cartao-revisao details').forEach(d => d.open = true));
 })();
