@@ -86,3 +86,28 @@ nav .nav-rot{display:block;padding:12px 8px 4px 30px;border-left:2px solid var(-
 @media(max-width:930px){nav details.nav-grupo{grid-column:1/-1}nav .nav-sub{display:grid;grid-template-columns:1fr 1fr}nav .nav-rot{grid-column:1/-1}}
 @media(max-width:610px){nav .nav-sub a{padding:6px 7px 6px 18px}nav .nav-rot{padding-left:18px}}
 @media print{nav details.nav-grupo{display:none}}
+.botao-tema{font:16px/1 -apple-system,Arial,sans-serif;width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}.botao-tema:hover{color:var(--green);border-color:var(--green)}header>.botao-tema{margin-left:4px}header .trilha a{white-space:nowrap}header:has(>.botao-tema)>:nth-last-child(2){margin-left:auto}@media(max-width:610px){.botao-tema{width:28px;height:28px;font-size:14px}}@media print{.botao-tema{display:none}}
+@media screen{
+html[data-tema=escuro]{color-scheme:dark;--ink:#e6edf3;--green:#5fd39b;--muted:#a3b3c2;--line:#2c3a46;--fundo:#0f1a23;--sup:#15222d;--sup2:#1b2a36}
+[data-tema=escuro] body{background:var(--fundo);color:#d3dce5}
+[data-tema=escuro] a:hover{color:#8ec9ff}
+[data-tema=escuro] .skip{background:var(--sup)}
+[data-tema=escuro] header img{border-radius:3px}
+[data-tema=escuro] nav a[aria-current],[data-tema=escuro] nav a:hover,[data-tema=escuro] nav details.nav-grupo>summary:hover,[data-tema=escuro] nav details.nav-grupo:has([aria-current])>summary{background:#16302a}
+[data-tema=escuro] .nav-sub a b,[data-tema=escuro] .nav-rot{color:#7f93a5}
+[data-tema=escuro] .destaque,[data-tema=escuro] .cartao-revisao>.destaque{background:#13261f}
+[data-tema=escuro] th{background:var(--sup2)}[data-tema=escuro] tr:nth-child(even){background:var(--sup)}
+[data-tema=escuro] figure>svg,[data-tema=escuro] .paineis svg,[data-tema=escuro] figure img,[data-tema=escuro] svg.mapa{background:#f4f6f8;color:#223340;border-radius:8px;padding:6px}
+[data-tema=escuro] .lab,[data-tema=escuro] details.conferir,[data-tema=escuro] .treino{background:var(--sup)}
+[data-tema=escuro] .lab-svg,[data-tema=escuro] figure>svg,[data-tema=escuro] .paineis svg,[data-tema=escuro] svg.mapa{--ink:#112f4a;--muted:#506578;--green:#00683d;--line:#d5e0e3}[data-tema=escuro] .lab-svg{background:#f4f6f8}
+[data-tema=escuro] .lab-leitura{background:var(--sup2)}
+[data-tema=escuro] .lab-tab td.neg,[data-tema=escuro] .lab-tab tr.esq td:first-child{color:#7fb0ff}[data-tema=escuro] .lab-tab td.pos,[data-tema=escuro] .lab-tab tr.dir td:first-child{color:#6ee29c}
+[data-tema=escuro] .lab select,[data-tema=escuro] .lab input[type=text],[data-tema=escuro] .tr-form input,[data-tema=escuro] .treino select{background:var(--fundo);color:#e6edf3;border-color:#3a4a58}
+[data-tema=escuro] .lab button,[data-tema=escuro] .treino button,[data-tema=escuro] .acoes button{background:#1f8a57;border-color:#1f8a57;color:#fff}
+[data-tema=escuro] .lab button.lab-sec,[data-tema=escuro] .treino button.sec,[data-tema=escuro] .acoes button.sec,[data-tema=escuro] .acoes-revisao button,[data-tema=escuro] button.limpar,[data-tema=escuro] .painel .chips button,[data-tema=escuro] .painel .fechar{background:transparent;color:var(--green);border-color:#3a4a58}
+[data-tema=escuro] .tr-fb.certo{color:#6ee29c}[data-tema=escuro] .tr-fb.errado{color:#f5b45a}[data-tema=escuro] .tr-fb.aviso{color:#ff8f8f}
+[data-tema=escuro] .questao label:hover{background:var(--sup2)}[data-tema=escuro] .questao label.certa{background:#173a28}[data-tema=escuro] .questao label.errada{background:#3d1c1c}[data-tema=escuro] .questao .fb .erro{color:#ff9d93}
+[data-tema=escuro] .selo.completa,[data-tema=escuro] .selo.ok{background:#173a28;color:#8fe0b0}[data-tema=escuro] .selo.parcial{background:#3a2f14;color:#f0c46a}[data-tema=escuro] .selo.ausente,[data-tema=escuro] .selo.rev{background:#3d1c1c;color:#ff9d93}
+[data-tema=escuro] .painel.aberto{background:var(--sup)}[data-tema=escuro] .legenda{color:var(--muted)}[data-tema=escuro] .legenda .l-ok{background:#173a28}
+[data-tema=escuro] .painel .chips button.ant{color:#7fb0ff;border-color:#7fb0ff}[data-tema=escuro] .painel .chips button.pos{color:#ff9a62;border-color:#ff9a62}
+}
